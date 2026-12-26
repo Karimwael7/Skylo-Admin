@@ -1,5 +1,6 @@
 // Skylo admin website: overview, orders, products, customers, customise, discounts, settings.
-const Store={data:{settings:null,products:[],orders:[],subscribers:[],codes:[]},user:null,max:500};
+const Store={data:{settings:null,products:[],orders:[],subscribers:[],codes:[]},user:null,max:500,got:{}};
+const loaded=()=>!!Store.data.settings&&['products','orders','subscribers','codes'].every(k=>Store.got[k]);
 const ui={last:null};let auth;
 const adm={range:30,of:'all',oq:'',pq:'',cq:'',edit:null,draft:null,dirty:false,tab:'home',sec:'',device:'desktop',stab:'delivery',busy:false};
 const O=()=>Store.data.orders,LIVE=()=>O().filter(o=>o.status!=='cancelled');
@@ -26,12 +27,13 @@ const dests=()=>{const s=D();return [['','Nothing'],['home','Home'],['shop','All
 
 /* ---------- frame ---------- */
 function adminHTML(h){
-  const s=S();let b,cur=h;const m=h.match(/^admin-(order|product|customer)-(.+)$/);
+  let b,cur=h;const m=h.match(/^admin-(order|product|customer)-(.+)$/);
   if(h!=='admin-customise'&&h!=='admin-settings'&&h!=='admin-discounts'&&adm.draft&&!adm.dirty)adm.draft=null;
-  if(m){cur='admin-'+m[1]+'s';b=({order:orderAdm,product:productAdm,customer:customerAdm})[m[1]](m[2])}
+  if(m)cur='admin-'+m[1]+'s';
+  if(!loaded())b=SK.admin(h);else if(m){b=({order:orderAdm,product:productAdm,customer:customerAdm})[m[1]](m[2])}
   else b=({admin:overview,'admin-orders':ordersAdm,'admin-products':productsAdm,'admin-customers':customersAdm,'admin-customise':customise,'admin-discounts':discounts,'admin-settings':settingsAdm}[h]||overview)();
   const fresh=O().filter(o=>o.status==='new').length;
-  return `<div class="adm"><aside class="side"><a class="slogo" href="#admin">${logo('word',1)}</a><nav aria-label="Admin">${NAV.map(([k,l,i])=>`<a href="#${k}" ${k===cur?'aria-current="page"':''}>${I(IC[i],20)}<span>${l}</span>${k==='admin-orders'&&fresh?`<b>${fresh}</b>`:''}</a>`).join('')}</nav><div class="who"><small>${esc(Store.user?.email)}</small>${shopUrl()?`<a href="${shopUrl()}">View shop</a>`:''}<button data-act="signout">Sign out</button></div></aside><main class="am ${h==='admin-customise'?'full':''}">${b}</main></div>`}
+  return `<div class="adm"><aside class="side"><a class="slogo" href="#admin">${logo('word',1,S()||{brand:{name:'Skylo'}})}</a><nav aria-label="Admin">${NAV.map(([k,l,i])=>`<a href="#${k}" ${k===cur?'aria-current="page"':''}>${I(IC[i],20)}<span>${l}</span>${k==='admin-orders'&&fresh?`<b>${fresh}</b>`:''}</a>`).join('')}</nav><div class="who"><small>${esc(Store.user?.email)}</small>${shopUrl()?`<a href="${shopUrl()}">View shop</a>`:''}<button data-act="signout">Sign out</button></div></aside><main class="am ${h==='admin-customise'?'full':''}">${b}</main></div>`}
 const ah=(t,r='')=>`<div class="ah"><h1>${t}</h1><div>${r}</div></div>`;
 const shopUrl=()=>{const u=Store.data.settings?.shopUrl||'';return /^https:\/\/[^\s"'<>]+$/.test(u)?esc(u.replace(/[#?].*$/,'').replace(/\/?$/,'/')):''};
 const orow=o=>`<tr data-act="go" data-to="admin-order-${esc(o.no)}"><td><a href="#admin-order-${esc(o.no)}">${esc(o.no)}</a></td><td>${when(o.at,{day:'numeric',month:'short'})}</td><td class="gr">${esc(o.customer.name)}<small>${esc(o.customer.zone)}</small></td><td class="hs2">${PAY[o.pay]}</td><td class="nu">${LE(o.total)}</td><td>${pill(o.status)}</td></tr>`;

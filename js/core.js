@@ -10,7 +10,7 @@ const imgOk=s=>typeof s==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[\w
 const th=m=>imgOk(m?.t),pic=(m,cls,alt='')=>`<img src="${th(m)}" data-fs="${esc(m.id)}" class="${cls}" alt="${esc(alt)}">`;
 const full={};
 function photo(id){return full[id]??=(async()=>{const r=FB.doc(db,'images',id);let d;try{d=await FB.getDocFromCache(r)}catch(e){d=await FB.getDoc(r)}return imgOk(d.data()?.src)})().catch(()=>{delete full[id];return ''})}
-function hydrate(root=document){$$('[data-fs]',root).forEach(async e=>{const u=await photo(e.dataset.fs);if(u&&e.isConnected)e.src=u});$$('[data-fsbg]',root).forEach(async e=>{const u=await photo(e.dataset.fsbg);if(u&&e.isConnected)e.style.backgroundImage=`url("${u}")`})}
+function hydrate(root=document){$$('[data-fs]',root).forEach(async e=>{const f=e.closest('figure');f?.classList.add('ld');const u=await photo(e.dataset.fs);if(u&&e.isConnected)e.src=u;f?.classList.remove('ld')});$$('[data-fsbg]',root).forEach(async e=>{const u=await photo(e.dataset.fsbg);if(u&&e.isConnected)e.style.backgroundImage=`url("${u}")`})}
 let db;
 function connect(){const app=FB.initializeApp(FIREBASE);db=FB.initializeFirestore(app,{ignoreUndefinedProperties:true,localCache:FB.persistentLocalCache({tabManager:FB.persistentMultipleTabManager()})});if(LOCAL)FB.connectFirestoreEmulator(db,'127.0.0.1',8080);return app}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}

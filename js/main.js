@@ -1,6 +1,6 @@
 // Sign-in, first-time setup, live data, routing and events for the admin website.
 let last='',ready=false,stops=[];
-const gate=(b,w='')=>{$('#app').innerHTML=`<div class="gate ${w}">${b}</div>`};
+const gate=(b,w='')=>{Splash.done();$('#app').innerHTML=`<div class="gate ${w}">${b}</div>`};
 const GOV=['Cairo','Giza','Alexandria','Qalyubia','Sharqia','Dakahlia','Gharbia','Monufia','Beheira','Kafr El Sheikh','Damietta','Port Said','Ismailia','Suez','Faiyum','Beni Suef','Minya','Asyut','Sohag','Qena','Luxor','Aswan','Red Sea','Matrouh','North Sinai','South Sinai','New Valley'];
 const skylo=()=>logo('word',0,{brand:{name:'Skylo'}});
 function login(msg=''){gate(`<form data-form="login">${skylo()}<h1>Sign in</h1><div class="af"><label for="li-mail">Email</label><input id="li-mail" type="email" autocomplete="username" required></div><div class="af"><label for="li-pass">Password</label><input id="li-pass" type="password" autocomplete="current-password" required></div>${msg?`<p class="err" role="alert">${esc(msg)}</p>`:''}<button class="ab pri">Sign in</button><button type="button" class="tl" data-act="resetpw">Forgot your password?</button></form>`)}
@@ -16,25 +16,25 @@ function doSetup(){return busy(async()=>{const v=i=>$('#su-'+i).value.trim(),fee
   const b=FB.writeBatch(db);b.set(FB.doc(db,'settings','store'),s);const c=await FB.getDoc(FB.doc(db,'counters','orders'));if(!c.exists())b.set(FB.doc(db,'counters','orders'),{n:1000});await b.commit();location.hash='admin';toast('Your shop is ready. Add your first product.')})}
 function render(keep){
   if(!ready)return;const h=decodeURIComponent(location.hash.slice(1))||'admin',app=$('#app'),y=scrollY,a=document.activeElement,fid=keep&&a?.id,sel=fid&&a.selectionStart,cf=keep&&$('.cform')?.scrollTop;
-  document.body.style.cssText=themeVars(S());app.innerHTML=adminHTML(h);adminAfter(h);if(!keep)$('.bars')?.classList.add('go');
+  document.body.style.cssText=themeVars(S());app.innerHTML=adminHTML(h);if(loaded())adminAfter(h);if(!keep)$('.bars')?.classList.add('go');
   if(keep){scrollTo(0,y);if(cf&&$('.cform'))$('.cform').scrollTop=cf;const e=fid&&document.getElementById(fid);if(e){e.focus({preventScroll:true});try{e.setSelectionRange(sel,sel)}catch(x){}}}else if(last!==h)scrollTo(0,0);last=h}
 // New data arrived: redraw lists and stats, but never a form someone is filling in
-function fresh(){if(!ready)return;const h=last;if(/^admin-(product-|customise|settings|discounts)/.test(h)&&(adm.edit||adm.draft))return;if(document.activeElement?.matches('textarea'))return;render(true)}
+function fresh(){if(!ready)return;const h=last;if(/^admin-(product-|customise|settings|discounts)/.test(h)&&(adm.edit||adm.draft))return;if(document.activeElement?.matches('textarea'))return;const first=!fresh.on&&loaded();if(first)fresh.on=true;render(!first)}
 const stop=()=>{stops.forEach(f=>f());stops=[];stopOrders?.();stopOrders=null;ready=false};
 let stopOrders;
 function watchOrders(){stopOrders?.();let first=true;stopOrders=FB.onSnapshot(FB.query(FB.collection(db,'orders'),FB.orderBy('at','desc'),FB.limit(Store.max)),q=>{
   if(!first&&!q.metadata.fromCache)q.docChanges().filter(c=>c.type==='added'&&c.doc.data().status==='new'&&toMs(c.doc.data().at)>Date.now()-6e5).forEach(c=>toast(`New order ${c.doc.id}, ${LE(c.doc.data().total)}`));
-  if(!q.metadata.fromCache)first=false;Store.data.orders=q.docs.map(d=>{const o=d.data({serverTimestamps:'estimate'});return {...o,at:toMs(o.at)}});fresh()},lost)}
-const lost=e=>{console.error(e);if(auth.currentUser)toast('The live connection stopped. Refresh the page.')};
-async function begin(u){Store.user=u;gate('<div class="box"><p>Opening your shop…</p></div>');
+  if(!q.metadata.fromCache)first=false;Store.data.orders=q.docs.map(d=>{const o=d.data({serverTimestamps:'estimate'});return {...o,at:toMs(o.at)}});Store.got.orders=true;fresh()},lost)}
+const lost=e=>{console.error(e);if(!loaded()&&ready){['products','orders','subscribers','codes'].forEach(k=>Store.got[k]=true);render()}if(auth.currentUser)toast('The live connection stopped. Refresh the page.')};
+async function begin(u){Store.user=u;Store.got={};fresh.on=false;$('#app').innerHTML=adminHTML(decodeURIComponent(location.hash.slice(1))||'admin');Splash.done();
   try{await FB.getDocsFromServer(FB.query(FB.collection(db,'orders'),FB.limit(1)))}catch(e){
     if(e.code!=='permission-denied')return gate(`<div class="box">${skylo()}<h1>We cannot reach the database</h1><p>Check your connection, then refresh this page.</p><button class="ab" data-act="signout">Sign out</button></div>`);
     return gate(`<div class="box">${skylo()}<h1>This account cannot open the admin</h1><p>${esc(u.email)} is not the owner in the database rules, or the rules have not been published yet.</p><button class="ab" data-act="signout">Sign out</button></div>`)}
   const L=(q,f)=>stops.push(FB.onSnapshot(q,f,lost));
-  L(FB.query(FB.collection(db,'products')),q=>{Store.data.products=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.created-b.created);fresh()});
-  L(FB.query(FB.collection(db,'subscribers'),FB.orderBy('at','desc'),FB.limit(500)),q=>{Store.data.subscribers=q.docs.map(d=>({...d.data(),at:toMs(d.data().at)}));fresh()});
-  L(FB.collection(db,'codes'),q=>{Store.data.codes=q.docs.map(d=>({...d.data(),code:d.id}));fresh()});watchOrders();
-  L(FB.doc(db,'settings','store'),d=>{if(!d.exists()){if(d.metadata.fromCache)return;ready=false;return setup()}Store.data.settings=d.data();if(!ready){ready=true;render()}else fresh()})}
+  L(FB.query(FB.collection(db,'products')),q=>{Store.data.products=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.created-b.created);Store.got.products=true;fresh()});
+  L(FB.query(FB.collection(db,'subscribers'),FB.orderBy('at','desc'),FB.limit(500)),q=>{Store.data.subscribers=q.docs.map(d=>({...d.data(),at:toMs(d.data().at)}));Store.got.subscribers=true;fresh()});
+  L(FB.collection(db,'codes'),q=>{Store.data.codes=q.docs.map(d=>({...d.data(),code:d.id}));Store.got.codes=true;fresh()});watchOrders();
+  L(FB.doc(db,'settings','store'),d=>{if(!d.exists()){if(d.metadata.fromCache)return;ready=false;return setup()}Store.data.settings=d.data();if(!ready){ready=true;fresh.on=loaded();render()}else fresh()})}
 addEventListener('hashchange',()=>{closeAll();render()});
 addEventListener('beforeunload',e=>{if(adm.dirty)e.preventDefault()});
 document.addEventListener('click',e=>{

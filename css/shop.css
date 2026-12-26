@@ -195,13 +195,10 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .dark dialog,dialog.dark{background:color-mix(in srgb,var(--sky) 6%,var(--page))}.dark dialog::backdrop{background:rgb(3 7 18/.72)}
 .dark .sw [aria-pressed=true]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 40%,transparent),0 0 0 3px var(--page),0 0 0 5px var(--ink)}.dark .dots [aria-pressed=true]::before{border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}
 /* hero: garments float in their own light, everything leans to the pointer */
-.hero:not(.photo)::before,.banner:not(.photo)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--px,72%) var(--py,40%),color-mix(in srgb,#fff 34%,transparent),transparent);mix-blend-mode:soft-light}
 .float{translate:calc(var(--mx,0)*-26px) calc(var(--my,0)*-18px);transition:translate .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 44px rgb(0 0 0/.5))}
 .at-home .top{backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
 @supports(animation-timeline:scroll()){.at-home .top{animation:glass linear both;animation-timeline:scroll(root);animation-range:0 140px}}@keyframes glass{from{background:transparent;backdrop-filter:blur(0)}}
 /* product tiles */
-.pic{transition:box-shadow .4s}.pic::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sky) 40%,transparent);opacity:0;transition:opacity .3s}
-@media(hover:hover){.card:hover .pic{box-shadow:0 30px 44px -30px color-mix(in srgb,var(--night) 60%,transparent)}.dark .card:hover .pic{box-shadow:0 0 60px -14px color-mix(in srgb,var(--sky) 50%,transparent)}.card:hover .pic::after{opacity:1}}
 .add,.add:hover{background:none;isolation:isolate}.add::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--page);transition:background .2s}.btn-slanted .add::before{transform:skewX(-12deg)}.btn-rounded .add::before{border-radius:50%}.add:hover::before{background:var(--aqua)}
 .grid{row-gap:44px}.meta>a{font-size:17px}
 /* category tiles: light falling through a slanted window */
@@ -241,4 +238,27 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .modeswap::view-transition-old(root){animation:none}.modeswap::view-transition-new(root){animation:lens .75s cubic-bezier(.6,0,.2,1) both}@keyframes lens{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
 .tools [data-act=mode] svg{transition:rotate .4s}.tools [data-act=mode]:hover svg{rotate:-24deg}
 @container shop (max-width:360px){.tools{gap:0}.home .logo{height:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- opening animation: the logo's S fills with light, then its two slashes strike ---------- */
+#splash{position:fixed;inset:0;z-index:200;background:#2DE8C4;clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%);animation:splashgone 0s 9s forwards}@keyframes splashgone{to{visibility:hidden}}
+#splash>div{position:absolute;inset:0;display:grid;place-items:center;background:#0E1B3D;clip-path:inherit}
+#splash svg{width:clamp(150px,20vw,230px);overflow:visible}
+#splash .s0{fill:#A9D6F5;opacity:.13}#splash .s1{fill:#A9D6F5;transform:skewX(-24deg);animation:sfill .85s .1s cubic-bezier(.6,0,.2,1) both}@keyframes sfill{from{transform:skewX(-24deg) translateX(-2400px)}}
+#splash .s2{fill:#fff;opacity:.55;transform:skewX(-24deg) translateX(-900px);animation:sgleam 1.5s 1s ease-in-out infinite}@keyframes sgleam{to{transform:skewX(-24deg) translateX(2500px)}}
+#splash .q{fill:#2DE8C4;animation:strike .38s cubic-bezier(.2,.9,.2,1) both,qpulse 1s 1.35s ease-in-out infinite alternate}#splash .q1{animation-delay:.62s,1.35s}#splash .q2{animation-delay:.76s,1.6s}
+@keyframes strike{from{opacity:0;transform:translate(230px,-440px)}}@keyframes qpulse{to{opacity:.3}}
+#splash.out{pointer-events:none}#splash.out,#splash.out>div{clip-path:polygon(140% 0,140% 0,100% 100%,100% 100%);transition:clip-path .62s cubic-bezier(.7,0,.2,1)}#splash.out{transition-delay:.045s}
+.splashing #app *,.splashing #app *::before,.splashing #app *::after{animation-play-state:paused!important}
+
+/* ---------- placeholders while loading ---------- */
+.sk{--a:color-mix(in srgb,var(--ink) 9%,var(--page));--b:color-mix(in srgb,var(--sky) 34%,var(--page));display:block;max-width:100%;background:linear-gradient(110deg,var(--a) 38%,var(--b) 50%,var(--a) 62%) 0 0/300% 100%;animation:sk 1.5s linear infinite}@keyframes sk{from{background-position:100% 0}to{background-position:-50% 0}}
+.skel{pointer-events:none}.shop.skel{min-height:100vh}.skel .top nav{align-items:center}.skel .pic{background-color:transparent}.skel :is(.pic,figure).sk{--a:color-mix(in srgb,var(--sky) 20%,var(--page));--b:color-mix(in srgb,var(--sky) 48%,var(--page));background:linear-gradient(110deg,var(--a) 38%,var(--b) 50%,var(--a) 62%) 0 0/300% 100%!important}
+:is(#sum,.obox) .sk{--a:color-mix(in srgb,var(--ink) 11%,var(--soft));--b:color-mix(in srgb,var(--sky) 60%,var(--soft))}
+.kp .sk,.side .sk{--ink:var(--on-mid);--page:var(--mid)}.kp div>.sk{display:block}
+.sk-line{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px 0}.sk-row{display:flex;justify-content:space-between;margin-top:14px}.sk-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.sk-steps{display:flex;gap:8px;max-width:760px;margin-top:34px}
+.sk-tr{gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.sk-tr:first-child{border:0}.sk-tr{display:flex}.sk-tr>div{flex:1}.sk-bars{display:flex;align-items:end;gap:8px;height:210px}
+/* a photo or panel that is still being fetched */
+.ld{position:relative;overflow:hidden}.ld::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,color-mix(in srgb,var(--page) 60%,transparent) 50%,transparent 62%) 0 0/300% 100%;animation:sk 1.3s linear infinite}
+@container shop (max-width:700px){.skel .gal figure:nth-child(2){display:none}.skel .gal figure{flex-basis:100%}}@media(max-width:620px){.sk-form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
