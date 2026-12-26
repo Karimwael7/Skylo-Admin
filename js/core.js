@@ -39,6 +39,6 @@ const Mode={get(){try{return localStorage.getItem('skylo-mode')}catch(e){}},set(
 function themeVars(s){
   const l=s.look,m=hexOk(l.midnight),f=FONTS[l.font]?l.font:'Archivo';
   if(f!=='Archivo'&&!$(`link[data-f="${f}"]`)){const k=document.createElement('link');k.rel='stylesheet';k.dataset.f=f;k.href='https://fonts.googleapis.com/css2?family='+f.replace(' ','+')+(f==='Anton'?'':':wght@400..700')+'&display=swap';document.head.append(k)}
-  if(DARK){const night=inkOn(m,'#0B1022','#F3F8FD');return `--night:${m};--sky:${hexOk(l.sky)};--mid:${hexOk(l.sky)};--aqua:${hexOk(l.aqua)};--page:${m};--ink:${night};--on-mid:${inkOn(l.sky,m)};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${night};--head:'${f}'`}
-  return `--night:${m};--sky:${hexOk(l.sky)};--mid:${m};--aqua:${hexOk(l.aqua)};--page:${hexOk(l.page)};--ink:${inkOn(l.page,m)};--on-mid:${inkOn(m,'#0B1022')};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${inkOn(l.sky,m)};--head:'${f}'`;
+  if(DARK){const night=inkOn(m,'#0B1022','#F3F8FD');return `--night:${m};--on-night:${night};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${hexOk(l.sky)};--aqua:${hexOk(l.aqua)};--page:${m};--ink:${night};--on-mid:${inkOn(l.sky,m)};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${night};--head:'${f}'`}
+  return `--night:${m};--on-night:${inkOn(m,'#0B1022','#F3F8FD')};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${m};--aqua:${hexOk(l.aqua)};--page:${hexOk(l.page)};--ink:${inkOn(l.page,m)};--on-mid:${inkOn(m,'#0B1022')};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${inkOn(l.sky,m)};--head:'${f}'`;
 }
