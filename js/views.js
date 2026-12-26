@@ -50,7 +50,14 @@ const homeHTML=()=>(seen=new Set(),S().sections).filter(s=>s.on&&SEC[s.type]).ma
 // Changes the colours in place, so nothing on the page is redrawn or lost
 function paint(){const v=themeVars(S()),e=$('.shop'),d=document.documentElement;document.body.classList.toggle('dark',DARK);document.body.style.cssText=v;d.style.colorScheme=DARK?'dark':'light';Mode.set(DARK?'dark':'light','skylo-mode-last');
   let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=hexOk(S().look.midnight);
-  if(!e)return;e.style.cssText=v;e.classList.toggle('dark',DARK);const b=$('.tools [data-act=mode]',e);b.setAttribute('aria-label',DARK?'Switch to light mode':'Switch to dark mode');b.innerHTML=I(DARK?IC.sun:IC.moon)}
+  if(!e)return;e.style.cssText=v;e.classList.toggle('dark',DARK);const b=$('.tools [data-act=mode]',e);b.setAttribute('aria-label',DARK?'Switch to light mode':'Switch to dark mode');b.innerHTML=I(DARK?IC.sun:IC.moon);Lift.size();Lift.draw(Lift.p)}
+// The header logo starts large in the middle of the main banner. As the page scrolls it moves up with the banner while it
+// shrinks, and lands in the middle of the header. p is 0 at the top of the page and 1 once it has landed.
+const Lift={p:0,
+  size(root=document){const h=$('.at-home .hs:first-child .hero',root),a=$('.home',root),l=a?.firstElementChild;this.on=!!(h&&l);if(!this.on){if(l)l.style.transform='';return}
+    const W=h.clientWidth,bar=$('.top',root);
+    this.el=l;this.k=(W<=700?W*.84:Math.min(W*.64,860))/(parseFloat(getComputedStyle(l).width)||116);this.d=h.clientHeight/2-bar.clientHeight/2},
+  draw(p){this.p=p;if(!this.on)return;const q=1-p;this.el.style.transform=p>=1?'':`translateY(${(this.d*q).toFixed(2)}px) scale(${(this.k**q).toFixed(4)})`;this.el.style.pointerEvents=p>=1?'':'none'}};
 const frame=(b,cls='')=>`<div class="shop btn-${esc(S().look.buttons)} ${cls} ${DARK?'dark':''}" style="${themeVars(S())}"><button class="skip" data-act="skip">Skip to content</button>${header()}<main id="main" tabindex="-1">${b}</main>${footer()}</div>`;
 
 

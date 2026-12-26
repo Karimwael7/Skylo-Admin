@@ -262,3 +262,16 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .ld{position:relative;overflow:hidden}.ld::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,color-mix(in srgb,var(--page) 60%,transparent) 50%,transparent 62%) 0 0/300% 100%;animation:sk 1.3s linear infinite}
 @container shop (max-width:700px){.skel .gal figure:nth-child(2){display:none}.skel .gal figure{flex-basis:100%}}@media(max-width:620px){.sk-form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- logo in the middle: large in the main banner, then it lands in the header (see Lift in js/views.js) ---------- */
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);position:relative}.top .wrap>*{grid-row:1}.top .home{grid-column:2;margin:0;position:relative;z-index:1}.top :is(nav,.burger){grid-column:1;justify-self:start}.top .tools{grid-column:3;justify-self:end}
+.home>*{transform-origin:50% 50%}.home .logo-text{display:inline-block;white-space:nowrap}
+.at-home .hs:first-child .hero{height:clamp(560px,100svh,1000px);min-height:0;align-items:flex-end;padding:68px 0 clamp(44px,7svh,76px)}
+.at-home .hs:first-child .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.at-home .hs:first-child .hero :is(p){max-width:44ch;margin:0 auto 22px;text-align:center}.at-home .hs:first-child .hero .btns{justify-content:center;margin:0;padding:0}
+.at-home .hs:first-child .panes{inset:0 25%;opacity:.62}.at-home .hs:first-child .float{right:auto;left:50%;bottom:-3%;height:88%;width:auto;margin-left:-44svh}
+.biglogo{position:absolute;left:50%;top:50%;width:min(64cqi,860px);transform:translate(-50%,-50%);z-index:2;line-height:0}.biglogo .logo{width:100%;height:auto;max-width:none}.skel.at-home .home{visibility:hidden}
+@container shop (max-width:700px){.at-home .hs:first-child .hero{height:clamp(520px,100svh,860px)}.at-home .hs:first-child .panes{inset:0 0 0 0}.biglogo{width:84cqi}
+ .at-home .hs:first-child .float{height:auto;width:96cqi;margin-left:-48cqi;bottom:12%}
+ .top .tools [data-act=mode]{position:absolute;left:52px;top:12px}.skel .top .tools .sk:first-child{display:none}}
+.at-home .hs:first-child .hero.photo::after{background:linear-gradient(color-mix(in srgb,var(--night) 58%,transparent),color-mix(in srgb,var(--night) 52%,transparent) 50%,color-mix(in srgb,var(--night) 78%,transparent))}
