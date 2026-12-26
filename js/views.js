@@ -18,10 +18,17 @@ const pimg=(id,back,ci=0)=>{const p=byId(id),c=p?.colors[ci]||(ci?null:p?.colors
 
 const pairs=t=>String(t||'').split('\n').map(x=>{const i=x.indexOf('|');return i<0?[x.trim(),'']:[x.slice(0,i).trim(),x.slice(i+1).trim()]}).filter(x=>x[0]);
 let seen=new Set(); // products already on the home page, so a row can skip them
+// The main banner's product: its first colour from the front and its second colour from the back, cut out, on either side of the logo
+const duoSets=p=>{const c=p.colors.map(c=>c.imgs.filter(th)).filter(a=>a.length);return c.length?[c[0],c[1]||c[0]]:[]};
+const duoShots=p=>{const [a,b]=duoSets(p).map(Cut.sort);return a?[a[0],b[1]||b[0]].filter((m,i,l)=>l.indexOf(m)===i):[]};
+const duoHTML=p=>duoSets(p).flat().every(Cut.get)?duoShots(p).map((m,i)=>`<a href="#product-${esc(p.id)}" aria-label="${esc(p.name)}" ${i?'tabindex="-1" aria-hidden="true"':''}><img src="${Cut.get(m).u}" alt="" class="${Cut.get(m).low?'low':''}" draggable="false"></a>`).join(''):'';
+async function showDuo(root=document){for(const e of $$('.duo',root)){const p=byId(e.dataset.id);if(!p)continue;
+  if(!e.children.length){await Promise.all(duoSets(p).flat().map(Cut.small));if(!e.isConnected)continue;e.innerHTML=duoHTML(p)}
+  duoShots(p).forEach(async(m,i)=>{await Cut.big(m);const im=$$('img',e)[i];if(im&&im.src!==Cut.get(m).u)im.src=Cut.get(m).u})}}
 const SEC={
-  hero(s){seen.add(s.product);const im=th(s.image),a=pimg(s.product),b=pimg(s.product,1,1)||pimg(s.product,1);
-    return `<section class="hero ${im?'photo':''}"><div class="bg" ${im?`style="background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
-    ${im?'':`<div class="panes"><i></i><i></i></div><div class="float">${b?pic(b,'f2'):''}${a?pic(a,'f1',byId(s.product)?.name):''}</div>`}
+  hero(s){seen.add(s.product);const im=th(s.image),p=!im&&byId(s.product);
+    return `<section class="hero ${im?'photo':p?'pair':''}"><div class="bg" ${im?`style="background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
+    ${im?'':`<div class="panes"><i></i><i></i></div>${p?`<div class="duo" data-id="${esc(p.id)}">${duoHTML(p)}</div>`:''}`}
     <div class="wrap"><h1>${String(s.title||'').split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')}</h1>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="btns">${btn(s.button,s.to)}${btn(s.button2,s.to2,'line')}</div></div></section>`},
   categories(s){const cs=S().categories.filter(c=>PR().some(p=>p.category===c));if(!cs.length)return '';
     return `<section class="wrap sec"><h2>${esc(s.title)}</h2><div class="cats" style="--n:${cs.length}">${cs.map((c,i)=>{const p=(PR().find(p=>p.category===c&&totalStock(p))||PR().find(p=>p.category===c)),n=PR().filter(p=>p.category===c).length,m=p&&th(p.colors[i%2&&p.colors[1]?1:0]?.imgs[0]);return `<a class="cat k${i%4}" href="#shop-${slug(c)}"><span class="shape">${m?`<img src="${m}" alt="" loading="lazy">`:''}</span><b>${esc(c)}</b><small>${n} ${n===1?'style':'styles'}</small></a>`}).join('')}</div></section>`},
@@ -55,8 +62,8 @@ function paint(){const v=themeVars(S()),e=$('.shop'),d=document.documentElement;
 // shrinks, and lands in the middle of the header. p is 0 at the top of the page and 1 once it has landed.
 const Lift={p:0,
   size(root=document){const h=$('.at-home .hs:first-child .hero',root),a=$('.home',root),l=a?.firstElementChild;this.on=!!(h&&l);if(!this.on){if(l)l.style.transform='';return}
-    const W=h.clientWidth,bar=$('.top',root);
-    this.el=l;this.k=(W<=700?W*.84:Math.min(W*.64,860))/(parseFloat(getComputedStyle(l).width)||116);this.d=h.clientHeight/2-bar.clientHeight/2},
+    const W=h.clientWidth,bar=$('.top',root),pair=h.classList.contains('pair'),tall=W<=900; // with a product in the banner the logo is smaller, and on phones it sits above the product
+    this.el=l;this.k=(pair?tall?W*.8:Math.min(W*.42,640):W<=700?W*.84:Math.min(W*.64,860))/(parseFloat(getComputedStyle(l).width)||116);this.d=h.clientHeight*(pair&&tall?.25:.5)-bar.clientHeight/2},
   draw(p){this.p=p;if(!this.on)return;const q=1-p;this.el.style.transform=p>=1?'':`translateY(${(this.d*q).toFixed(2)}px) scale(${(this.k**q).toFixed(4)})`;this.el.style.pointerEvents=p>=1?'':'none'}};
 const frame=(b,cls='')=>`<div class="shop btn-${esc(S().look.buttons)} ${cls} ${DARK?'dark':''}" style="${themeVars(S())}"><button class="skip" data-act="skip">Skip to content</button>${header()}<main id="main" tabindex="-1">${b}</main>${footer()}</div>`;
 
