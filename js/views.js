@@ -1,0 +1,67 @@
+// The storefront's look. The shop website shows it, and the admin website uses it for the live preview.
+let SO=null; // the admin sets this while it draws a preview of unsaved changes
+const S=()=>SO||Store.data.settings,PR=()=>Store.data.products.filter(p=>p.visible),byId=id=>Store.data.products.find(p=>p.id===id);
+const link=t=>'#'+esc(/^[a-z0-9-]*$/i.test(t||'')?(t||'home'):'home');
+
+/* ---------- pieces ---------- */
+function price(p){return p.was>p.price?`<span class="price"><b>${LE(p.price)}</b> <s>${LE(p.was)}</s></span>`:`<span class="price"><b>${LE(p.price)}</b></span>`}
+function card(p){
+  const out=!totalStock(p),c=p.colors[0]||{imgs:[]},f=th(c.imgs[0]),b=th(c.imgs[1]);
+  return `<article class="card${out?' out':''}"><a class="pic" href="#product-${esc(p.id)}" aria-label="${esc(p.name)}">${f?`<img src="${f}" alt="" loading="lazy" class="${b?'front':''}">`:'<span class="noimg">No photo yet</span>'}${b?`<img src="${b}" alt="" loading="lazy" class="backv">`:''}
+  ${out?'<span class="tag dark">Sold out</span>':p.was>p.price?`<span class="tag">Save ${LE(p.was-p.price)}</span>`:p.isNew?'<span class="tag light">New</span>':''}</a>
+  ${out?'':`<button class="add" data-act="quick" data-id="${esc(p.id)}" aria-label="Add ${esc(p.name)} to bag">${I(IC.plus,20)}</button>`}
+  <div class="meta"><a href="#product-${esc(p.id)}">${esc(p.name)}</a>${price(p)}<span class="dots">${p.colors.map((c,i)=>`<button data-act="swap" data-i="${i}" data-id="${esc(p.id)}" style="--c:${hexOk(c.hex)}" aria-label="Show ${esc(c.name)}" title="${esc(c.name)}" ${i?'':'aria-pressed="true"'}></button>`).join('')}</span></div></article>`}
+const grid=a=>`<div class="grid">${a.map(card).join('')}</div>`;
+const btn=(t,to,k='')=>t?`<a class="btn ${k}" href="${link(to)}"><span>${esc(t)}</span></a>`:'';
+const slashes='<i class="sl"></i><i class="sl"></i>';
+const pimg=(id,back,ci=0)=>{const p=byId(id),c=p?.colors[ci]||(ci?null:p?.colors[0]),m=c?.imgs[back?1:0]||(ci?c?.imgs[0]:null);return th(m)?m:null};
+
+const pairs=t=>String(t||'').split('\n').map(x=>{const i=x.indexOf('|');return i<0?[x.trim(),'']:[x.slice(0,i).trim(),x.slice(i+1).trim()]}).filter(x=>x[0]);
+let seen=new Set(); // products already on the home page, so a row can skip them
+const SEC={
+  hero(s){seen.add(s.product);const im=th(s.image),a=pimg(s.product),b=pimg(s.product,1,1)||pimg(s.product,1);
+    return `<section class="hero ${im?'photo':''}"><div class="skybg" ${im?`style="background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
+    ${im?'':`<div class="float">${b?pic(b,'f2'):''}${a?pic(a,'f1',byId(s.product)?.name):''}</div><div class="clouds"></div>`}
+    <div class="wrap"><h1>${String(s.title||'').split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')}</h1>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="btns">${btn(s.button,s.to)}${btn(s.button2,s.to2,'line')}</div></div></section>`},
+  categories(s){const cs=S().categories.filter(c=>PR().some(p=>p.category===c));if(!cs.length)return '';
+    return `<section class="wrap sec"><h2>${esc(s.title)}</h2><div class="cats" style="--n:${cs.length}">${cs.map((c,i)=>{const p=(PR().find(p=>p.category===c&&totalStock(p))||PR().find(p=>p.category===c)),n=PR().filter(p=>p.category===c).length,m=p&&th(p.colors[i%2&&p.colors[1]?1:0]?.imgs[0]);return `<a class="cat k${i%4}" href="#shop-${slug(c)}"><span class="shape">${m?`<img src="${m}" alt="" loading="lazy">`:''}</span><b>${esc(c)}</b><small>${n} ${n===1?'style':'styles'}</small></a>`}).join('')}</div></section>`},
+  products(s){let a=PR();const src=s.source;a=src==='new'?a.filter(p=>p.isNew):src==='featured'?a.filter(p=>p.featured):src==='sale'?a.filter(p=>p.was>p.price):src==='all'?a:a.filter(p=>p.category===src);if(s.skip)a=a.filter(p=>!seen.has(p.id));a=a.slice(0,+s.count||4);a.forEach(p=>seen.add(p.id));
+    if(!a.length)return '';return `<section class="wrap sec"><div class="row"><h2>${esc(s.title)}</h2><a class="more" href="#shop${['featured','all'].includes(src)?'':'-'+slug(src)}">View all</a></div>${grid(a)}</section>`},
+  banner(s){if(!s.title)return '';seen.add(s.product);const im=th(s.image),a=pimg(s.product),b=pimg(s.product,1);
+    return `<section class="banner ${im?'photo':''}">${im?pic(s.image,'full'):`<div class="art">${slashes}${b?pic(b,'b2'):''}${a?pic(a,'b1',byId(s.product)?.name):''}</div>`}<div class="wrap"><div class="txt"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${btn(s.button,s.to,'aqua')}</div></div></section>`},
+  facts(s){const p=S().payments||{},d=S().delivery||{},fees=(d.zones||[]).map(z=>+z.fee||0),lo=Math.min(...fees),a=[],how=[p.cod&&'cash on delivery',p.card&&'card',p.instapay&&'InstaPay'].filter(Boolean);
+    if(how.length)a.push([`Pay by ${how.join(', ').replace(/, ([^,]*)$/,' or $1')}`,how[1]?'Choose how at checkout.':p.cod?'Pay the courier when your order arrives.':'You get the details at checkout.']);
+    if(fees.length)a.push(Math.max(...fees)?[lo===Math.max(...fees)?`Delivery for ${LE(lo)}`:lo?`Delivery from ${LE(lo)}`:'Delivery to your door',+d.freeOver?`Free on orders of ${LE(d.freeOver)} or more.`:'The exact fee shows at checkout.']:['Free delivery','On every order.']);
+    a.push(...pairs(s.items));return a.length?`<section aria-label="${esc(s.title||'Buying facts')}"><ul class="wrap facts" style="--n:${Math.min(a.length,4)}">${a.slice(0,4).map(([h,t])=>`<li><b>${esc(h)}</b>${t?`<span>${esc(t)}</span>`:''}</li>`).join('')}</ul></section>`:''},
+  questions(s){const a=pairs(s.items).filter(x=>x[1]),w=S().contact.whatsapp;return a.length?`<section class="wrap sec qs"><div><h2>${esc(s.title)}</h2>${w?`<p class="ask">Something else? <a href="https://wa.me/${wa(w)}">Ask us on WhatsApp</a></p>`:''}</div><div>${a.map(([q,t])=>`<details><summary>${esc(q)}${I(IC.plus,20)}</summary><p>${esc(t)}</p></details>`).join('')}</div></section>`:''},
+  promises(s){return `<section class="wrap sec"><h2>${esc(s.title)}</h2><div class="prom">${String(s.items||'').split('\n').filter(x=>x.trim()).map(x=>{const[a,b]=x.split('|');return `<div><h3>${esc((a||'').trim())}</h3><p>${esc((b||'').trim())}</p></div>`}).join('')}</div></section>`},
+  text(s){return `<section class="wrap sec prose"><h2>${esc(s.title)}</h2>${paras(s.text)}${btn(s.button,s.to)}</section>`},
+  newsletter(s){return `<section class="news"><div class="wrap"><h2>${esc(s.title)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}<form data-form="news"><label class="vh" for="news-mail">Phone or email</label><input id="news-mail" required placeholder="Phone number or email" autocomplete="email"><button class="btn"><span>${esc(s.button||'Sign up')}</span></button></form></div></section>`}
+};
+const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
+
+function header(){const s=S(),n=(Store.data.cart||[]).reduce((a,i)=>a+i.qty,0),ann=s.announce.on?s.announce.text.split('\n').filter(x=>x.trim()):[];
+  return `${ann.length?`<div class="ann" style="--t:${ann.join('').length*.28+8}s">${ann.length>1?`<div class="tick">${[0,1].map(k=>`<div ${k?'aria-hidden="true"':''}>${[...ann,...ann].map((a,i)=>`<span ${i>=ann.length?'aria-hidden="true"':''}>${esc(a)}</span>${slashes}`).join('')}</div>`).join('')}</div>`:`<span>${esc(ann[0])}</span>`}</div>`:''}
+  <header class="top"><div class="wrap"><button class="ib burger" data-act="menu" aria-label="Menu">${I(IC.menu)}</button><a class="home" href="#home" aria-label="${esc(s.brand.name)} home">${logo('word',DARK)}</a><nav aria-label="Shop">${s.menu.map(m=>`<a href="${link(m.to)}">${esc(m.label)}</a>`).join('')}</nav><span class="tools"><button class="ib" data-act="mode" aria-label="${DARK?'Switch to light mode':'Switch to dark mode'}">${I(DARK?IC.sun:IC.moon)}</button><button class="ib" data-act="search" aria-label="Search">${I(IC.search)}</button><button class="ib" data-act="bag" aria-label="Bag, ${n} items">${I(IC.bag)}${n?`<b class="n">${n}</b>`:''}</button></span></div></header>`}
+const wa=n=>{let d=String(n||'').replace(/\D/g,'');return d.startsWith('0')?'2'+d:d};
+function footer(){const s=S(),c=s.contact,so=[['instagram','Instagram','https://instagram.com/'],['tiktok','TikTok','https://tiktok.com/@'],['facebook','Facebook','https://facebook.com/']].filter(x=>c[x[0]]);
+  return `<footer class="foot"><div class="wrap cols"><div><p class="about">${esc(s.footer.about)}</p></div><div><h3>Shop</h3><a href="#shop">All products</a>${s.categories.filter(c=>PR().some(p=>p.category===c)).map(x=>`<a href="#shop-${slug(x)}">${esc(x)}</a>`).join('')}</div><div><h3>Help</h3><a href="#track">Track your order</a>${s.pages.map(p=>`<a href="#page-${esc(p.id)}">${esc(p.title)}</a>`).join('')}</div><div><h3>Contact</h3>${c.phone?`<a href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${esc(c.phone)}</a>`:''}${c.whatsapp?`<a href="https://wa.me/${wa(c.whatsapp)}">WhatsApp</a>`:''}${c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''}${so.map(x=>`<a href="${x[2]+encodeURIComponent(c[x[0]].replace(/^@/,''))}">${x[1]}</a>`).join('')}${c.address?`<span>${esc(c.address)}</span>`:''}</div></div><div class="wrap big">${logo('word',1)}</div><div class="wrap legal"><span>© ${new Date().getFullYear()} ${esc(s.brand.name)}</span></div></footer>`}
+const homeHTML=()=>(seen=new Set(),S().sections).filter(s=>s.on&&SEC[s.type]).map(s=>`<div class="hs" data-sec="${esc(s.id)}">${SEC[s.type](s)}</div>`).join('');
+// Changes the colours in place, so nothing on the page is redrawn or lost
+const tintOf=()=>DARK?(S().look.midnight.toLowerCase()==='#0e1b3d'?'':'tint'):S().look.sky.toLowerCase()==='#a9d6f5'?'':'tint';
+function paint(){const v=themeVars(S()),e=$('.shop'),d=document.documentElement;document.body.classList.toggle('dark',DARK);document.body.style.cssText=v;d.style.colorScheme=DARK?'dark':'light';Mode.set(DARK?'dark':'light','skylo-mode-last');
+  let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=hexOk(S().look[DARK?'midnight':'page']);
+  if(!e)return;e.style.cssText=v;e.classList.toggle('dark',DARK);e.classList.remove('tint');if(tintOf())e.classList.add('tint');$('.home',e).innerHTML=logo('word',DARK);const b=$('.tools [data-act=mode]',e);b.setAttribute('aria-label',DARK?'Switch to light mode':'Switch to dark mode');b.innerHTML=I(DARK?IC.sun:IC.moon)}
+const frame=(b,cls='')=>`<div class="shop btn-${esc(S().look.buttons)} ${cls} ${tintOf()} ${DARK?'dark':''}" style="${themeVars(S())}"><button class="skip" data-act="skip">Skip to content</button>${header()}<main id="main" tabindex="-1">${b}</main>${footer()}</div>`;
+
+
+/* ---------- orders, used by both websites ---------- */
+const thumbOf=i=>{const p=byId(i.id);return th((p?.colors.find(c=>c.name===i.color)||p?.colors[0])?.imgs[0])};
+const STEPS=[['new','Received'],['packed','Packed'],['shipped','On the way'],['delivered','Delivered']];
+const stepsHTML=o=>o.status==='cancelled'?'<p class="err">This order was cancelled.</p>':`<ol class="steps">${STEPS.map(([k,l],i)=>`<li class="${i<=STEPS.findIndex(s=>s[0]===o.status)?'on':''}">${l}</li>`).join('')}</ol>`;
+const orderBox=o=>`<div class="obox"><ul class="lines mini">${o.items.map(i=>`<li>${thumbOf(i)?`<img src="${thumbOf(i)}" alt="">`:'<span></span>'}<div>${esc(i.name)}<small>${esc(i.color)}, ${esc(i.size)} × ${i.qty}</small></div><b>${LE(i.price*i.qty)}</b></li>`).join('')}</ul><dl><dt>Subtotal</dt><dd>${LE(o.sub)}</dd>${o.discount?`<dt>Discount ${esc(o.code)}</dt><dd>−${LE(o.discount)}</dd>`:''}<dt>Delivery</dt><dd>${o.fee?LE(o.fee):'Free'}</dd><dt class="tot">Total</dt><dd class="tot">${LE(o.total)}</dd></dl></div>`;
+const guideTable=t=>{const r=t.split('\n').filter(Boolean).map(l=>l.split('|').map(x=>esc(x.trim())));return `<table><thead><tr>${r[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+
+/* ---------- dialogs ---------- */
+function openModal(html,cls=''){const d=$('#modal');d.style.cssText=S()?themeVars(S()):'';d.className='modal shopx btn-'+(S()?.look.buttons||'slanted')+' '+cls;d.innerHTML=html;if(!d.open)d.showModal()}
+const closeAll=()=>$$('dialog').forEach(d=>d.open&&d.close());
