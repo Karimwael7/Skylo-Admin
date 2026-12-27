@@ -39,7 +39,8 @@ const Mode={get(){try{return localStorage.getItem('skylo-mode')}catch(e){}},set(
 // The brand colours. zone says whether the header, main banner and footer are light or dark in light mode.
 const SKYLO={sky:'#BEB1A1',midnight:'#000000',aqua:'#E11111',page:'#FFFFFF',zone:'light'},SKYLO_BLUE={sky:'#A9D6F5',midnight:'#0E1B3D',aqua:'#2DE8C4',page:'#FFFFFF',zone:'dark'};
 // Settings saved before December 2026's change have no zone. If they still hold the old blue they take the new colours; colours the owner chose are kept.
-function fresher(s){const l=s?.look;if(l&&!l.zone){const old=['sky','midnight','aqua','page'].every(k=>String(l[k]).toUpperCase()===SKYLO_BLUE[k]);Object.assign(l,old?SKYLO:{zone:'light'})}return s}
+function fresher(s){const l=s?.look;if(l&&!l.zone){const old=['sky','midnight','aqua','page'].every(k=>String(l[k]).toUpperCase()===SKYLO_BLUE[k]);Object.assign(l,old?SKYLO:{zone:'light'})}
+  s?.sections?.forEach(x=>{if(x.type==='hero'&&(x.image||!x.images)){x.images=[...(x.image?[x.image]:[]),...(x.images||[]).filter(m=>m.id!==x.image?.id)];x.image=null}});return s} // the main banner's one photo became a list
 const lit=s=>s.look.zone!=='dark';
 function themeVars(s){
   const l=s.look,m=hexOk(l.midnight),f=FONTS[l.font]?l.font:'Archivo';

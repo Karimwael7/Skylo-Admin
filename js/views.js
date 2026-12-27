@@ -25,11 +25,32 @@ const duoHTML=p=>duoSets(p).flat().every(Cut.get)?duoShots(p).map((m,i)=>`<a hre
 async function showDuo(root=document){for(const e of $$('.twin',root)){const p=byId(e.dataset.id);if(!p)continue;
   if(!e.children.length){await Promise.all(duoSets(p).flat().map(Cut.small));if(!e.isConnected)continue;e.innerHTML=duoHTML(p)}
   duoShots(p).forEach(async(m,i)=>{await Cut.big(m);const im=$$('img',e)[i];if(im&&im.src!==Cut.get(m).u)im.src=Cut.get(m).u})}}
+// The main banner's photos, in order. Older settings had one, in image.
+const covers=s=>(s.images||(s.image?[s.image]:[])).filter(th);
+// Slides the main banner's photos. The next photo is fetched before it is needed, so a slow connection never shows a gap.
+const Slides={at:{},start(root=document,first){$$('.slides[data-every]',root).forEach(e=>this.run(e,first))},
+  run(el,first){const hero=el.closest('.hero'),nav=$('.cnav',hero),all=[...el.children],n=all.length,{id,anim,speed}=el.dataset,every=el.dataset.every*1000,ms={slow:1700,fast:650}[speed]||1100,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let i=Math.max(0,all.findIndex(e=>e.classList.contains('on'))),t,turn=0,moving=[],held=calm;
+    const bg=k=>all[k].firstElementChild,sleep=d=>new Promise(r=>setTimeout(r,d));
+    const load=async k=>{const b=bg(k),f=b.dataset.lazy;if(!f)return;const u=await photo(f);if(!u)return;const m=new Image();m.src=u;await m.decode().catch(()=>{});b.style.backgroundImage=`url("${u}")`;delete b.dataset.lazy};
+    const drift=k=>{if(anim==='zoom'&&!calm)bg(k).animate([{scale:1},{scale:1.1}],{duration:every+ms*2,easing:'linear',fill:'forwards'})};
+    const wait=(d=every)=>{clearTimeout(t);if(!held)t=setTimeout(()=>{if(!el.isConnected)return;if(document.hidden||hero.getBoundingClientRect().bottom<0)return wait(1000);go((i+1)%n,1)},d)};
+    const mark=()=>{if(!nav)return;$$('[data-k]',nav).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const h=$('.hold',nav);h.classList.toggle('off',held);h.setAttribute('aria-label',held?'Play the photos':'Pause the photos')};
+    const go=async(k,dir)=>{if(k===i)return;clearTimeout(t);const my=++turn;await Promise.race([load(k),sleep(3000)]);if(my!==turn||!el.isConnected)return;
+      moving.forEach(a=>a.finish());moving=[];const a=all[i],b=all[k];all.forEach(e=>e.classList.remove('on','was'));a.classList.add('was');b.classList.add('on');i=this.at[id]=k;mark();
+      if(!calm){const o={duration:ms,easing:anim==='slide'?'cubic-bezier(.65,0,.15,1)':'ease-in-out'};drift(k);
+        moving=anim==='slide'?[b.animate([{transform:`translateX(${100*dir}%)`},{transform:'none'}],o),a.animate([{transform:'none'},{transform:`translateX(${-32*dir}%)`}],o)]:[b.animate([{opacity:0},{opacity:1}],o)];
+        await Promise.all(moving.map(x=>x.finished)).catch(()=>{});if(my!==turn)return}
+      a.classList.remove('was');wait();load((k+1)%n)};
+    nav?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)go(+b.dataset.k,+b.dataset.k>i?1:-1);else{held=!held;mark();held?clearTimeout(t):wait()}});
+    let x=0,y=0;hero.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+    hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)go((i+(dx<0?1:n-1))%n,dx<0?1:-1)},{passive:true});
+    mark();drift(i);wait(first);load((i+1)%n)}};
 const SEC={
-  hero(s){seen.add(s.product);const im=th(s.image),p=byId(s.product);
-    return `<section class="hero ${im?'photo':''} ${p?'pair':''} ${s.bigLogo===false?'still':''}"><div class="bg" ${im?`style="--blur:${Math.min(100,Math.max(0,+s.blur||0))};background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
-    ${im?'':'<div class="panes"><i></i><i></i></div>'}${p?`<div class="twin" data-id="${esc(p.id)}">${duoHTML(p)}</div>`:''}
-    <div class="wrap"><h1>${String(s.title||'').split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')}</h1>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="btns">${btn(s.button,s.to)}${btn(s.button2,s.to2,'line')}</div></div></section>`},
+  hero(s){seen.add(s.product);const im=covers(s),n=im.length,k=(Slides.at[s.id]||0)%(n||1),p=byId(s.product),words=!!s.words;let i=0;
+    const line=l=>l.split(/\s+/).filter(Boolean).map(w=>`<span class="w"><span style="--i:${i++}">${esc(w)}</span></span>`).join(' ');
+    return `<section class="hero ${n?'photo':''} ${p?'pair':''} ${s.bigLogo===false||words?'still':''} ${words?'words':''}" style="--blur:${Math.min(100,Math.max(0,+s.blur||0))}">${n?`<div class="slides" ${n>1?`data-id="${esc(s.id)}" data-every="${Math.min(15,Math.max(2,+s.every||5))}" data-anim="${esc(s.anim||'slide')}" data-speed="${esc(s.speed||'normal')}"`:''}>${im.map((m,j)=>`<div class="slide ${j===k?'on':''}"><div class="bg" style="background-image:url('${th(m)}')" ${j===k?'data-fsbg':'data-lazy'}="${esc(m.id)}"></div></div>`).join('')}</div>`:'<div class="bg"></div><div class="panes"><i></i><i></i></div>'}${p?`<div class="twin" data-id="${esc(p.id)}">${duoHTML(p)}</div>`:''}
+    <div class="wrap"><h1>${String(s.title||'').split('\n').map(line).filter(Boolean).join(words?'<br>':' ')}</h1>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="btns">${btn(s.button,s.to)}${btn(s.button2,s.to2,'line')}</div></div>${n>1&&s.dots!==false?`<div class="cnav" role="group" aria-label="Cover photos">${im.map((m,j)=>`<button type="button" data-k="${j}" aria-label="Photo ${j+1}" aria-pressed="${j===k}"></button>`).join('')}<button type="button" class="hold" aria-label="Pause the photos"></button></div>`:''}</section>`},
   categories(s){const cs=S().categories.filter(c=>PR().some(p=>p.category===c));if(!cs.length)return '';
     return `<section class="wrap sec"><h2>${esc(s.title)}</h2><div class="cats" style="--n:${cs.length}">${cs.map((c,i)=>{const p=(PR().find(p=>p.category===c&&totalStock(p))||PR().find(p=>p.category===c)),n=PR().filter(p=>p.category===c).length,m=p&&th(p.colors[i%2&&p.colors[1]?1:0]?.imgs[0]);return `<a class="cat k${i%4}" href="#shop-${slug(c)}"><span class="shape">${m?`<img src="${m}" alt="" loading="lazy">`:''}</span><b>${esc(c)}</b><small>${n} ${n===1?'style':'styles'}</small></a>`}).join('')}</div></section>`},
   products(s){let a=PR();const src=s.source;a=src==='new'?a.filter(p=>p.isNew):src==='featured'?a.filter(p=>p.featured):src==='sale'?a.filter(p=>p.was>p.price):src==='all'?a:a.filter(p=>p.category===src);if(s.skip)a=a.filter(p=>!seen.has(p.id));a=a.slice(0,+s.count||4);a.forEach(p=>seen.add(p.id));

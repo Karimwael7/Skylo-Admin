@@ -319,3 +319,22 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 /* big logo switched off: the logo stays in the header, so the pieces take the room in the middle, above the buttons */
 .at-home .hs:first-child .still .twin{inset:84px 0 calc(clamp(44px,7svh,76px) + 66px);gap:4cqi}.at-home .hs:first-child .still .twin a{width:min(36cqi,560px);height:min(94%,44cqi)}
 @container shop (max-width:900px){.at-home .hs:first-child .still .twin{gap:0}.at-home .hs:first-child .still .twin a{width:56cqi;height:min(100%,74cqi)}}
+/* ---------- cover photos that slide (Slides in js/views.js) ---------- */
+.slides{position:absolute;inset:0;overflow:hidden;isolation:isolate}.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden}.slide.was{visibility:visible;z-index:1}.slide.on{visibility:visible;z-index:2}
+.cnav{position:absolute;inset:auto 0 0;z-index:3;height:44px;display:flex;justify-content:center;align-items:center;pointer-events:none}.cnav button{pointer-events:auto;width:36px;height:44px;border:0;padding:0;background:none;color:var(--on-night);display:grid;place-items:center;cursor:pointer}
+.cnav [data-k]::before{content:"";width:26px;height:4px;transform:skewX(-24deg);background:currentColor;opacity:.42;transition:opacity .3s}.cnav [aria-pressed=true]::before{opacity:1}
+.cnav .hold::before{content:"";width:10px;height:12px;border:solid currentColor;border-width:0 3px;opacity:.75}.cnav .hold.off::before{width:0;height:0;border-width:6px 0 6px 11px;border-color:transparent currentColor}
+.cnav button:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+/* ---------- bold text on the left of the cover, with the buttons under it ---------- */
+.at-home .hs:first-child .hero.words{align-items:center;padding:68px 0 44px}
+.at-home .hs:first-child .hero.words h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;max-width:min(60cqi,900px);font-size:clamp(44px,6cqi,96px);line-height:.98}
+.at-home .hs:first-child .hero.words p{margin:22px 0 0;max-width:42ch;text-align:left;white-space:pre-line;font-size:clamp(17px,1.4cqi,21px)}.at-home .hs:first-child .hero.words .btns{justify-content:flex-start;margin-top:32px;padding-left:9px}
+.at-home .hs:first-child .hero.photo.words::after{background:linear-gradient(90deg,color-mix(in srgb,var(--night) 80%,transparent),color-mix(in srgb,var(--night) 46%,transparent) 52%,color-mix(in srgb,var(--night) 12%,transparent)),linear-gradient(color-mix(in srgb,var(--night) 52%,transparent),transparent 24%)}
+.at-home .hs:first-child .words.pair h1{max-width:50cqi;font-size:clamp(40px,5cqi,84px)}.at-home .hs:first-child .words.pair p{max-width:min(42ch,44cqi)}
+.at-home .hs:first-child .words .twin{inset:68px 2cqi 44px 52%;gap:0}.at-home .hs:first-child .words .twin a{width:min(24cqi,420px);height:min(90%,32cqi)}
+@container shop (max-width:900px){.at-home .hs:first-child .words .twin a{margin-inline:-1cqi}}
+@container shop (max-width:700px){.at-home .hs:first-child .hero.words{align-items:flex-end;padding:84px 0 56px}.at-home .hs:first-child .hero.words h1{max-width:none;font-size:clamp(38px,11.6cqi,64px)}.at-home .hs:first-child .hero.words p{margin-top:14px;max-width:34ch}.at-home .hs:first-child .hero.words .btns{margin-top:22px}
+ .at-home .hs:first-child .hero.photo.words::after{background:linear-gradient(color-mix(in srgb,var(--night) 50%,transparent),color-mix(in srgb,var(--night) 10%,transparent) 26%,color-mix(in srgb,var(--night) 58%,transparent) 62%,color-mix(in srgb,var(--night) 88%,transparent))}
+ .at-home .hs:first-child .words .twin{inset:74px 0 46%}.at-home .hs:first-child .words .twin a{width:52cqi;height:100%;margin-inline:-3cqi}}
+/* with the offers strip showing, the cover still ends at the bottom of the screen */
+.at-home .ann~main .hs:first-child .hero{height:clamp(540px,calc(100svh - 38px),1000px)}@container shop (max-width:700px){.at-home .ann~main .hs:first-child .hero{height:clamp(520px,calc(100svh - 38px),860px)}}
