@@ -38,7 +38,7 @@ h1,h2,h3{font-family:var(--head),Archivo,sans-serif;font-stretch:125%;line-heigh
 
 .hero{position:relative;overflow:hidden;color:var(--on-sky);background:var(--sky);height:clamp(560px,52cqi,740px);display:flex;align-items:center}
 .at-home .hs:first-child .hero{margin-top:-68px;padding-top:68px;height:clamp(620px,56cqi,800px)}
-.bg{position:absolute;inset:0;background:center/cover}
+.bg{--b:calc(var(--blur,0)*max(.025cqi,.16px));position:absolute;inset:calc(var(--b)*-2);background:center/cover;filter:blur(var(--b))}
 .hero.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--night) 88%,transparent),transparent 72%)}
 .hero .wrap{position:relative;z-index:2}
 .hero h1{font-size:clamp(42px,7cqi,100px);line-height:.95;font-weight:900;max-width:8.6em;width:56%}

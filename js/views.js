@@ -27,7 +27,7 @@ async function showDuo(root=document){for(const e of $$('.twin',root)){const p=b
   duoShots(p).forEach(async(m,i)=>{await Cut.big(m);const im=$$('img',e)[i];if(im&&im.src!==Cut.get(m).u)im.src=Cut.get(m).u})}}
 const SEC={
   hero(s){seen.add(s.product);const im=th(s.image),p=!im&&byId(s.product);
-    return `<section class="hero ${im?'photo':p?'pair':''}"><div class="bg" ${im?`style="background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
+    return `<section class="hero ${im?'photo':p?'pair':''}"><div class="bg" ${im?`style="--blur:${Math.min(100,Math.max(0,+s.blur||0))};background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
     ${im?'':`<div class="panes"><i></i><i></i></div>${p?`<div class="twin" data-id="${esc(p.id)}">${duoHTML(p)}</div>`:''}`}
     <div class="wrap"><h1>${String(s.title||'').split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')}</h1>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="btns">${btn(s.button,s.to)}${btn(s.button2,s.to2,'line')}</div></div></section>`},
   categories(s){const cs=S().categories.filter(c=>PR().some(p=>p.category===c));if(!cs.length)return '';
