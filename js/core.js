@@ -31,7 +31,12 @@ function logo(kind,dark,st){
 }
 const codeValue=(c,sub)=>c&&c.on&&sub>=(+c.min||0)?Math.min(sub,c.kind==='percent'?Math.floor(sub*c.value/100):+c.value):0;
 const stockOf=(p,c,s)=>+(p.stock[c+'|'+s]||0),totalStock=p=>p.colors.reduce((a,c)=>a+p.sizes.reduce((b,s)=>b+stockOf(p,c.name,s),0),0);
-const FONTS={Archivo:'"Archivo"',Sora:'"Sora"',Outfit:'"Outfit"','Space Grotesk':'"Space Grotesk"',Anton:'"Anton"'};
+// Heading fonts the owner can choose. q: what to ask Google Fonts for; w and x: weight of headings and of the cover text; s: slanted or upright;
+// t: space between letters; a: evens out fonts whose lowercase letters are much smaller or larger than the others; g: group in the picker.
+const FONTS=(()=>{const it=(a,b)=>`ital,wght@0,${a}..${b};1,${a}..${b}`,m=(q,o)=>({q,w:800,x:900,s:'italic',t:'-.02em',a:'none',g:'Bold and modern',...o}),e=(q,o)=>m(q,{w:700,x:700,s:'normal',t:'-.01em',g:'Classy and elegant',...o});return {
+  Archivo:m(''),Montserrat:m(it(400,900)),'Red Hat Display':m(it(400,900)),Jost:m(it(400,900),{w:700,x:800}),Outfit:m('wght@400..900',{s:'normal'}),Sora:m('wght@400..800',{s:'normal',x:800}),Syne:m('wght@400..800',{s:'normal',x:800}),'Space Grotesk':m('wght@400..700',{s:'normal',w:700,x:700}),Anton:m('',{s:'normal',w:400,x:400,t:'0em'}),
+  'Playfair Display':e(it(400,900)),'Bodoni Moda':e('ital,opsz,wght@0,6..96,400..900;1,6..96,400..900'),'DM Serif Display':e('ital@0;1',{w:400,x:400}),'Instrument Serif':e('ital@0;1',{s:'italic',w:400,x:400}),Cormorant:e(it(400,700),{s:'italic',a:'.46'}),Cinzel:e('wght@400..900',{t:'0em',a:'.45'}),Marcellus:e('',{w:400,x:400,t:'0em'})}})();
+function loadFont(f){if(f==='Archivo'||$(`link[data-f="${f}"]`))return;const k=document.createElement('link'),q=FONTS[f].q;k.rel='stylesheet';k.dataset.f=f;k.href='https://fonts.googleapis.com/css2?family='+f.replaceAll(' ','+')+(q?':'+q:'')+'&display=swap';document.head.append(k)}
 // The brand colours. zone says whether the header, main banner and footer are light or dark.
 const SKYLO={sky:'#BEB1A1',midnight:'#000000',aqua:'#E11111',page:'#FFFFFF',zone:'light'},SKYLO_BLUE={sky:'#A9D6F5',midnight:'#0E1B3D',aqua:'#2DE8C4',page:'#FFFFFF',zone:'dark'};
 // Settings saved before December 2026's change have no zone. If they still hold the old blue they take the new colours; colours the owner chose are kept.
@@ -40,7 +45,7 @@ function fresher(s){const l=s?.look;if(l&&!l.zone){const old=['sky','midnight','
 const lit=s=>s.look.zone!=='dark';
 function themeVars(s){
   const l=s.look,m=hexOk(l.midnight),f=FONTS[l.font]?l.font:'Archivo';
-  if(f!=='Archivo'&&!$(`link[data-f="${f}"]`)){const k=document.createElement('link');k.rel='stylesheet';k.dataset.f=f;k.href='https://fonts.googleapis.com/css2?family='+f.replace(' ','+')+(f==='Anton'?'':':wght@400..700')+'&display=swap';document.head.append(k)}
+  loadFont(f);const F=FONTS[f];
   const z=`--c-dark:${m};--c-on-dark:${inkOn(m,'#111111')};--c-sand:${hexOk(l.sky)};--c-on-sand:${inkOn(l.sky,m)};--c-page:${hexOk(l.page)};--c-on-page:${inkOn(l.page,m)};`;
-  return z+`--night:${m};--on-night:${inkOn(m,'#111111','#FFFFFF')};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${m};--aqua:${hexOk(l.aqua)};--page:${hexOk(l.page)};--ink:${inkOn(l.page,m)};--on-mid:${inkOn(m,'#111111')};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${inkOn(l.sky,m)};--head:'${f}'`;
+  return z+`--night:${m};--on-night:${inkOn(m,'#111111','#FFFFFF')};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${m};--aqua:${hexOk(l.aqua)};--page:${hexOk(l.page)};--ink:${inkOn(l.page,m)};--on-mid:${inkOn(m,'#111111')};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${inkOn(l.sky,m)};--head:'${f}';--hw:${F.w};--hx:${F.x};--hs:${F.s};--ht:${F.t};--ha:${F.a}`;
 }
