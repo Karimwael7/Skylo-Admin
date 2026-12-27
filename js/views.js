@@ -26,9 +26,9 @@ async function showDuo(root=document){for(const e of $$('.twin',root)){const p=b
   if(!e.children.length){await Promise.all(duoSets(p).flat().map(Cut.small));if(!e.isConnected)continue;e.innerHTML=duoHTML(p)}
   duoShots(p).forEach(async(m,i)=>{await Cut.big(m);const im=$$('img',e)[i];if(im&&im.src!==Cut.get(m).u)im.src=Cut.get(m).u})}}
 const SEC={
-  hero(s){seen.add(s.product);const im=th(s.image),p=!im&&byId(s.product);
-    return `<section class="hero ${im?'photo':p?'pair':''}"><div class="bg" ${im?`style="--blur:${Math.min(100,Math.max(0,+s.blur||0))};background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
-    ${im?'':`<div class="panes"><i></i><i></i></div>${p?`<div class="twin" data-id="${esc(p.id)}">${duoHTML(p)}</div>`:''}`}
+  hero(s){seen.add(s.product);const im=th(s.image),p=byId(s.product);
+    return `<section class="hero ${im?'photo':''} ${p?'pair':''}"><div class="bg" ${im?`style="--blur:${Math.min(100,Math.max(0,+s.blur||0))};background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
+    ${im?'':'<div class="panes"><i></i><i></i></div>'}${p?`<div class="twin" data-id="${esc(p.id)}">${duoHTML(p)}</div>`:''}
     <div class="wrap"><h1>${String(s.title||'').split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')}</h1>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="btns">${btn(s.button,s.to)}${btn(s.button2,s.to2,'line')}</div></div></section>`},
   categories(s){const cs=S().categories.filter(c=>PR().some(p=>p.category===c));if(!cs.length)return '';
     return `<section class="wrap sec"><h2>${esc(s.title)}</h2><div class="cats" style="--n:${cs.length}">${cs.map((c,i)=>{const p=(PR().find(p=>p.category===c&&totalStock(p))||PR().find(p=>p.category===c)),n=PR().filter(p=>p.category===c).length,m=p&&th(p.colors[i%2&&p.colors[1]?1:0]?.imgs[0]);return `<a class="cat k${i%4}" href="#shop-${slug(c)}"><span class="shape">${m?`<img src="${m}" alt="" loading="lazy">`:''}</span><b>${esc(c)}</b><small>${n} ${n===1?'style':'styles'}</small></a>`}).join('')}</div></section>`},

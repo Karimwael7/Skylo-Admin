@@ -314,3 +314,5 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .shop a.ann:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
 .ann:not(:has(.tick)){white-space:normal;text-align:center}
 @container shop (min-width:901px){.ann~main .stage{height:clamp(540px,calc(100svh - 110px),940px)}}
+/* cover photo and product together: the piece stands in front of the photo's dark layer */
+.hero.photo .twin{z-index:1}
