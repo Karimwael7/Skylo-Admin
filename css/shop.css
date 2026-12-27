@@ -1,5 +1,5 @@
 /* Skylo storefront. Colours come from the admin (see themeVars in js/core.js). */
-:root{color-scheme:light;--night:#0E1B3D;--on-night:#F3F8FD;--sky-ink:#0E1B3D;--sky:#A9D6F5;--mid:#0E1B3D;--aqua:#2DE8C4;--page:#fff;--ink:#0E1B3D;--on-mid:#fff;--on-aqua:#0E1B3D;--on-sky:#0E1B3D;--head:'Archivo';--soft:color-mix(in srgb,var(--sky) 36%,var(--page));--line:color-mix(in srgb,var(--ink) 16%,var(--page));--mute:color-mix(in srgb,var(--ink) 68%,var(--page));--bad:#b3261e}
+:root{color-scheme:light;--night:#000;--on-night:#fff;--sky-ink:#000;--sky:#BEB1A1;--mid:#000;--aqua:#E11111;--page:#fff;--ink:#000;--on-mid:#fff;--on-aqua:#fff;--on-sky:#000;--c-dark:#000;--c-on-dark:#fff;--c-sand:#BEB1A1;--c-on-sand:#000;--c-page:#fff;--c-on-page:#000;--head:'Archivo';--soft:color-mix(in srgb,var(--sky) 36%,var(--page));--line:color-mix(in srgb,var(--ink) 16%,var(--page));--mute:color-mix(in srgb,var(--ink) 68%,var(--page));--bad:#b3261e}
 .shop,.shopx,body{--soft:color-mix(in srgb,var(--sky) 36%,var(--page));--line:color-mix(in srgb,var(--ink) 16%,var(--page));--mute:color-mix(in srgb,var(--ink) 68%,var(--page))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
@@ -188,7 +188,7 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- midnight mode and finish ---------- */
-.night{color-scheme:dark;--page:#0E1B3D;--ink:#F3F8FD;--mid:#A9D6F5;--on-mid:#0E1B3D}
+.night{color-scheme:dark;--page:#000;--ink:#fff;--mid:#BEB1A1;--on-mid:#000}
 .dark{color-scheme:dark;--bad:#FF9D94;--deep:color-mix(in srgb,var(--night) 62%,#000)}
 .shop,.shopx{--shot:radial-gradient(80% 62% at 50% 42%,color-mix(in srgb,var(--sky) 8%,var(--page)),color-mix(in srgb,var(--sky) 26%,var(--page)))}
 .dark,.dark .shop,.dark .shopx,.shop.dark{--soft:color-mix(in srgb,var(--sky) 9%,var(--page));--line:color-mix(in srgb,var(--sky) 24%,var(--page));--mute:color-mix(in srgb,var(--ink) 72%,var(--page));
@@ -227,7 +227,6 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 /* ---------- midnight zones: the header, main banner and order confirmation are midnight in both modes ---------- */
 :is(.top,.hero,.done){--page:var(--night);--ink:var(--on-night);--mid:var(--sky);--on-mid:var(--sky-ink);--line:color-mix(in srgb,var(--sky) 24%,var(--night));--mute:color-mix(in srgb,var(--on-night) 74%,var(--night));color:var(--ink);background-color:var(--night)}
 .top{box-shadow:inset 0 -1px color-mix(in srgb,var(--sky) 16%,transparent)}
-.shop:not(.dark) .ann{background:var(--sky);color:var(--sky-ink)}
 .done .steps li::before{background:color-mix(in srgb,var(--sky) 26%,var(--night))}.done .steps .on::before{background:var(--aqua)}
 /* the logo's two slashes as tall panes of ribbed glass */
 .panes{position:absolute;inset:0 0 0 50%;pointer-events:none;translate:calc(var(--mx,0)*18px) 0;transition:translate .8s cubic-bezier(.2,.8,.2,1)}
@@ -250,12 +249,12 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- opening animation: the logo's S fills with light, then its two slashes strike ---------- */
-#splash{position:fixed;inset:0;z-index:200;background:#2DE8C4;clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%);animation:splashgone 0s 9s forwards}@keyframes splashgone{to{visibility:hidden}}
-#splash>div{position:absolute;inset:0;display:grid;place-items:center;background:#0E1B3D;clip-path:inherit}
+#splash{position:fixed;inset:0;z-index:200;background:#E11111;clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%);animation:splashgone 0s 9s forwards}@keyframes splashgone{to{visibility:hidden}}
+#splash>div{position:absolute;inset:0;display:grid;place-items:center;background:#fff;clip-path:inherit}.night #splash>div{background:#000}
 #splash svg{width:clamp(150px,20vw,230px);overflow:visible}
-#splash .s0{fill:#A9D6F5;opacity:.13}#splash .s1{fill:#A9D6F5;transform:skewX(-24deg);animation:sfill .85s .1s cubic-bezier(.6,0,.2,1) both}@keyframes sfill{from{transform:skewX(-24deg) translateX(-2400px)}}
+.night #splash :is(.s0,.s1){fill:#BEB1A1}#splash .s0{opacity:.13}#splash .s1{transform:skewX(-24deg);animation:sfill .85s .1s cubic-bezier(.6,0,.2,1) both}@keyframes sfill{from{transform:skewX(-24deg) translateX(-2400px)}}
 #splash .s2{fill:#fff;opacity:.55;transform:skewX(-24deg) translateX(-900px);animation:sgleam 1.5s 1s ease-in-out infinite}@keyframes sgleam{to{transform:skewX(-24deg) translateX(2500px)}}
-#splash .q{fill:#2DE8C4;animation:strike .38s cubic-bezier(.2,.9,.2,1) both,qpulse 1s 1.35s ease-in-out infinite alternate}#splash .q1{animation-delay:.62s,1.35s}#splash .q2{animation-delay:.76s,1.6s}
+#splash .q{fill:#E11111;animation:strike .38s cubic-bezier(.2,.9,.2,1) both,qpulse 1s 1.35s ease-in-out infinite alternate}#splash .q1{animation-delay:.62s,1.35s}#splash .q2{animation-delay:.76s,1.6s}
 @keyframes strike{from{opacity:0;transform:translate(230px,-440px)}}@keyframes qpulse{to{opacity:.3}}
 #splash.out{pointer-events:none}#splash.out,#splash.out>div{clip-path:polygon(140% 0,140% 0,100% 100%,100% 100%);transition:clip-path .62s cubic-bezier(.7,0,.2,1)}#splash.out{transition-delay:.045s}
 .splashing #app *,.splashing #app *::before,.splashing #app *::after{animation-play-state:paused!important}
@@ -288,13 +287,30 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 @container shop (max-width:900px){.stage{height:auto;grid-template-columns:minmax(0,560px);justify-content:center;grid-template-areas:"gal" "views" "pi" "pb";grid-template-rows:none;padding:0 16px 24px}.gal{height:clamp(320px,58svh,620px)}.pi{text-align:center;padding-top:6px}.pi h1{font-size:clamp(26px,7cqi,36px)}.lead{margin-inline:auto}.pi .opt p,.pi .sw{justify-content:center}.pi .opt{margin:18px 0 22px}}
 @media(prefers-reduced-motion:reduce){.gal img{transition:none!important}}
 /* ---------- main banner with a product: two cut-out photos on either side of the logo ---------- */
-.duo{position:absolute;inset:68px 0 0 50%;display:flex;align-items:center;justify-content:center;translate:calc(var(--mx,0)*-22px) calc(var(--my,0)*-14px);transition:translate .6s cubic-bezier(.2,.8,.2,1)}
-.duo a{position:relative;width:26cqi;height:min(74%,36cqi);display:block;animation:bob 8s ease-in-out infinite}.duo a+a{animation-delay:-4s}
-.duo a::before{content:"";position:absolute;inset:-14% -24%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 46%,transparent),color-mix(in srgb,var(--sky) 18%,transparent) 50%,transparent)}
-.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;rotate:-5deg;filter:drop-shadow(0 24px 28px rgb(0 0 0/.34));transition:scale .5s cubic-bezier(.2,.8,.2,1);animation:fade .6s ease-out}.duo a+a img{rotate:5deg}
-.duo .low{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
-@media(hover:hover){.duo a:hover img{scale:1.04}}
-.at-home .hs:first-child .duo{inset:68px 0 0;gap:min(43cqi,670px)}.at-home .hs:first-child .duo a{width:min(27cqi,500px)}
+.twin{position:absolute;inset:68px 0 0 50%;display:flex;align-items:center;justify-content:center;translate:calc(var(--mx,0)*-22px) calc(var(--my,0)*-14px);transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.twin a{position:relative;width:26cqi;height:min(74%,36cqi);display:block;animation:bob 8s ease-in-out infinite}.twin a+a{animation-delay:-4s}
+.twin a::before{content:"";position:absolute;inset:-14% -24%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 46%,transparent),color-mix(in srgb,var(--sky) 18%,transparent) 50%,transparent)}
+.twin img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;rotate:-5deg;filter:drop-shadow(0 24px 28px rgb(0 0 0/.34));transition:scale .5s cubic-bezier(.2,.8,.2,1);animation:fade .6s ease-out}.twin a+a img{rotate:5deg}
+.twin .low{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+@media(hover:hover){.twin a:hover img{scale:1.04}}
+.at-home .hs:first-child .twin{inset:68px 0 0;gap:min(43cqi,670px)}.at-home .hs:first-child .twin a{width:min(27cqi,500px)}
 .at-home .hs:first-child .pair .panes{opacity:.4}.pair .biglogo{width:min(42cqi,640px)}
-@container shop (max-width:900px){.at-home .hs:first-child .duo{inset:36% 0 calc(clamp(44px,7svh,76px) + 66px);gap:0}.at-home .hs:first-child .duo a{width:56cqi;height:100%;margin-inline:-4cqi;translate:0 -5%}.at-home .hs:first-child .duo a+a{translate:0 5%}.pair .biglogo{width:80cqi;top:25%}}
-@media(prefers-reduced-motion:reduce){.duo,.duo *{animation:none!important;transition:none!important}}
+@container shop (max-width:900px){.at-home .hs:first-child .twin{inset:36% 0 calc(clamp(44px,7svh,76px) + 66px);gap:0}.at-home .hs:first-child .twin a{width:56cqi;height:100%;margin-inline:-4cqi;translate:0 -5%}.at-home .hs:first-child .twin a+a{translate:0 5%}.pair .biglogo{width:80cqi;top:25%}}
+@media(prefers-reduced-motion:reduce){.twin,.twin *{animation:none!important;transition:none!important}}
+/* ---------- light zones: in light mode the header is the page colour, and the main banner, order confirmation and footer are sand.
+   The owner can switch back to dark zones in Customise, Brand. A banner with its own photo keeps the dark zone, so its words stay readable. ---------- */
+.lit:not(.dark) :is(.hero:not(.photo),.done){--night:var(--c-sand);--on-night:var(--c-on-sand);--sky:var(--c-dark);--sky-ink:var(--c-on-dark)}
+.lit:not(.dark):not(:has(.hs:first-child .hero.photo)) .top{--night:var(--c-page);--on-night:var(--c-on-page);--sky:var(--c-dark);--sky-ink:var(--c-on-dark)}
+.lit:not(.dark) .hero:not(.photo) :is(.panes,.twin){--sky:#fff}
+.lit:not(.dark) .foot{--mid:var(--c-sand);--on-mid:var(--c-on-sand);--sky:var(--c-dark);background:var(--c-sand)}
+/* dark mode: a stronger light behind the piece, so black clothes stay readable on black */
+.dark .twin a::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 88%,transparent),color-mix(in srgb,var(--sky) 40%,transparent) 55%,transparent)}
+.dark .gal::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 88%,transparent),color-mix(in srgb,var(--sky) 42%,transparent) 52%,transparent)}
+/* ---------- offers strip above the header ---------- */
+.shop .ann{background:var(--aqua);color:var(--on-aqua);border:0;font-weight:700;letter-spacing:.02em;text-decoration:none;min-height:38px}
+.shop .ann.a-dark{background:var(--c-dark);color:var(--c-on-dark)}.shop .ann.a-sand{background:var(--c-sand);color:var(--c-on-sand)}
+.dark .ann.a-dark{border-bottom:1px solid color-mix(in srgb,var(--c-on-dark) 22%,var(--c-dark))}
+.ann .sl{background:currentColor;opacity:.75;flex:none}a.ann:hover span{text-decoration:underline;text-underline-offset:3px}
+.shop a.ann:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+.ann:not(:has(.tick)){white-space:normal;text-align:center}
+@container shop (min-width:901px){.ann~main .stage{height:clamp(540px,calc(100svh - 110px),940px)}}

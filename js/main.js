@@ -8,7 +8,7 @@ async function doLogin(){const m=$('#li-mail').value.trim();document.body.classL
 function setup(){const f=(id,l,t='text',x='')=>`<div class="af"><label for="su-${id}">${l}</label><input id="su-${id}" type="${t}" ${x}></div>`;
   gate(`<form data-form="setup">${skylo()}<h1>Set up your shop</h1><p>Your shop is empty. Fill in the basics and you can start adding products. You can change all of it later.</p><div class="g2">${f('phone','Phone customers can call','tel')}${f('wa','WhatsApp number','tel')}${f('mail','Contact email','email')}${f('insta','Instagram name')}${f('fee','Delivery fee (LE)','number','min="0" required')}${f('free','Free delivery above (LE)','number','min="0" placeholder="Leave empty for none"')}</div><button class="ab pri">Create my shop</button></form>`,'wide')}
 function doSetup(){return busy(async()=>{const v=i=>$('#su-'+i).value.trim(),fee=Math.max(0,+v('fee')||0);
-  const s={brand:{name:'Skylo',logo:'',logoDark:''},look:{sky:'#A9D6F5',midnight:'#0E1B3D',aqua:'#2DE8C4',page:'#FFFFFF',font:'Archivo',buttons:'slanted'},announce:{on:false,text:''},shopUrl:'',categories:[],sizeGuide:[],pages:[],footer:{about:''},
+  const s={brand:{name:'Skylo',logo:'',logoDark:''},look:{...SKYLO,font:'Archivo',buttons:'slanted'},announce:{on:false,text:''},shopUrl:'',categories:[],sizeGuide:[],pages:[],footer:{about:''},
     menu:[{label:'All products',to:'shop'},{label:'New in',to:'shop-new'},{label:'Sale',to:'shop-sale'}],
     sections:[{id:'s1',type:'hero',on:true,title:'Everyday streetwear by Skylo',text:'',button:'Shop new in',to:'shop-new',button2:'All products',to2:'shop',image:null,product:''},{id:'s2',type:'facts',on:true,title:'Buying facts',items:''},{id:'s3',type:'products',on:true,title:'New in',source:'new',count:4},{id:'s4',type:'categories',on:true,title:'Shop by category'},{id:'s5',type:'banner',on:true,title:'',text:'',button:'See it',to:'',image:null,product:''},{id:'s6',type:'products',on:true,title:'More from Skylo',source:'all',count:8,skip:true},{id:'s7',type:'questions',on:true,title:'Before you order',items:''},{id:'s8',type:'newsletter',on:true,title:'Hear about new pieces first',text:'',button:'Sign me up'}],
     contact:{phone:v('phone'),whatsapp:v('wa'),email:v('mail'),address:'',instagram:v('insta').replace(/^@/,''),tiktok:'',facebook:''},
@@ -34,7 +34,7 @@ async function begin(u){Store.user=u;Store.got={};fresh.on=false;$('#app').inner
   L(FB.query(FB.collection(db,'products')),q=>{Store.data.products=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.created-b.created);Store.got.products=true;fresh()});
   L(FB.query(FB.collection(db,'subscribers'),FB.orderBy('at','desc'),FB.limit(500)),q=>{Store.data.subscribers=q.docs.map(d=>({...d.data(),at:toMs(d.data().at)}));Store.got.subscribers=true;fresh()});
   L(FB.collection(db,'codes'),q=>{Store.data.codes=q.docs.map(d=>({...d.data(),code:d.id}));Store.got.codes=true;fresh()});watchOrders();
-  L(FB.doc(db,'settings','store'),d=>{if(!d.exists()){if(d.metadata.fromCache)return;ready=false;return setup()}Store.data.settings=d.data();if(!ready){ready=true;fresh.on=loaded();render()}else fresh()})}
+  L(FB.doc(db,'settings','store'),d=>{if(!d.exists()){if(d.metadata.fromCache)return;ready=false;return setup()}Store.data.settings=fresher(d.data());if(!ready){ready=true;fresh.on=loaded();render()}else fresh()})}
 addEventListener('hashchange',()=>{closeAll();render()});
 addEventListener('beforeunload',e=>{if(adm.dirty)e.preventDefault()});
 document.addEventListener('click',e=>{

@@ -36,9 +36,15 @@ const FONTS={Archivo:'"Archivo"',Sora:'"Sora"',Outfit:'"Outfit"','Space Grotesk'
 let DARK=false;
 const Mode={get(){try{return localStorage.getItem('skylo-mode')}catch(e){}},set(v,k='skylo-mode'){try{localStorage.setItem(k,v)}catch(e){}},
   ask(s){const v=this.get()||(s?.look?.mode||'auto'),t=document.documentElement.dataset.theme;return v==='auto'?(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches):v==='dark'}};
+// The brand colours. zone says whether the header, main banner and footer are light or dark in light mode.
+const SKYLO={sky:'#BEB1A1',midnight:'#000000',aqua:'#E11111',page:'#FFFFFF',zone:'light'},SKYLO_BLUE={sky:'#A9D6F5',midnight:'#0E1B3D',aqua:'#2DE8C4',page:'#FFFFFF',zone:'dark'};
+// Settings saved before December 2026's change have no zone. If they still hold the old blue they take the new colours; colours the owner chose are kept.
+function fresher(s){const l=s?.look;if(l&&!l.zone){const old=['sky','midnight','aqua','page'].every(k=>String(l[k]).toUpperCase()===SKYLO_BLUE[k]);Object.assign(l,old?SKYLO:{zone:'light'})}return s}
+const lit=s=>s.look.zone!=='dark';
 function themeVars(s){
   const l=s.look,m=hexOk(l.midnight),f=FONTS[l.font]?l.font:'Archivo';
   if(f!=='Archivo'&&!$(`link[data-f="${f}"]`)){const k=document.createElement('link');k.rel='stylesheet';k.dataset.f=f;k.href='https://fonts.googleapis.com/css2?family='+f.replace(' ','+')+(f==='Anton'?'':':wght@400..700')+'&display=swap';document.head.append(k)}
-  if(DARK){const night=inkOn(m,'#0B1022','#F3F8FD');return `--night:${m};--on-night:${night};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${hexOk(l.sky)};--aqua:${hexOk(l.aqua)};--page:${m};--ink:${night};--on-mid:${inkOn(l.sky,m)};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${night};--head:'${f}'`}
-  return `--night:${m};--on-night:${inkOn(m,'#0B1022','#F3F8FD')};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${m};--aqua:${hexOk(l.aqua)};--page:${hexOk(l.page)};--ink:${inkOn(l.page,m)};--on-mid:${inkOn(m,'#0B1022')};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${inkOn(l.sky,m)};--head:'${f}'`;
+  const z=`--c-dark:${m};--c-on-dark:${inkOn(m,'#111111')};--c-sand:${hexOk(l.sky)};--c-on-sand:${inkOn(l.sky,m)};--c-page:${hexOk(l.page)};--c-on-page:${inkOn(l.page,m)};`;
+  if(DARK){const night=inkOn(m,'#111111','#FFFFFF');return z+`--night:${m};--on-night:${night};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${hexOk(l.sky)};--aqua:${hexOk(l.aqua)};--page:${m};--ink:${night};--on-mid:${inkOn(l.sky,m)};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${night};--head:'${f}'`}
+  return z+`--night:${m};--on-night:${inkOn(m,'#111111','#FFFFFF')};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${m};--aqua:${hexOk(l.aqua)};--page:${hexOk(l.page)};--ink:${inkOn(l.page,m)};--on-mid:${inkOn(m,'#111111')};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${inkOn(l.sky,m)};--head:'${f}'`;
 }

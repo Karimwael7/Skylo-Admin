@@ -9,6 +9,7 @@ const Splash={t0:performance.now(),
 const SK=(()=>{
   const b=(w,h,s='')=>`<i class="sk" style="width:${w};height:${h};${s}"></i>`,times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
   const seen=()=>{try{const n=localStorage.getItem('skylo-count');return n===null?4:+n}catch(e){return 4}};
+  const zone=()=>{try{return localStorage.getItem('skylo-zone')==='dark'?'':'lit'}catch(e){return 'lit'}};
   const pair=()=>{try{return localStorage.getItem('skylo-pair')==='1'}catch(e){return false}};
   const card=()=>`<div class="card"><i class="sk pic"></i><div class="meta">${b('72%','18px','margin-top:4px')}${b('38%','16px','margin-top:6px')}</div></div>`;
   const grid=n=>n?`<div class="grid">${times(n,card)}</div>`:'';
@@ -28,7 +29,7 @@ const SK=(()=>{
   const table=(n,img)=>`<section class="pn">${times(n,()=>`<div class="sk-tr">${img?b('46px','57px'):''}<div>${b('46%','15px')}${b('28%','12px','margin-top:7px')}</div>${b('70px','15px')}${b('74px','24px','border-radius:99px')}</div>`)}</section>`;
   const head=(n=1)=>`<div class="ah">${b('190px','32px')}<div>${times(n,()=>b('130px','44px'))}</div></div>`,form=n=>`<section class="pn">${b('150px','20px','margin-bottom:20px')}<div class="sk-form">${times(n,()=>field())}</div></section>`;
   return {order:()=>hide(page.order()),
-    shop(h){const k=kind(h);return `<div class="shop skel ${k==='home'?'at-home':k==='product'?'at-piece':''} ${document.documentElement.classList.contains('night')?'dark':''}" aria-hidden="true"><header class="top"><div class="wrap"><span class="home">${word()}</span><nav>${times(3,()=>b('70px','15px'))}</nav><span class="tools" style="gap:18px;margin:0">${times(3,()=>b('24px','24px'))}</span></div></header><main>${page[k]()}</main></div>`},
+    shop(h){const k=kind(h);return `<div class="shop skel ${zone()} ${k==='home'?'at-home':k==='product'?'at-piece':''} ${document.documentElement.classList.contains('night')?'dark':''}" aria-hidden="true"><header class="top"><div class="wrap"><span class="home">${word()}</span><nav>${times(3,()=>b('70px','15px'))}</nav><span class="tools" style="gap:18px;margin:0">${times(3,()=>b('24px','24px'))}</span></div></header><main>${page[k]()}</main></div>`},
     admin(h){
       if(h==='admin-customise')return hide(`<div class="cz"><div class="cpan">${b('150px','32px','margin-bottom:22px')}${times(7,()=>b('100%','48px','margin-bottom:12px'))}</div><div class="cprev">${b('220px','44px')}${b('100%','100%','flex:1')}</div></div>`);
       if(/^admin-(order|product|customer)-/.test(h))return hide(`${head()}<div class="duo"><div>${form(6)}</div><div>${form(3)}</div></div>`);
