@@ -80,7 +80,7 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 textarea{resize:vertical;line-height:1.5}[aria-invalid=true]{border-color:var(--bad)!important}input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--mid);margin:0;flex:none}
 
 .foot{background:var(--mid);color:var(--on-mid);padding-block:clamp(44px,6cqi,80px) 24px}.cols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:32px}.foot h3{font-size:16px;margin-bottom:10px}.foot .cols a,.foot .cols span{display:block;text-decoration:none;padding:5px 0;font-size:15px;color:color-mix(in srgb,var(--on-mid) 82%,var(--mid));overflow-wrap:anywhere}.foot a:hover{text-decoration:underline}.about{margin:0;font-size:20px;line-height:1.4;max-width:24ch}
-.big .logo{width:100%;max-width:none;height:auto;margin-block:clamp(36px,6cqi,80px) 28px}.big img.logo{max-height:200px;object-position:left}.big .logo-text{font-size:14cqi;display:block;margin-block:40px}.legal{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;font-size:14px;padding-bottom:8px}
+.legal{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;font-size:14px;padding-bottom:8px}
 
 .shead{padding-block:clamp(44px,6cqi,88px) 0}.shead h1{font-size:clamp(34px,5.4cqi,68px)}
 .chips{display:flex;flex-wrap:wrap;gap:0 30px;margin-top:26px;border-bottom:1px solid var(--line)}.chips a{position:relative;padding:12px 0;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute);transition:color .2s}.chips a::before{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--aqua);transform:skewX(-24deg) scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.chips a:hover,.chips [aria-current]{color:var(--ink)}.chips [aria-current]::before{transform:skewX(-24deg)}
@@ -95,8 +95,7 @@ textarea{resize:vertical;line-height:1.5}[aria-invalid=true]{border-color:var(--
 .views{grid-area:views;display:flex;justify-content:center}.views button{width:44px;height:44px;border:0;padding:0;background:none;display:grid;place-items:center}.views button::before{content:"";width:26px;height:4px;transform:skewX(-24deg);background:color-mix(in srgb,var(--ink) 24%,var(--page));transition:background .25s}.views [aria-pressed=true]::before{background:var(--ink)}
 .pi{grid-area:pi}.pb{grid-area:pb}.pi h1{font-size:clamp(24px,2.3cqi,36px);margin:6px 0 10px}.crumb{font-size:15px;color:var(--mute)}.pi .price{font-size:19px}.lead{margin:14px 0 0;max-width:40ch}.pi .opt{margin:26px 0 0}.at-piece .top{box-shadow:none}
 .pb .act{flex-wrap:wrap}.pb .act .btn{flex:1 1 170px;white-space:nowrap}.pb .sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
-/* In dark mode a soft light stands behind the piece, so dark clothes stay readable */
-.dark .gal::before{content:"";position:absolute;inset:0 -22%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 62%,transparent),color-mix(in srgb,var(--sky) 26%,transparent) 48%,transparent)}
+
 .wrap.det{max-width:820px;padding-block:20px 8px}
 .opt{margin:0 0 20px}.opt p:first-child{margin:0 0 8px;font-size:15px;display:flex;gap:6px;align-items:center}.opt .tl{margin-left:auto}.sw{display:flex;gap:10px}.sw button{width:44px;height:44px;border:0;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent);transform:skewX(-10deg)}.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--page),0 0 0 5px var(--ink)}
 .sizes{display:flex;flex-wrap:wrap;gap:8px}.sizes button{min-width:56px;min-height:48px;padding:0 14px;background:var(--page);border:1.5px solid color-mix(in srgb,var(--ink) 45%,var(--page));font-weight:600}.sizes [aria-pressed=true]{background:var(--mid);color:var(--on-mid);border-color:var(--mid)}.sizes button:disabled{cursor:not-allowed;color:color-mix(in srgb,var(--ink) 45%,var(--page));background:linear-gradient(to top right,transparent 49%,var(--line) 49%,var(--line) 51%,transparent 51%)}
@@ -138,7 +137,6 @@ dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0 0}dd{margin
 }
 @container shop (max-width:430px){fieldset{grid-template-columns:minmax(0,1fr)}.news form{flex-direction:column;gap:12px}.news .btn{margin-inline:9px}}
 @media(max-width:620px){.quick{grid-template-columns:1fr}.quick figure img{height:220px}.modal.qk{max-height:92dvh}}
-
 
 /* ---------- motion ---------- */
 .ann:has(.tick){padding-inline:0;justify-content:flex-start}.tick{display:flex;width:max-content;animation:tick var(--t,30s) linear infinite}.tick>div{display:flex;align-items:center;flex:none;min-width:100cqi;justify-content:space-around}.ann:hover .tick{animation-play-state:paused}@keyframes tick{to{transform:translateX(-50%)}}
@@ -187,22 +185,13 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 @container shop (min-width:701px){.cats[style*="--n:1"] .shape{aspect-ratio:2.6}.cats[style*="--n:1"] .shape::before{translate:-3.74% 0}.cats[style*="--n:2"] .shape{aspect-ratio:1.5}.cats[style*="--n:2"] .shape::before{translate:-6.48% 0}.cats[style*="--n:3"] .shape{aspect-ratio:1.05}.cats[style*="--n:3"] .shape::before{translate:-9.26% 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ---------- midnight mode and finish ---------- */
-.night{color-scheme:dark;--page:#000;--ink:#fff;--mid:#BEB1A1;--on-mid:#000}
-.dark{color-scheme:dark;--bad:#FF9D94;--deep:color-mix(in srgb,var(--night) 62%,#000)}
+/* ---------- finish ---------- */
+
 .shop,.shopx{--shot:radial-gradient(80% 62% at 50% 42%,color-mix(in srgb,var(--sky) 8%,var(--page)),color-mix(in srgb,var(--sky) 26%,var(--page)))}
-.dark,.dark .shop,.dark .shopx,.shop.dark{--soft:color-mix(in srgb,var(--sky) 9%,var(--page));--line:color-mix(in srgb,var(--sky) 24%,var(--page));--mute:color-mix(in srgb,var(--ink) 72%,var(--page));
- --shot:radial-gradient(74% 58% at 50% 45%,color-mix(in srgb,var(--sky) 74%,var(--night)),color-mix(in srgb,var(--sky) 34%,var(--night)) 62%,color-mix(in srgb,var(--sky) 17%,var(--night)))}
+
 :is(.pic,.quick figure,.lines img,#sum .lines img,.obox .lines img,.sr img){background:var(--shot)}
 /* sections that stay darker than the page */
-.dark :is(.ann,.foot,.banner){--mid:var(--deep);--on-mid:var(--ink)}
-.dark .ann{border-bottom:1px solid color-mix(in srgb,var(--sky) 14%,var(--night))}
-.dark .news{background:color-mix(in srgb,var(--sky) 8%,var(--night));color:var(--ink)}
-.dark .btn.aqua:not(:disabled):hover{color:var(--on-aqua)}
-.dark .steps li::before{background:color-mix(in srgb,var(--sky) 26%,var(--night))}.dark .steps .on::before{background:var(--aqua)}
-.dark .tag.dark{color:var(--ink)}.dark .tag.dark::before{background:var(--deep)}
-.dark dialog,dialog.dark{background:color-mix(in srgb,var(--sky) 6%,var(--page))}.dark dialog::backdrop{background:rgb(3 7 18/.72)}
-.dark .sw [aria-pressed=true]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 40%,transparent),0 0 0 3px var(--page),0 0 0 5px var(--ink)}.dark .dots [aria-pressed=true]::before{border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+
 /* hero: garments float in their own light, everything leans to the pointer */
 .float{translate:calc(var(--mx,0)*-26px) calc(var(--my,0)*-18px);transition:translate .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 44px rgb(0 0 0/.5))}
 .at-home .top{backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
@@ -215,16 +204,13 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .k1 .shape::before{background:radial-gradient(70% 52% at 50% 46%,color-mix(in srgb,var(--sky) 58%,var(--night)),var(--night))}
 .k2 .shape::before{background:linear-gradient(200deg,color-mix(in srgb,var(--sky) 88%,var(--night)),color-mix(in srgb,var(--sky) 60%,var(--night)))}
 .k3 .shape::before{background:linear-gradient(200deg,color-mix(in srgb,var(--sky) 34%,var(--page)),color-mix(in srgb,var(--sky) 78%,var(--page)))}
-.dark .shape::before{background:linear-gradient(200deg,var(--sky),color-mix(in srgb,var(--sky) 34%,var(--night)))}
-.dark .k1 .shape::before{background:radial-gradient(76% 56% at 50% 46%,color-mix(in srgb,var(--sky) 66%,var(--night)),color-mix(in srgb,var(--sky) 14%,var(--night)))}
-.dark .k2 .shape::before{background:linear-gradient(200deg,color-mix(in srgb,var(--sky) 52%,var(--night)),color-mix(in srgb,var(--sky) 12%,var(--night)))}
-.dark .k3 .shape::before{background:linear-gradient(200deg,color-mix(in srgb,var(--sky) 70%,var(--night)),color-mix(in srgb,var(--sky) 20%,var(--night)))}
+
 /* feature banner: the two slashes become beams of light */
 .banner{background:radial-gradient(58% 90% at 27% 58%,color-mix(in srgb,var(--sky) 26%,var(--mid)),var(--mid))}
 .art .sl{background:linear-gradient(color-mix(in srgb,var(--sky) 96%,transparent),color-mix(in srgb,var(--sky) 60%,transparent) 45%,transparent 96%);box-shadow:0 0 90px color-mix(in srgb,var(--sky) 22%,transparent)}
 .art .sl+.sl{background:linear-gradient(var(--aqua),color-mix(in srgb,var(--aqua) 60%,transparent) 45%,transparent 96%);box-shadow:0 0 90px color-mix(in srgb,var(--aqua) 24%,transparent)}
-.foot{background:linear-gradient(var(--mid),color-mix(in srgb,var(--mid) 72%,#000))}.big .logo{mask:linear-gradient(#000 30%,rgb(0 0 0/.12));-webkit-mask:linear-gradient(#000 30%,rgb(0 0 0/.12))}
-/* ---------- midnight zones: the header, main banner and order confirmation are midnight in both modes ---------- */
+.foot{background:linear-gradient(var(--mid),color-mix(in srgb,var(--mid) 72%,#000))}
+/* ---------- midnight zones: the header, main banner and order confirmation are dark, unless .lit (below) makes them light ---------- */
 :is(.top,.hero,.done){--page:var(--night);--ink:var(--on-night);--mid:var(--sky);--on-mid:var(--sky-ink);--line:color-mix(in srgb,var(--sky) 24%,var(--night));--mute:color-mix(in srgb,var(--on-night) 74%,var(--night));color:var(--ink);background-color:var(--night)}
 .top{box-shadow:inset 0 -1px color-mix(in srgb,var(--sky) 16%,transparent)}
 .done .steps li::before{background:color-mix(in srgb,var(--sky) 26%,var(--night))}.done .steps .on::before{background:var(--aqua)}
@@ -243,16 +229,15 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .prom{border-top-width:1px}
 .facts{padding-block:clamp(30px,3.4cqi,48px)}.facts li+li::before{width:1px}
 /* light and dark open like a lens from the button */
-.modeswap::view-transition-old(root){animation:none}.modeswap::view-transition-new(root){animation:lens .75s cubic-bezier(.6,0,.2,1) both}@keyframes lens{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
-.tools [data-act=mode] svg{transition:rotate .4s}.tools [data-act=mode]:hover svg{rotate:-24deg}
+
 @container shop (max-width:360px){.tools{gap:0}.home .logo{height:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- opening animation: the logo's S fills with light, then its two slashes strike ---------- */
 #splash{position:fixed;inset:0;z-index:200;background:#E11111;clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%);animation:splashgone 0s 9s forwards}@keyframes splashgone{to{visibility:hidden}}
-#splash>div{position:absolute;inset:0;display:grid;place-items:center;background:#fff;clip-path:inherit}.night #splash>div{background:#000}
+#splash>div{position:absolute;inset:0;display:grid;place-items:center;background:#fff;clip-path:inherit}
 #splash svg{width:clamp(150px,20vw,230px);overflow:visible}
-.night #splash :is(.s0,.s1){fill:#BEB1A1}#splash .s0{opacity:.13}#splash .s1{transform:skewX(-24deg);animation:sfill .85s .1s cubic-bezier(.6,0,.2,1) both}@keyframes sfill{from{transform:skewX(-24deg) translateX(-2400px)}}
+#splash .s0{opacity:.13}#splash .s1{transform:skewX(-24deg);animation:sfill .85s .1s cubic-bezier(.6,0,.2,1) both}@keyframes sfill{from{transform:skewX(-24deg) translateX(-2400px)}}
 #splash .s2{fill:#fff;opacity:.55;transform:skewX(-24deg) translateX(-900px);animation:sgleam 1.5s 1s ease-in-out infinite}@keyframes sgleam{to{transform:skewX(-24deg) translateX(2500px)}}
 #splash .q{fill:#E11111;animation:strike .38s cubic-bezier(.2,.9,.2,1) both,qpulse 1s 1.35s ease-in-out infinite alternate}#splash .q1{animation-delay:.62s,1.35s}#splash .q2{animation-delay:.76s,1.6s}
 @keyframes strike{from{opacity:0;transform:translate(230px,-440px)}}@keyframes qpulse{to{opacity:.3}}
@@ -281,7 +266,7 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .biglogo{position:absolute;left:50%;top:50%;width:min(64cqi,860px);transform:translate(-50%,-50%);z-index:2;line-height:0}.biglogo .logo{width:100%;height:auto;max-width:none}.skel.at-home:not(:has(.hero.still)) .home{visibility:hidden}
 @container shop (max-width:700px){.at-home .hs:first-child .hero{height:clamp(520px,100svh,860px)}.at-home .hs:first-child .panes{inset:0 0 0 0}.biglogo{width:84cqi}
  .at-home .hs:first-child .float{height:auto;width:96cqi;margin-left:-48cqi;bottom:12%}
- .top .tools [data-act=mode]{position:absolute;left:52px;top:12px}.skel .top .tools .sk:first-child{display:none}}
+}
 .at-home .hs:first-child .hero.photo::after{background:linear-gradient(color-mix(in srgb,var(--night) 58%,transparent),color-mix(in srgb,var(--night) 52%,transparent) 50%,color-mix(in srgb,var(--night) 78%,transparent))}
 /* Product page on tablets and phones: the piece first, then its name, then the buying */
 @container shop (max-width:900px){.stage{height:auto;grid-template-columns:minmax(0,560px);justify-content:center;grid-template-areas:"gal" "views" "pi" "pb";grid-template-rows:none;padding:0 16px 24px}.gal{height:clamp(320px,58svh,620px)}.pi{text-align:center;padding-top:6px}.pi h1{font-size:clamp(26px,7cqi,36px)}.lead{margin-inline:auto}.pi .opt p,.pi .sw{justify-content:center}.pi .opt{margin:18px 0 22px}}
@@ -297,19 +282,17 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .at-home .hs:first-child .pair .panes{opacity:.4}.pair .biglogo{width:min(42cqi,640px)}
 @container shop (max-width:900px){.at-home .hs:first-child .twin{inset:36% 0 calc(clamp(44px,7svh,76px) + 66px);gap:0}.at-home .hs:first-child .twin a{width:56cqi;height:100%;margin-inline:-4cqi;translate:0 -5%}.at-home .hs:first-child .twin a+a{translate:0 5%}.pair .biglogo{width:80cqi;top:25%}}
 @media(prefers-reduced-motion:reduce){.twin,.twin *{animation:none!important;transition:none!important}}
-/* ---------- light zones: in light mode the header is the page colour, and the main banner, order confirmation and footer are sand.
+/* ---------- light zones: the header is the page colour, and the main banner, order confirmation and footer are sand.
    The owner can switch back to dark zones in Customise, Brand. A banner with its own photo keeps the dark zone, so its words stay readable. ---------- */
-.lit:not(.dark) :is(.hero:not(.photo),.done){--night:var(--c-sand);--on-night:var(--c-on-sand);--sky:var(--c-dark);--sky-ink:var(--c-on-dark)}
-.lit:not(.dark):not(:has(.hs:first-child .hero.photo)) .top{--night:var(--c-page);--on-night:var(--c-on-page);--sky:var(--c-dark);--sky-ink:var(--c-on-dark)}
-.lit:not(.dark) .hero:not(.photo) :is(.panes,.twin){--sky:#fff}
-.lit:not(.dark) .foot{--mid:var(--c-sand);--on-mid:var(--c-on-sand);--sky:var(--c-dark);background:var(--c-sand)}
-/* dark mode: a stronger light behind the piece, so black clothes stay readable on black */
-.dark .twin a::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 88%,transparent),color-mix(in srgb,var(--sky) 40%,transparent) 55%,transparent)}
-.dark .gal::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 88%,transparent),color-mix(in srgb,var(--sky) 42%,transparent) 52%,transparent)}
+.lit :is(.hero:not(.photo),.done){--night:var(--c-sand);--on-night:var(--c-on-sand);--sky:var(--c-dark);--sky-ink:var(--c-on-dark)}
+.lit:not(:has(.hs:first-child .hero.photo)) .top{--night:var(--c-page);--on-night:var(--c-on-page);--sky:var(--c-dark);--sky-ink:var(--c-on-dark)}
+.lit .hero:not(.photo) :is(.panes,.twin){--sky:#fff}
+.lit .foot{--mid:var(--c-sand);--on-mid:var(--c-on-sand);--sky:var(--c-dark);background:var(--c-sand)}
+
 /* ---------- offers strip above the header ---------- */
 .shop .ann{background:var(--aqua);color:var(--on-aqua);border:0;font-weight:700;letter-spacing:.02em;text-decoration:none;min-height:38px}
 .shop .ann.a-dark{background:var(--c-dark);color:var(--c-on-dark)}.shop .ann.a-sand{background:var(--c-sand);color:var(--c-on-sand)}
-.dark .ann.a-dark{border-bottom:1px solid color-mix(in srgb,var(--c-on-dark) 22%,var(--c-dark))}
+
 .ann .sl{background:currentColor;opacity:.75;flex:none}a.ann:hover span{text-decoration:underline;text-underline-offset:3px}
 .shop a.ann:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
 .ann:not(:has(.tick)){white-space:normal;text-align:center}
@@ -338,3 +321,18 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
  .at-home .hs:first-child .words .twin{inset:74px 0 46%}.at-home .hs:first-child .words .twin a{width:52cqi;height:100%;margin-inline:-3cqi}}
 /* with the offers strip showing, the cover still ends at the bottom of the screen */
 .at-home .ann~main .hs:first-child .hero{height:clamp(540px,calc(100svh - 38px),1000px)}@container shop (max-width:700px){.at-home .ann~main .hs:first-child .hero{height:clamp(520px,calc(100svh - 38px),860px)}}
+/* small logo at the start of the footer */
+.foot .cols .flogo{display:inline-block;padding:0;line-height:0;min-height:0}.flogo .logo{width:150px;height:auto;max-height:64px;object-fit:contain;object-position:left}.flogo .logo-text{font-size:26px;line-height:1.1}.flogo+.about{margin-top:18px;font-size:16px}
+.legal{margin-top:clamp(36px,5cqi,64px)}
+/* ---------- button shapes, chosen in Customise, Brand. Slanted, square and pill are at the top of this file ---------- */
+.btn-lean .btn::before{transform:skewX(-10deg)}.btn-lean .btn.wide{width:calc(100% - 10px);margin-inline:5px}.btn-lean .add::before{transform:skewX(-8deg)}
+.btn-soft :is(.btn,.add)::before{border-radius:10px}.btn-leaf .btn::before{border-radius:20px 0}.btn-leaf .add::before{border-radius:14px 0}
+.btn-cut .btn{--o:0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px);--n:1.5px 1.5px,calc(100% - 14.6px) 1.5px,calc(100% - 1.5px) 14.6px,calc(100% - 1.5px) calc(100% - 1.5px),14.6px calc(100% - 1.5px),1.5px calc(100% - 14.6px)}
+.btn-point .btn{--o:0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%;--n:1.5px 1.5px,calc(100% - 18.8px) 1.5px,calc(100% - 2px) 50%,calc(100% - 18.8px) calc(100% - 1.5px),1.5px calc(100% - 1.5px);padding-right:38px}
+:is(.btn-cut,.btn-point) .btn::before{clip-path:polygon(var(--o))}
+/* an outlined button cannot keep its border on a cut edge, so the outline is a ring cut out of a solid shape */
+:is(.btn-cut,.btn-point) .btn.line::before{border:0;background:var(--mid);clip-path:polygon(evenodd,var(--o),0 0,var(--n),1.5px 1.5px,0 0)}
+@media(hover:hover){:is(.btn-cut,.btn-point) .btn.line:not(:disabled):hover::before{clip-path:polygon(var(--o))}}
+.btn-cut .add::before{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+/* only leaning buttons need room at their sides */
+.shop:not(.btn-slanted,.btn-lean) .btns{padding-left:0!important}.shop:not(.btn-slanted,.btn-lean) :is(.banner,.narrow) .btn{margin-left:0}.shop:not(.btn-slanted,.btn-lean) .code .btn{margin-right:0}.shop:not(.btn-slanted,.btn-lean) .news .btn{margin-inline:0}
