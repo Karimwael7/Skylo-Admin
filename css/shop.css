@@ -278,7 +278,7 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .at-home .hs:first-child .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .at-home .hs:first-child .hero :is(p){max-width:44ch;margin:0 auto 22px;text-align:center}.at-home .hs:first-child .hero .btns{justify-content:center;margin:0;padding:0}
 .at-home .hs:first-child .panes{inset:0 25%;opacity:.62}.at-home .hs:first-child .float{right:auto;left:50%;bottom:-3%;height:88%;width:auto;margin-left:-44svh}
-.biglogo{position:absolute;left:50%;top:50%;width:min(64cqi,860px);transform:translate(-50%,-50%);z-index:2;line-height:0}.biglogo .logo{width:100%;height:auto;max-width:none}.skel.at-home .home{visibility:hidden}
+.biglogo{position:absolute;left:50%;top:50%;width:min(64cqi,860px);transform:translate(-50%,-50%);z-index:2;line-height:0}.biglogo .logo{width:100%;height:auto;max-width:none}.skel.at-home:not(:has(.hero.still)) .home{visibility:hidden}
 @container shop (max-width:700px){.at-home .hs:first-child .hero{height:clamp(520px,100svh,860px)}.at-home .hs:first-child .panes{inset:0 0 0 0}.biglogo{width:84cqi}
  .at-home .hs:first-child .float{height:auto;width:96cqi;margin-left:-48cqi;bottom:12%}
  .top .tools [data-act=mode]{position:absolute;left:52px;top:12px}.skel .top .tools .sk:first-child{display:none}}
@@ -316,3 +316,6 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 @container shop (min-width:901px){.ann~main .stage{height:clamp(540px,calc(100svh - 110px),940px)}}
 /* cover photo and product together: the piece stands in front of the photo's dark layer */
 .hero.photo .twin{z-index:1}
+/* big logo switched off: the logo stays in the header, so the pieces take the room in the middle, above the buttons */
+.at-home .hs:first-child .still .twin{inset:84px 0 calc(clamp(44px,7svh,76px) + 66px);gap:4cqi}.at-home .hs:first-child .still .twin a{width:min(36cqi,560px);height:min(94%,44cqi)}
+@container shop (max-width:900px){.at-home .hs:first-child .still .twin{gap:0}.at-home .hs:first-child .still .twin a{width:56cqi;height:min(100%,74cqi)}}

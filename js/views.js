@@ -27,7 +27,7 @@ async function showDuo(root=document){for(const e of $$('.twin',root)){const p=b
   duoShots(p).forEach(async(m,i)=>{await Cut.big(m);const im=$$('img',e)[i];if(im&&im.src!==Cut.get(m).u)im.src=Cut.get(m).u})}}
 const SEC={
   hero(s){seen.add(s.product);const im=th(s.image),p=byId(s.product);
-    return `<section class="hero ${im?'photo':''} ${p?'pair':''}"><div class="bg" ${im?`style="--blur:${Math.min(100,Math.max(0,+s.blur||0))};background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
+    return `<section class="hero ${im?'photo':''} ${p?'pair':''} ${s.bigLogo===false?'still':''}"><div class="bg" ${im?`style="--blur:${Math.min(100,Math.max(0,+s.blur||0))};background-image:url('${im}')" data-fsbg="${esc(s.image.id)}"`:''}></div>
     ${im?'':'<div class="panes"><i></i><i></i></div>'}${p?`<div class="twin" data-id="${esc(p.id)}">${duoHTML(p)}</div>`:''}
     <div class="wrap"><h1>${String(s.title||'').split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')}</h1>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="btns">${btn(s.button,s.to)}${btn(s.button2,s.to2,'line')}</div></div></section>`},
   categories(s){const cs=S().categories.filter(c=>PR().some(p=>p.category===c));if(!cs.length)return '';
@@ -64,7 +64,7 @@ function paint(){const v=themeVars(S()),e=$('.shop'),d=document.documentElement;
 // The header logo starts large in the middle of the main banner. As the page scrolls it moves up with the banner while it
 // shrinks, and lands in the middle of the header. p is 0 at the top of the page and 1 once it has landed.
 const Lift={p:0,
-  size(root=document){const h=$('.at-home .hs:first-child .hero',root),a=$('.home',root),l=a?.firstElementChild;this.on=!!(h&&l);if(!this.on){if(l)l.style.transform='';return}
+  size(root=document){const h=$('.at-home .hs:first-child .hero:not(.still)',root),a=$('.home',root),l=a?.firstElementChild;this.on=!!(h&&l);if(!this.on){if(l)l.style.transform='';return}
     const W=h.clientWidth,bar=$('.top',root),pair=h.classList.contains('pair'),tall=W<=900; // with a product in the banner the logo is smaller, and on phones it sits above the product
     this.el=l;this.k=(pair?tall?W*.8:Math.min(W*.42,640):W<=700?W*.84:Math.min(W*.64,860))/(parseFloat(getComputedStyle(l).width)||116);this.d=h.clientHeight*(pair&&tall?.25:.5)-bar.clientHeight/2},
   draw(p){this.p=p;if(!this.on)return;const q=1-p;this.el.style.transform=p>=1?'':`translateY(${(this.d*q).toFixed(2)}px) scale(${(this.k**q).toFixed(4)})`;this.el.style.pointerEvents=p>=1?'':'none'}};

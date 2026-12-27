@@ -10,6 +10,7 @@ const SK=(()=>{
   const b=(w,h,s='')=>`<i class="sk" style="width:${w};height:${h};${s}"></i>`,times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
   const seen=()=>{try{const n=localStorage.getItem('skylo-count');return n===null?4:+n}catch(e){return 4}};
   const zone=()=>{try{return localStorage.getItem('skylo-zone')==='dark'?'':'lit'}catch(e){return 'lit'}};
+  const still=()=>{try{return localStorage.getItem('skylo-still')==='1'}catch(e){return false}};
   const pair=()=>{try{return localStorage.getItem('skylo-pair')==='1'}catch(e){return false}};
   const card=()=>`<div class="card"><i class="sk pic"></i><div class="meta">${b('72%','18px','margin-top:4px')}${b('38%','16px','margin-top:6px')}</div></div>`;
   const grid=n=>n?`<div class="grid">${times(n,card)}</div>`:'';
@@ -17,7 +18,7 @@ const SK=(()=>{
   const line=()=>`<div class="sk-line">${b('56px','70px')}<div>${b('70%','15px')}${b('40%','13px','margin-top:8px')}</div>${b('60px','15px')}</div>`;
   const sum=()=>`${b('46%','26px','margin-bottom:18px')}${line()}${times(3,()=>`<div class="sk-row">${b('90px','15px')}${b('70px','15px')}</div>`)}`;
   const page={
-    home:()=>`<div class="hs"><section class="hero ${pair()?'pair':''}"><div class="panes"><i></i><i></i></div><div class="biglogo">${word()}</div><div class="wrap"><div class="btns">${b('150px','50px','transform:skewX(-20deg)')}${b('150px','50px','transform:skewX(-20deg)')}</div></div></section></div><ul class="wrap facts" style="--n:2">${times(2,()=>`<li>${b('62%','18px')}${b('80%','14px','margin-top:9px')}</li>`)}</ul>${seen()?`<section class="wrap sec">${b('180px','34px','margin-bottom:30px')}${grid(Math.min(4,seen()))}</section>`:''}`,
+    home:()=>`<div class="hs"><section class="hero ${pair()?'pair':''} ${still()?'still':''}"><div class="panes"><i></i><i></i></div>${still()?'':`<div class="biglogo">${word()}</div>`}<div class="wrap"><div class="btns">${b('150px','50px','transform:skewX(-20deg)')}${b('150px','50px','transform:skewX(-20deg)')}</div></div></section></div><ul class="wrap facts" style="--n:2">${times(2,()=>`<li>${b('62%','18px')}${b('80%','14px','margin-top:9px')}</li>`)}</ul>${seen()?`<section class="wrap sec">${b('180px','34px','margin-bottom:30px')}${grid(Math.min(4,seen()))}</section>`:''}`,
     shop:()=>`<section class="shead"><div class="wrap">${b('min(70%,420px)','clamp(34px,5cqi,62px)')}<div class="chips" style="padding-block:14px;gap:0 30px">${times(4,()=>b('56px','16px'))}</div></div></section><section class="wrap sec first"><div class="filters">${times(3,()=>`<div>${b('44px','13px','margin-bottom:8px')}${b('140px','48px')}</div>`)}</div>${grid(Math.min(8,seen()||4))}</section>`,
     product:()=>`<section class="stage"><div class="gal"></div><div class="pi">${b('70px','15px')}${b('80%','36px','margin:12px 0')}${b('110px','22px')}${b('120px','44px','margin-top:26px')}</div><div class="pb"><div class="sizes">${times(4,()=>b('56px','48px'))}</div>${b('100%','50px','margin-top:26px')}${b('100%','50px','margin-top:10px')}</div></section>`,
     checkout:()=>`<section class="wrap check"><div>${b('240px','46px','margin-bottom:30px')}<div class="sk-form">${field('w2')}${field()}${field()}${field()}${field()}${field('w2')}</div></div><aside id="sum">${sum()}</aside></section>`,
