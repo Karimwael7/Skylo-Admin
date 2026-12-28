@@ -484,7 +484,7 @@ main:has(>.stage,>.done){position:relative}.backbar:has(+.stage),.backbar:has(+.
 @container shop (min-width:901px){.stage:has(.perks){height:auto;min-height:clamp(540px,calc(100svh - 72px),940px)}.ann~main .stage:has(.perks){height:auto;min-height:clamp(540px,calc(100svh - 110px),940px)}}
 
 /* ---------- close-ups on the product page ---------- */
-.cus figure{margin:0}.cus figcaption{margin-top:14px}.stage+.close{margin-top:clamp(20px,3cqi,44px)}.close+.det{padding-top:clamp(28px,4cqi,56px)}
+.cus figure{margin:0}.cus figcaption{margin-top:14px}
 @container shop (max-width:700px){.cus figure{scroll-snap-align:start}}
 
 /* ---------- size calculator ---------- */
