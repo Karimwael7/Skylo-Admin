@@ -1,9 +1,9 @@
 /* Skylo storefront. Colours come from the admin (see themeVars in js/core.js). */
-:root{color-scheme:light;--night:#000;--on-night:#fff;--sky-ink:#000;--sky:#BEB1A1;--mid:#000;--aqua:#E11111;--page:#fff;--ink:#000;--on-mid:#fff;--on-aqua:#fff;--on-sky:#000;--c-dark:#000;--c-on-dark:#fff;--c-sand:#BEB1A1;--c-on-sand:#000;--c-page:#fff;--c-on-page:#000;--head:'Archivo';--hw:800;--hx:900;--hs:italic;--ht:-.02em;--ha:none;--soft:color-mix(in srgb,var(--sky) 36%,var(--page));--line:color-mix(in srgb,var(--ink) 16%,var(--page));--mute:color-mix(in srgb,var(--ink) 68%,var(--page));--bad:#b3261e}
+:root{color-scheme:light;--night:#141A33;--on-night:#fff;--sky-ink:#141A33;--sky:#ECDFC8;--mid:#141A33;--aqua:#C8A878;--page:#FCFAF5;--ink:#141A33;--on-mid:#fff;--on-aqua:#141A33;--on-sky:#141A33;--c-dark:#141A33;--c-on-dark:#fff;--c-sand:#ECDFC8;--c-on-sand:#141A33;--c-page:#FCFAF5;--c-on-page:#141A33;--body:Jost,"Helvetica Neue",Arial,sans-serif;--head:'Bodoni Moda';--hw:500;--hx:500;--hs:normal;--ht:-.015em;--ha:none;--soft:color-mix(in srgb,var(--sky) 36%,var(--page));--line:color-mix(in srgb,var(--ink) 16%,var(--page));--mute:color-mix(in srgb,var(--ink) 68%,var(--page));--bad:#b3261e}
 .shop,.shopx,body{--soft:color-mix(in srgb,var(--sky) 36%,var(--page));--line:color-mix(in srgb,var(--ink) 16%,var(--page));--mute:color-mix(in srgb,var(--ink) 68%,var(--page))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--body)}
 img{max-width:100%;display:block}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--aqua) 70%,var(--mid));outline-offset:2px}
 .vh{position:absolute;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%)}.boot{padding:20vh 24px;text-align:center}.boot h1{font-size:34px}.bootlogo .logo{height:52px;max-width:none;margin-bottom:34px}
@@ -102,7 +102,7 @@ textarea{resize:vertical;line-height:1.5}[aria-invalid=true]{border-color:var(--
 .act{display:flex;gap:10px;margin-bottom:10px}.act .btn{flex:1}.qty{display:inline-flex;align-items:center;border:1.5px solid color-mix(in srgb,var(--ink) 45%,var(--page))}.qty button{width:44px;height:47px;border:0;background:none;font-size:20px}.qty output{min-width:24px;text-align:center;font-weight:700}.qty.sm button{width:36px;height:36px;font-size:17px}.qty button:disabled{opacity:.35}
 details{border-top:1px solid var(--line)}.det details:last-of-type{border-bottom:1px solid var(--line)}summary{padding:14px 0;font-weight:700;cursor:pointer}details p{margin:0 0 14px}
 
-dialog{color:var(--ink);background:var(--page);border:0;padding:0;max-width:none;max-height:none}dialog::backdrop{background:rgb(8 16 38/.55)}
+dialog{color:var(--ink);background:var(--page);border:0;padding:0;max-width:none;max-height:none}dialog::backdrop{background:rgb(0 0 0/.5)}
 .drawer{margin:0 0 0 auto;width:min(440px,100vw);height:100%}.drawer[open]{display:flex;flex-direction:column;animation:inr .22s ease-out}@keyframes inr{from{translate:60px 0;opacity:0}}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 12px 12px 22px}.modal .dh{padding:0 0 14px}
 .free{padding:0 22px 14px;font-size:15px}.free p{margin:0 0 8px}.free div{height:8px;background:var(--soft);transform:skewX(-24deg)}.free i{display:block;height:100%;background:var(--aqua)}
@@ -117,7 +117,8 @@ dialog{color:var(--ink);background:var(--page);border:0;padding:0;max-width:none
 .check{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5cqi,72px);padding-block:clamp(28px,4cqi,56px) 80px;align-items:start}.check h1,.narrow h1{font-size:clamp(32px,4.4cqi,54px);margin-bottom:24px}
 fieldset{border:0;padding:0;margin:0 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}legend{font:700 20px/1.2 var(--head),Archivo;font-stretch:118%;padding:0;margin-bottom:14px}.w2,.pay label,.eta{grid-column:1/-1}.fld label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}.fld i{font-style:normal;font-weight:400;color:var(--mute)}.eta{margin:0;font-weight:600}.eta:empty{display:none}
 .pay{gap:0}.pay label{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1.5px solid var(--line);margin-top:-1.5px;cursor:pointer}.pay label:has(:checked){background:var(--soft);border-color:var(--ink);position:relative}.pay small{display:block;font-size:14px;color:var(--mute)}
-#sum{background:var(--soft);padding:clamp(20px,2.6cqi,34px);position:sticky;top:92px}#sum h2{font-size:24px;margin-bottom:12px}#sum .lines img{background:var(--page)}#sum .lines li,.obox .lines li{border-color:color-mix(in srgb,var(--ink) 14%,transparent)}#sum .lines li:first-child{border:0}.code{display:flex;gap:12px;margin-top:14px}.code input{flex:1}.code .btn{padding-inline:20px;margin-right:9px}
+.sumbox{background:var(--soft);padding:clamp(20px,2.6cqi,34px);position:sticky;top:92px}.sumbox .pay{margin:26px 0 18px}.sumbox .pay legend{font-size:24px;margin-bottom:12px}.sumbox .pay label{background:var(--page)}
+@media(max-height:800px){.sumbox{position:static}}#sum h2{font-size:24px;margin-bottom:12px}#sum .lines img{background:var(--page)}#sum .lines li,.obox .lines li{border-color:color-mix(in srgb,var(--ink) 14%,transparent)}#sum .lines li:first-child{border:0}.code{display:flex;gap:12px;margin-top:14px}.code input{flex:1}.code .btn{padding-inline:20px;margin-right:9px}
 dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0 0}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.tot{font-weight:800;font-size:20px;padding-top:10px}
 .done{padding-block:clamp(48px,7cqi,100px)}.done h1{font-size:clamp(36px,6cqi,80px)}.done p{font-size:18px;font-weight:500;max-width:46ch}
 .steps{list-style:none;display:flex;padding:0;margin:30px 0 0;gap:8px;max-width:760px}.steps li{flex:1;font-weight:600;font-size:15px;padding-top:22px;position:relative}.steps li::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:color-mix(in srgb,var(--page) 75%,transparent);transform:skewX(-24deg)}.steps .on::before{background:var(--mid)}
@@ -131,7 +132,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0 0}dd{margin
  .at-home .hs:first-child .hero,.hero{height:auto;min-height:730px;align-items:flex-start}.at-home .hs:first-child .hero{padding-top:100px}.hero{padding-top:40px}.hero h1{width:100%;font-size:clamp(42px,12.6cqi,76px)}.hero p{margin:14px 0 20px;max-width:34ch}.btns{gap:12px 16px}.btns .btn{padding-inline:22px}.float{height:auto;width:100cqi;aspect-ratio:1;right:4cqi;bottom:-52px}.float img{height:90%}.f1{right:16%}.f2{right:-10%}.hero.photo{min-height:560px}
  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;margin-left:16px;margin-right:16px}.cat:last-child:nth-child(odd){grid-column:1/-1}.cat:last-child:nth-child(odd) .shape{aspect-ratio:1.9}.cat b,.cat small{translate:-14px 0}
  .banner{display:block;min-height:0}.art{position:relative;inset:auto;height:92cqi}.txt{width:100%;padding-block:28px 44px}.art .sl{left:14%}.art .sl+.sl{left:54%}.b1{left:-2%}.b2{left:38%}.banner.photo{padding-top:200px}
- .check,.two{grid-template-columns:minmax(0,1fr)}#sum{position:static}.two{gap:32px}
+ .check,.two{grid-template-columns:minmax(0,1fr)}.sumbox{position:static}.two{gap:32px}
  .filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filters select{min-width:0}.filters label:nth-child(3){grid-column:1/-1}.count{text-align:right}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px;gap:0 24px}.chips a{flex:none}
  .cols{grid-template-columns:1fr 1fr}.add{right:6px}.steps{gap:5px}.steps li{font-size:13px}
 }
@@ -151,7 +152,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0 0}dd{margin
 .btn::before{background:linear-gradient(var(--to,var(--aqua)) 0 0) 0 0/var(--fill,0%) 100% no-repeat var(--bg,var(--mid));transition:background-size .32s cubic-bezier(.3,.7,.2,1)}.btn span{transition:color .2s}
 .btn.line::before{--bg:transparent;--to:var(--mid);background-color:transparent}.btn.aqua::before{--bg:var(--aqua);--to:var(--sky);background-color:var(--aqua)}
 @media(hover:hover){.btn:not(:disabled):hover::before{--fill:100%;background-color:var(--bg,var(--mid))}.btn:not(:disabled):hover{color:var(--on-aqua)}.btn.line:not(:disabled):hover{color:var(--on-mid)}.btn.aqua:not(:disabled):hover{color:var(--on-sky)}
- .card .pic img{transition:opacity .25s,transform .5s cubic-bezier(.2,.8,.2,1)}.card:hover .pic img{transform:scale(1.05) translateY(-1%)}.card:hover .add svg{rotate:90deg}.cat:hover .shape::before{transform:skewX(-16deg)!important}.cat:hover .shape img{translate:0 -12px;rotate:-2deg}.home:hover .logo path+path{transform:translateX(60px)}}
+ .card .pic img{transition:opacity .25s,transform .5s cubic-bezier(.2,.8,.2,1)}.card:hover .pic img{transform:scale(1.05) translateY(-1%)}.card:hover .add svg{rotate:90deg}.cat:hover .shape::before{transform:skewX(-16deg)!important}.cat:hover .shape img{translate:0 -12px;rotate:-2deg}.home:hover .logo path+path{transform:translateX(170px)}}
 .shape img{transition:translate .35s cubic-bezier(.2,.8,.2,1),rotate .35s}.add svg{transition:rotate .25s}.home .logo path+path{transition:transform .25s}.add:active,.ib:active,.sizes button:active,.sw button:active{scale:.93}.sizes button{transition:background .15s,color .15s}
 .nudge{animation:nudge .35s}@keyframes nudge{25%{transform:translateX(-7px)}60%{transform:translateX(6px)}}
 .fly{position:fixed;z-index:100;object-fit:contain;pointer-events:none}
@@ -234,13 +235,13 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- opening animation: the logo's S fills with light, then its two slashes strike ---------- */
-#splash{position:fixed;inset:0;z-index:200;background:#E11111;clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%);animation:splashgone 0s 9s forwards}@keyframes splashgone{to{visibility:hidden}}
-#splash>div{position:absolute;inset:0;display:grid;place-items:center;background:#fff;clip-path:inherit}
-#splash svg{width:clamp(150px,20vw,230px);overflow:visible}
-#splash .s0{opacity:.13}#splash .s1{transform:skewX(-24deg);animation:sfill .85s .1s cubic-bezier(.6,0,.2,1) both}@keyframes sfill{from{transform:skewX(-24deg) translateX(-2400px)}}
-#splash .s2{fill:#fff;opacity:.55;transform:skewX(-24deg) translateX(-900px);animation:sgleam 1.5s 1s ease-in-out infinite}@keyframes sgleam{to{transform:skewX(-24deg) translateX(2500px)}}
-#splash .q{fill:#E11111;animation:strike .38s cubic-bezier(.2,.9,.2,1) both,qpulse 1s 1.35s ease-in-out infinite alternate}#splash .q1{animation-delay:.62s,1.35s}#splash .q2{animation-delay:.76s,1.6s}
-@keyframes strike{from{opacity:0;transform:translate(230px,-440px)}}@keyframes qpulse{to{opacity:.3}}
+#splash{position:fixed;inset:0;z-index:200;background:#ECDFC8;clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%);animation:splashgone 0s 9s forwards}@keyframes splashgone{to{visibility:hidden}}
+#splash>div{position:absolute;inset:0;display:grid;place-items:center;color:#ECDFC8;background:#141A33;clip-path:inherit}
+#splash svg{width:clamp(230px,30vw,400px);overflow:visible}
+#splash :is(.s0,.s1){fill:currentColor}#splash .s0{opacity:.16}#splash .s1{transform:skewX(-24deg);animation:sfill .85s .1s cubic-bezier(.6,0,.2,1) both}@keyframes sfill{from{transform:skewX(-24deg) translateX(-12600px)}}
+#splash .s2{fill:#fff;opacity:.55;transform:skewX(-24deg) translateX(-1600px);animation:sgleam 1.5s 1s ease-in-out infinite}@keyframes sgleam{to{transform:skewX(-24deg) translateX(11600px)}}
+#splash .q{fill:currentColor;animation:strike .38s cubic-bezier(.2,.9,.2,1) both,qpulse 1s 1.35s ease-in-out infinite alternate}#splash .q1{animation-delay:.62s,1.35s}#splash .q2{animation-delay:.76s,1.6s}
+@keyframes strike{from{opacity:0;transform:translate(480px,-920px)}}@keyframes qpulse{to{opacity:.3}}
 #splash.out{pointer-events:none}#splash.out,#splash.out>div{clip-path:polygon(140% 0,140% 0,100% 100%,100% 100%);transition:clip-path .62s cubic-bezier(.7,0,.2,1)}#splash.out{transition-delay:.045s}
 .splashing #app *,.splashing #app *::before,.splashing #app *::after{animation-play-state:paused!important}
 
@@ -248,7 +249,7 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .sk{--a:color-mix(in srgb,var(--ink) 9%,var(--page));--b:color-mix(in srgb,var(--sky) 34%,var(--page));display:block;max-width:100%;background:linear-gradient(110deg,var(--a) 38%,var(--b) 50%,var(--a) 62%) 0 0/300% 100%;animation:sk 1.5s linear infinite}@keyframes sk{from{background-position:100% 0}to{background-position:-50% 0}}
 .skel{pointer-events:none}.shop.skel{min-height:100vh}.skel .top nav{align-items:center}.skel .pic{background-color:transparent}.skel :is(.pic,figure).sk{--a:color-mix(in srgb,var(--sky) 20%,var(--page));--b:color-mix(in srgb,var(--sky) 48%,var(--page));background:linear-gradient(110deg,var(--a) 38%,var(--b) 50%,var(--a) 62%) 0 0/300% 100%!important}
 :is(#sum,.obox) .sk{--a:color-mix(in srgb,var(--ink) 11%,var(--soft));--b:color-mix(in srgb,var(--sky) 60%,var(--soft))}
-.kp .sk,.side .sk{--ink:var(--on-mid);--page:var(--mid)}.kp div>.sk{display:block}
+.kp div>.sk{display:block}
 .sk-line{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px 0}.sk-row{display:flex;justify-content:space-between;margin-top:14px}.sk-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.sk-steps{display:flex;gap:8px;max-width:760px;margin-top:34px}
 .sk-tr{gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.sk-tr:first-child{border:0}.sk-tr{display:flex}.sk-tr>div{flex:1}.sk-bars{display:flex;align-items:end;gap:8px;height:210px}
 /* a photo or panel that is still being fetched */
@@ -336,3 +337,139 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .btn-cut .add::before{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 /* only leaning buttons need room at their sides */
 .shop:not(.btn-slanted,.btn-lean) .btns{padding-left:0!important}.shop:not(.btn-slanted,.btn-lean) :is(.banner,.narrow) .btn{margin-left:0}.shop:not(.btn-slanted,.btn-lean) .code .btn{margin-right:0}.shop:not(.btn-slanted,.btn-lean) .news .btn{margin-inline:0}
+
+/* ---------- premium finish: fine serif headings, light upright text, small spaced capitals for labels, hairlines, very little red ---------- */
+.shop,.is-shop .shopx{font-family:var(--body);font-stretch:normal}
+.shop :is(h1,h2,h3,legend),.is-shop .shopx :is(h2,h3){font-stretch:normal;font-weight:var(--hw);line-height:1.12}
+.shop h2{font-size:clamp(28px,3.3cqi,46px)}.shop h3{font-size:21px}
+.shop legend{font-size:22px}
+.hero h1,.at-home .hs:first-child .hero.words h1{line-height:1.08}.w{overflow-clip-margin:.2em;padding-bottom:.14em;margin-bottom:-.14em}
+.shop .hero p{font-weight:400}
+/* labels: menu, buttons, strip, tags, small headings */
+.shop .top nav a,.btn,.shop .ann,.tag,.more,.shop .foot h3,.skip{font-family:var(--body);font-stretch:normal;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn.big{font-size:14px}.shop .ann{font-size:12px;min-height:36px}.tag{font-size:12px;letter-spacing:.08em}
+.btn{padding-inline:32px}.pb .act .btn{padding-inline:14px}
+.top nav{gap:34px}.top nav a:hover{text-decoration-color:currentColor;text-decoration-thickness:1px}
+.more{text-decoration-thickness:1px;text-underline-offset:7px}
+/* buttons deepen instead of turning red; the second way to buy is an outline, so one button leads */
+.btn::before{--to:color-mix(in srgb,var(--mid) 80%,var(--page))}
+:is(.pb,.quick) .btn.aqua{color:var(--ink)}:is(.pb,.quick) .btn.aqua::before{--bg:transparent;--to:var(--mid);background-color:transparent;border:1px solid var(--mid)}
+@media(hover:hover){.btn:not(.line,.aqua,:disabled):hover{color:var(--on-mid)}:is(.pb,.quick) .btn.aqua:not(:disabled):hover{color:var(--on-mid)}}
+/* names and prices */
+.meta>a,.sr span,.lines a{font-weight:400}.price b,.meta .price{font-weight:400}.meta .price{color:var(--mute)}.pi .price{font-size:18px}.pi h1{font-size:clamp(28px,2.7cqi,42px)}
+.crumb{font-size:14px}.cat b{font:var(--hs) var(--hw) 24px/1.2 var(--head);letter-spacing:var(--ht)}
+.shop :is(summary,.fld label,.filters label,.chips a,.sizes button,.qty output),.shopx :is(.sizes button,.qty output,.mini li){font-weight:500}
+.mm a{font-stretch:normal;font-size:26px}.facts b{font-stretch:normal;font-size:19px;font-weight:var(--hw)}.tot{font-weight:600}
+/* hairlines */
+input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textarea,.sizes button,.qty{border-width:1px}
+.chips a::before{height:2px;inset:auto 0 0;background:var(--ink)}.views button::before,.cnav [data-k]::before{height:2px}.srch input{border-width:0 0 1px}
+/* slanted details follow the owner's button shape: with straight buttons, everything is straight */
+.shop:not(.btn-slanted,.btn-lean) .sw button,.shop:not(.btn-slanted,.btn-lean) .views button::before,.shop:not(.btn-slanted,.btn-lean) .cnav [data-k]::before,.shop:not(.btn-slanted,.btn-lean) .tag::before,.shop:not(.btn-slanted,.btn-lean) .facts li+li::before,.shop:not(.btn-slanted,.btn-lean) .steps li::before,.shopx:not(.btn-slanted,.btn-lean) .sw button,.shopx:not(.btn-slanted,.btn-lean) .free div{transform:none}
+.shop:not(.btn-slanted,.btn-lean) .chips a::before{transform:scaleX(0)}.shop:not(.btn-slanted,.btn-lean) .chips [aria-current]::before{transform:none}
+.shop:not(.btn-slanted,.btn-lean) .cats{margin-inline:0}.shop:not(.btn-slanted,.btn-lean) .cat .shape::before{transform:none!important;translate:0}.shop:not(.btn-slanted,.btn-lean) :is(.cat b,.cat small){translate:0}
+.shop:not(.btn-slanted,.btn-lean) .cat.rv:not(.in) .shape::before{transform:scaleY(0)!important}
+.shop:not(.btn-slanted,.btn-lean) .cat .shape::before{background:var(--shot)}.shop:not(.btn-slanted,.btn-lean) .cat .shape img{inset:0;margin-inline:auto;width:auto;max-width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.shop:not(.btn-slanted,.btn-lean) .cat:hover .shape img{rotate:none;translate:0 -6px}
+@container shop (max-width:430px){.shop .ann{letter-spacing:.05em;padding-inline:8px}.ann:not(:has(.tick)) span{padding-inline:4px}}
+.opt b,.lines b,.df b{font-weight:500}
+.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--page),0 0 0 4px var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- premium layouts ---------- */
+.shop .i,.shopx .i{stroke-width:1.35}
+.eye{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rv{transform:translateY(18px)}.rv.in{transition:opacity .8s ease-out var(--d,0ms),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+/* cut-out photos: the piece stands in even light. Photos on a model run off the bottom edge, the rest float in the middle */
+img[data-cut]{transition:opacity .5s ease-out}img[data-cut].wait{opacity:0!important}
+.pic img.cut{inset:9%;width:82%;height:82%}.pic img.cut.low{inset:7% 4% 0;width:92%;height:93%;object-position:50% 100%}
+.shop .cat .shape img.cut{inset:7% 0 0;height:93%;object-position:50% 100%;-webkit-mask:none;mask:none}
+/* the clip only suits straight tiles: slanted ones let the piece stand out over the edge */
+.shop:not(.btn-slanted,.btn-lean) .cat .shape{overflow:hidden}
+.quick figure{align-items:end;padding:22px 12px 0}.quick figure img:not(.low){margin-block:auto;padding-bottom:22px}.lines img.low{object-position:50% 100%;padding-top:6%}
+/* few products: fewer, larger columns */
+@container shop (min-width:701px){.grid.few{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.filters.bare{display:block;margin-bottom:18px}.filters.bare .count{line-height:1.5}
+/* one product */
+.feat{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr)) minmax(250px,.72fr);gap:clamp(10px,1.4cqi,20px);align-items:stretch}
+/* Safari takes the width from the stretched height unless it is set */
+.feat>:not(.ft){width:100%;min-width:0;align-self:start}
+.ft{align-self:center;padding-left:clamp(14px,3cqi,48px)}.shop .ft h3{font-size:clamp(28px,2.9cqi,42px);margin-bottom:12px}.ft .price{font-size:18px}.ft :is(.fd,.fc){margin:16px 0 0;color:var(--mute);max-width:36ch}.fb{display:grid;gap:10px;margin-top:30px;max-width:300px}
+@media(hover:hover){.feat .pic img{transition:opacity .5s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}.feat .pic:hover img{transform:scale(1.025);transform-origin:50% 100%}}
+@container shop (max-width:700px){
+ .feat{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}.ft{grid-column:1/-1;padding:18px 0 0}.fb{max-width:none;grid-template-columns:1fr 1fr;margin-top:22px}.fb .btn{padding-inline:8px}}
+/* sign-up: centred on a lighter sand, so it does not run into the footer */
+.news{background:var(--soft);color:var(--ink);text-align:center;margin-top:0}.crew+.news,.hs+.hs .news{margin-top:0}.news form{margin-inline:auto}.news p{margin-inline:auto}.news input{background:var(--page)}
+/* product details open and close with a plus, like the questions on the home page */
+.det summary{display:flex;justify-content:space-between;align-items:center;min-height:58px;list-style:none}.det summary::-webkit-details-marker{display:none}.det summary svg{transition:rotate .25s}.det [open] summary svg{rotate:45deg}.det details p{color:var(--mute);max-width:62ch}.det p a{color:var(--ink)}.wrap.det{padding-bottom:clamp(48px,6cqi,88px)}
+/* footer: a hairline above the last line */
+.legal{padding-top:22px}.foot .legal{position:relative}.foot .legal::before{content:"";position:absolute;inset:0 clamp(16px,4cqi,48px) auto;height:1px;background:currentColor;opacity:.22}
+/* the cover photo shows more of itself */
+.at-home .hs:first-child .hero.photo.words::after{background:linear-gradient(90deg,color-mix(in srgb,var(--night) 70%,transparent),color-mix(in srgb,var(--night) 36%,transparent) 52%,color-mix(in srgb,var(--night) 8%,transparent)),linear-gradient(color-mix(in srgb,var(--night) 50%,transparent),transparent 24%)}
+@container shop (max-width:700px){.at-home .hs:first-child .hero.photo.words::after{background:linear-gradient(color-mix(in srgb,var(--night) 48%,transparent),color-mix(in srgb,var(--night) 6%,transparent) 26%,color-mix(in srgb,var(--night) 46%,transparent) 60%,color-mix(in srgb,var(--night) 86%,transparent))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Skylo Studios: navy zones with cream words, from the logo ---------- */
+.home .logo{height:42px}.dh .logo{height:38px}
+:is(.hero,.done) h1{color:var(--sky)}.foot{color:var(--sky);background:var(--mid)}.foot h3{color:var(--sky)}
+.lit .foot{color:var(--on-mid)}.lit .foot h3{color:inherit}
+.flogo .logo{width:190px;max-width:100%;max-height:none}
+@container shop (max-width:360px){.home .logo{height:34px}}
+
+/* ---------- cover: Italiana has the logo's thin, flared strokes. It has one weight and no italic ---------- */
+.shop .hero h1,.at-home .hs:first-child .hero.words h1{font-family:Italiana,var(--head),serif;font-weight:400;font-style:normal;font-size-adjust:none;letter-spacing:0;line-height:1.04}
+.at-home .hs:first-child .hero.words h1{font-size:clamp(52px,7.4cqi,118px)}
+@container shop (max-width:700px){.at-home .hs:first-child .hero.words h1{font-size:clamp(46px,14.4cqi,80px)}}
+/* cover buttons: the first solid navy, the second see-through with a white line, both with white words. Cream only appears under the pointer. A light cover keeps the normal buttons */
+.shop:not(.lit) .hero .btn:not(.aqua){color:var(--on-night)}
+/* a step brighter than the brand navy, or it disappears into the dark photo */
+.shop:not(.lit) .hero .btn:not(.line,.aqua)::before{--bg:color-mix(in srgb,var(--night) 78%,#4A68C8);--to:var(--mid);background-color:var(--bg)}
+.shop:not(.lit) .hero .btn.line::before{--to:var(--mid);border-color:var(--on-night)}
+:is(.btn-cut,.btn-point):not(.lit) .hero .btn.line:not(:hover)::before{background:var(--on-night)}
+@media(hover:hover){.shop:not(.lit) .hero .btn:not(.aqua,:disabled):hover{color:var(--on-mid)}.shop:not(.lit) .hero .btn.line:not(:disabled):hover::before{border-color:var(--mid)}}
+
+/* ---------- one category: a magazine page. One large photo, the words, and a small photo of each colour ---------- */
+.crew{display:grid;grid-template:"big say" auto "big go" auto "big small" 1fr/minmax(0,47fr) minmax(0,45fr);column-gap:clamp(28px,6cqi,96px);padding-block:clamp(40px,5cqi,72px) clamp(56px,7cqi,104px)}
+.crew .say{grid-area:say}.shop .crew h2{margin:0}.crew .say p{margin:14px 0 4px}.crew .go{grid-area:go;margin-top:26px}
+.crew .big{grid-area:big}.crew .side{grid-area:small;align-self:end;min-width:0;margin-top:32px}.crew .small{display:grid;grid-auto-flow:column;grid-auto-columns:calc(50% - 8px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.crew .small::-webkit-scrollbar{display:none}.crew .small a{scroll-snap-align:start}
+.crew .ar{display:flex;justify-content:flex-end;gap:4px;margin:0 -11px 6px 0}.crew .ar button{min-width:44px;min-height:44px}.crew .ar button+button svg{transform:scaleX(-1)}.crew .ar button:disabled{opacity:.3;cursor:default}
+.crew img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;background:#EEE2DD}.crew .whole{object-fit:contain;object-position:50% 50%}
+.crew .small a{color:inherit;text-decoration:none}.crew .small span{display:block;margin-top:10px}.crew a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}.crew .small a:focus-visible{outline-offset:-2px}
+@media(hover:hover){.small a:hover span{text-decoration:underline;text-underline-offset:4px}}
+@container shop (max-width:700px){.crew{grid-template:"say" "big" "small" "go"/minmax(0,1fr)}.crew .big{margin:22px -16px 0}.crew .side{margin-top:10px}.crew .small{grid-auto-columns:calc(50% - 6px);gap:12px}.crew .go .btn{width:100%}}
+
+/* ---------- close-ups on navy ---------- */
+.close{background:var(--c-dark);color:var(--c-on-dark);padding-block:clamp(52px,6.4cqi,96px)}.shop .close h2{margin:0 0 clamp(22px,2.6cqi,36px);color:var(--c-sand);max-width:none}
+.cus{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(12px,1.6cqi,24px)}.cus a{color:inherit;text-decoration:none}.cus a>span:last-child{display:block;margin-top:14px}
+.cu{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#FCEFE3}.cu img{position:absolute;left:0;top:0;width:var(--w);max-width:none;height:auto;transform:translate(var(--x),var(--y))}
+.cus a:focus-visible{outline:2px solid var(--c-sand);outline-offset:4px}@media(hover:hover){.cus a:hover>span:last-child{text-decoration:underline;text-underline-offset:4px}}
+@container shop (max-width:700px){.cus{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74cqi;margin-inline:-16px;padding:4px 16px;scroll-padding:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cus::-webkit-scrollbar{display:none}.cus a{scroll-snap-align:start}}
+/* the sign-up form beside a tall photo */
+.news.pho{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;padding:0;text-align:left}.news.pho>img{display:block;width:100%;aspect-ratio:4/5;max-height:860px;object-fit:cover;object-position:50% 72%}
+.news.pho>.wrap{width:auto;margin:0;padding:48px clamp(24px,7cqi,110px)}.news.pho :is(form,p){margin-inline:0}.facts a{color:inherit;text-underline-offset:3px}
+@container shop (max-width:700px){.news.pho{grid-template-columns:minmax(0,1fr)}.news.pho>.wrap{padding:36px 16px 56px}}
+
+/* ---------- footer: a way to reach us first, then the links ---------- */
+.shop .foot{padding-top:0}.reach{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;padding-block:clamp(36px,4.4cqi,60px);position:relative;margin-bottom:clamp(36px,4.6cqi,64px)}
+.reach::after{content:"";position:absolute;inset:auto clamp(16px,4cqi,48px) 0;height:1px;background:currentColor;opacity:.22}
+.reach p{margin:0;font:var(--hs) var(--hw) clamp(25px,2.7cqi,38px)/1.2 var(--head);text-wrap:balance}
+.foot .reach a{flex:none;display:inline-flex;align-items:center;min-height:50px;padding:10px 28px;border:1px solid currentColor;text-decoration:none;font-size:16px;transition:background .25s,color .25s}@media(hover:hover){.foot .reach a:hover{background:var(--sky);color:var(--mid);text-decoration:none}}
+.foot>.cols:first-child{padding-top:clamp(44px,6cqi,80px)}.shop .foot h3{margin-bottom:14px}.foot .cols :is(a,span){font-size:16px}
+.legal{align-items:center}.legal button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.legal button:hover{text-decoration:underline;text-underline-offset:4px}
+@container shop (max-width:700px){.reach{display:grid;justify-items:stretch}.foot .reach a{justify-content:center}.legal nav{order:3;width:100%}}
+
+.legal nav{display:flex;flex-wrap:wrap;gap:0 28px}.legal nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.legal nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.agree{margin:14px 0 0;font-size:15px;color:var(--mute)}.agree a{color:inherit;text-underline-offset:3px}
+/* terms, privacy and other information pages */
+.shop .doc h1{margin:0 0 22px}.shop .doc h2{margin:38px 0 10px;font-size:25px}.doc p{margin:0 0 14px;line-height:1.65}
+
+/* ---------- back button, at the top of every page except home ---------- */
+.backbar{display:flex;align-items:center;min-height:58px;padding-top:14px}
+.bk{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 10px 0 0;margin-left:-3px;border:0;background:none;color:inherit;font:500 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.bk svg{width:20px;height:20px;transition:translate .25s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.bk:hover svg{translate:-5px 0}.bk:hover span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
+.backbar+.shead{padding-top:clamp(14px,2cqi,30px)}.backbar+.check{padding-top:clamp(12px,1.6cqi,24px)}
+/* on the product page and the order page it lies over the picture, so nothing moves down */
+main:has(>.stage,>.done){position:relative}.backbar:has(+.stage),.backbar:has(+.done){position:absolute;inset:0 0 auto;z-index:4;pointer-events:none}.backbar:has(+.stage){width:auto;max-width:1680px;margin-inline:auto;padding-inline:clamp(20px,4cqi,64px)}.backbar:has(+.stage) .bk,.backbar:has(+.done) .bk{pointer-events:auto}.backbar:has(+.done){color:#fff}.lit .backbar:has(+.done){color:inherit}
+.top nav a[aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px;text-decoration-color:var(--sky)}
+@container shop (min-width:961px) and (max-width:1180px){.top nav{gap:20px}.shop .top nav a{font-size:12px;letter-spacing:.08em}}
+
+/* Menus look like the other boxes in every browser (Safari draws its own, shorter and rounded) */
+.shop select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat}

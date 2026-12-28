@@ -26,25 +26,35 @@ const IC={bag:'<path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/
 function logo(kind,dark,st){
   const s=st||S(),own=imgOk(dark?s.brand.logoDark||s.brand.logo:s.brand.logo||s.brand.logoDark);
   if(own)return `<img class="logo" src="${own}" alt="${esc(s.brand.name)}">`;
-  if(slug(s.brand.name)!=='skylo'&&kind==='word')return `<b class="logo-text">${esc(s.brand.name)}</b>`;
-  const l=LOGO[kind];return `<svg class="logo" viewBox="${l.box}" role="img" aria-label="${esc(s.brand.name)}"><path fill="var(${dark?'--sky':'--mid'})" fill-rule="evenodd" d="${l.a}"/><path fill="var(--aqua)" d="${l.b}"/></svg>`;
+  if(slug(s.brand.name)!=='skylo')return `<b class="logo-text">${esc(s.brand.name)}</b>`;
+  const l=LOGO[kind];return `<svg class="logo" viewBox="${l.box}" role="img" aria-label="${esc(s.brand.name)}"><path fill="var(${dark?'--sky':'--mid'})" fill-rule="evenodd" d="${l.a}"/><path fill="var(${dark?'--sky':'--mid'})" d="${l.b}"/></svg>`;
 }
 const codeValue=(c,sub)=>c&&c.on&&sub>=(+c.min||0)?Math.min(sub,c.kind==='percent'?Math.floor(sub*c.value/100):+c.value):0;
 const stockOf=(p,c,s)=>+(p.stock[c+'|'+s]||0),totalStock=p=>p.colors.reduce((a,c)=>a+p.sizes.reduce((b,s)=>b+stockOf(p,c.name,s),0),0);
 // Heading fonts the owner can choose. q: what to ask Google Fonts for; w and x: weight of headings and of the cover text; s: slanted or upright;
 // t: space between letters; a: evens out fonts whose lowercase letters are much smaller or larger than the others; g: group in the picker.
 const FONTS=(()=>{const it=(a,b)=>`ital,wght@0,${a}..${b};1,${a}..${b}`,m=(q,o)=>({q,w:800,x:900,s:'italic',t:'-.02em',a:'none',g:'Bold and modern',...o}),e=(q,o)=>m(q,{w:700,x:700,s:'normal',t:'-.01em',g:'Classy and elegant',...o});return {
-  Archivo:m(''),Montserrat:m(it(400,900)),'Red Hat Display':m(it(400,900)),Jost:m(it(400,900),{w:700,x:800}),Outfit:m('wght@400..900',{s:'normal'}),Sora:m('wght@400..800',{s:'normal',x:800}),Syne:m('wght@400..800',{s:'normal',x:800}),'Space Grotesk':m('wght@400..700',{s:'normal',w:700,x:700}),Anton:m('',{s:'normal',w:400,x:400,t:'0em'}),
-  'Playfair Display':e(it(400,900)),'Bodoni Moda':e('ital,opsz,wght@0,6..96,400..900;1,6..96,400..900'),'DM Serif Display':e('ital@0;1',{w:400,x:400}),'Instrument Serif':e('ital@0;1',{s:'italic',w:400,x:400}),Cormorant:e(it(400,700),{s:'italic',a:'.46'}),Cinzel:e('wght@400..900',{t:'0em',a:'.45'}),Marcellus:e('',{w:400,x:400,t:'0em'})}})();
-function loadFont(f){if(f==='Archivo'||$(`link[data-f="${f}"]`))return;const k=document.createElement('link'),q=FONTS[f].q;k.rel='stylesheet';k.dataset.f=f;k.href='https://fonts.googleapis.com/css2?family='+f.replaceAll(' ','+')+(q?':'+q:'')+'&display=swap';document.head.append(k)}
-// The brand colours. zone says whether the header, main banner and footer are light or dark.
-const SKYLO={sky:'#BEB1A1',midnight:'#000000',aqua:'#E11111',page:'#FFFFFF',zone:'light'},SKYLO_BLUE={sky:'#A9D6F5',midnight:'#0E1B3D',aqua:'#2DE8C4',page:'#FFFFFF',zone:'dark'};
-// Settings saved before December 2026's change have no zone. If they still hold the old blue they take the new colours; colours the owner chose are kept.
-function fresher(s){const l=s?.look;if(l&&!l.zone){const old=['sky','midnight','aqua','page'].every(k=>String(l[k]).toUpperCase()===SKYLO_BLUE[k]);Object.assign(l,old?SKYLO:{zone:'light'})}
-  s?.sections?.forEach(x=>{if(x.type==='hero'&&(x.image||!x.images)){x.images=[...(x.image?[x.image]:[]),...(x.images||[]).filter(m=>m.id!==x.image?.id)];x.image=null}});return s} // the main banner's one photo became a list
+  Archivo:m('ital,wdth,wght@0,100..125,400..900;1,100..125,400..900'),Montserrat:m(it(400,900)),'Red Hat Display':m(it(400,900)),Jost:m(it(400,900),{w:700,x:800}),Outfit:m('wght@400..900',{s:'normal'}),Sora:m('wght@400..800',{s:'normal',x:800}),Syne:m('wght@400..800',{s:'normal',x:800}),'Space Grotesk':m('wght@400..700',{s:'normal',w:700,x:700}),Anton:m('',{s:'normal',w:400,x:400,t:'0em'}),
+  'Playfair Display':e(it(400,900)),'Bodoni Moda':e('ital,opsz,wght@0,6..96,400..900;1,6..96,400..900',{w:500,x:500,t:'-.015em'}),'DM Serif Display':e('ital@0;1',{w:400,x:400}),'Instrument Serif':e('ital@0;1',{s:'italic',w:400,x:400}),Cormorant:e(it(400,700),{s:'italic',a:'.46'}),Cinzel:e('wght@400..900',{t:'0em',a:'.45'}),Marcellus:e('',{w:400,x:400,t:'0em'})}})();
+function loadFont(f){if($(`link[data-f="${f}"]`))return;const k=document.createElement('link'),q=FONTS[f].q;k.rel='stylesheet';k.dataset.f=f;k.href='https://fonts.googleapis.com/css2?family='+f.replaceAll(' ','+')+(q?':'+q:'')+'&display=swap';document.head.append(k)}
+// The brand colours: the logo's cream and navy, and a soft gold for small accents. zone says whether the header, main banner and footer are light or dark.
+const SKYLO={sky:'#ECDFC8',midnight:'#141A33',aqua:'#C8A878',page:'#FCFAF5',zone:'dark'};
+// Settings saved before the Skylo Studios restyle have an older type, or none: they take the new colours and heading font once.
+// Whatever the owner picks after that is kept.
+const HEAD='Bodoni Moda',TYPE=3;
+function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{font:HEAD,type:TYPE});
+  s?.sections?.forEach(x=>{if(x.type==='hero'&&(x.image||!x.images)){x.images=[...(x.image?[x.image]:[]),...(x.images||[]).filter(m=>m.id!==x.image?.id)];x.image=null}}); // the main banner's one photo became a list
+  // Once: the close-ups after the categories, the buying facts lower down, and the last cover photo, whole, beside the sign-up form
+  if(s?.sections&&!s.more){s.more=1;const a=s.sections,at=t=>a.findIndex(x=>x.type===t),n=at('newsletter'),f=at('facts'),c=at('categories'),im=a.find(x=>x.type==='hero')?.images||[];
+    if(n>=0&&!a[n].image&&im.length>1)a[n].image=im.at(-1);
+    if(f>=0&&n>f){const [x]=a.splice(f,1);x.on=true;a.splice(at('newsletter'),0,x)}
+    if(at('details')<0)a.splice((c<0?a.length-1:at('categories'))+1,0,{id:'details',type:'details',on:true,title:'Up close',product:'',items:CLOSE})}
+  if(s&&!s.legal){s.legal=1;s.pages??=[];LEGAL.forEach(p=>{if(!s.pages.some(x=>x.id===p.id))s.pages.push({...p})})} // once: the terms and privacy pages
+  return s}
+const CLOSE='Signature on the chest | Black 3 | chest\nCairo Atelier across the back | Grey 4 | back\nFront pocket and ribbed cuffs | Grey 3 | pocket';
 const lit=s=>s.look.zone!=='dark';
 function themeVars(s){
-  const l=s.look,m=hexOk(l.midnight),f=FONTS[l.font]?l.font:'Archivo';
+  const l=s.look,m=hexOk(l.midnight),f=FONTS[l.font]?l.font:HEAD;
   loadFont(f);const F=FONTS[f];
   const z=`--c-dark:${m};--c-on-dark:${inkOn(m,'#111111')};--c-sand:${hexOk(l.sky)};--c-on-sand:${inkOn(l.sky,m)};--c-page:${hexOk(l.page)};--c-on-page:${inkOn(l.page,m)};`;
   return z+`--night:${m};--on-night:${inkOn(m,'#111111','#FFFFFF')};--sky-ink:${inkOn(l.sky,m)};--sky:${hexOk(l.sky)};--mid:${m};--aqua:${hexOk(l.aqua)};--page:${hexOk(l.page)};--ink:${inkOn(l.page,m)};--on-mid:${inkOn(m,'#111111')};--on-aqua:${inkOn(l.aqua,m)};--on-sky:${inkOn(l.sky,m)};--head:'${f}';--hw:${F.w};--hx:${F.x};--hs:${F.s};--ht:${F.t};--ha:${F.a}`;
