@@ -20,7 +20,7 @@ const toMs=t=>t?.toMillis?t.toMillis():typeof t==='number'?t:Date.now();
 const when=(t,o={day:'numeric',month:'short',year:'numeric'})=>new Date(t).toLocaleDateString('en-GB',o);
 const lum=h=>{const v=[1,3,5].map(i=>{let c=parseInt(hexOk(h).slice(i,i+2),16)/255;return c<=.04?c/12.92:((c+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
 const inkOn=(bg,dark,light='#FFFFFF')=>{const c=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);return c(lum(bg),lum(dark))>=c(lum(bg),lum(light))?dark:light};
-let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(toastT);toastT=setTimeout(()=>t.className='',3200)}
+let toastT;function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(toastT);toastT=setTimeout(()=>t.className='',ms)}
 const I=(p,s=22)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC={bag:'<path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="m6 14 6-6 6 6"/>',down:'<path d="m6 10 6 6 6-6"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',edit:'<path d="m4 20 1-4L16 5l3 3L8 19l-4 1Z"/>',chart:'<path d="M5 20V11M12 20V4M19 20v-6"/>',box:'<path d="m4 8 8-4 8 4v8l-8 4-8-4V8Z"/><path d="m4 8 8 4 8-4M12 12v8"/>',shirt:'<path d="m8 4-5 4 2 4 2-1v9h10v-9l2 1 2-4-5-4c-1 2-7 2-8 0Z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-5 15-5 16 0"/>',brush:'<path d="M14 4 20 10 11 15 9 13 14 4Z"/><path d="M9 13c-4 0-3 5-6 6 4 2 8 1 8-4"/>',tag:'<path d="M4 4h8l8 8-8 8-8-8V4Z"/><circle cx="8.5" cy="8.5" r="1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
 function logo(kind,dark,st){
@@ -56,10 +56,13 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
   if(s&&!s.legal){s.legal=1;s.pages??=[];LEGAL.forEach(p=>{if(!s.pages.some(x=>x.id===p.id))s.pages.push({...p})})} // once: the terms and privacy pages
   if(s?.menu&&!s.tabs){s.tabs=1;s.menu=s.menu.filter(m=>m.to!=='shop-new'&&m.to!=='shop-sale')} // once: "New in" and "Sale" leave the menu. The owner can add them again in the admin
   if(s?.sections&&!s.homeclose){s.homeclose=1;s.sections.forEach(x=>{if(x.type==='details')x.on=false})} // once: the close-ups are on the product pages now, so the home page hides its own. The owner can show them again
-  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD);s.payoff??={...PAYOFF}}
+  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD);s.payoff??={...PAYOFF};s.proof??={...PROOF}}
   return s}
 // Money off for paying with InstaPay. The owner edits all of it in the admin, under Settings, Payment. It starts off: the database rules must know it first.
 const PAYOFF={on:false,percent:5,max:0,codes:true,badge:'{percent}% off',line:'InstaPay discount',hint:'Pay with InstaPay and save {amount}',noCode:'The InstaPay discount cannot be used together with a discount code.'};
+// The photo of the transfer that an InstaPay order needs. The owner edits all of it in the admin, under Settings, Payment. It starts off: the database rules must know it first.
+const PROOF={on:false,title:'Send your payment',text:'Transfer {amount} in the InstaPay app to:',then:'Then attach a screenshot of the transfer.',zone:'Choose your governorate first, so we can show the exact amount to transfer.',button:'Attach screenshot',done:'Screenshot attached',missing:'Attach the screenshot of your transfer',thanks:'We have your screenshot and will check the transfer.'};
+const proofOn=s=>!!(s.proof?.on&&s.payments?.instapay);
 const payoffOn=s=>!!(s.payoff?.on&&s.payments?.instapay&&+s.payoff.percent>0);
 // The amount off for this order: a percent of the pieces, after a discount code, in whole pounds. Delivery is not included
 const payoffOf=(s,sub,discount)=>{const p=s.payoff;if(!payoffOn(s)||discount&&!p.codes)return 0;const a=Math.floor((sub-discount)*p.percent/100+1e-9);return +p.max>0?Math.min(a,+p.max):a};
