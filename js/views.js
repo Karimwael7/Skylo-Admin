@@ -106,9 +106,28 @@ const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>/^# /.test(p)?`<h2>${esc(p.
 
 // An uploaded logo has a version for light and one for dark backgrounds. The Skylo logo takes its colour from the zone it sits in.
 const zoneLogo=(kind='word')=>{const s=S();return logo(kind,lit(s)&&(s.brand.logo||s.brand.logoDark)?0:1)};
+// Free delivery: from a number of pieces (freeQty), from an amount (freeOver), or whichever comes first. 0 switches one off.
+// The strip, the box under the buy buttons and the bag all take the offer from here, so they never disagree with checkout.
+// The database rules check the delivery fee of every order too: they must know freeQty before it is switched on.
+const freeOf=()=>({qty:Math.floor(+S().delivery?.freeQty||0),over:+S().delivery?.freeOver||0});
+const fill=(t,v)=>String(t||'').replace(/\{(\w+)\}/g,(m,k)=>v[k]??m).trim(),bold=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+// The offer in the owner's own words, one line for each kind that is switched on
+const freeLines=()=>{const f=freeOf(),o=S().offer||OFFER,v={pieces:f.qty,amount:LE(f.over)};return [f.qty>0&&fill(o.byPieces,v),f.over>0&&fill(o.byAmount,v)].filter(Boolean).map(t=>t.replaceAll('*',''))};
+// The box under the buy buttons: the offer, then the owner's own lines
+function perksHTML(){const s=S(),o=s.offer||OFFER,free=freeLines(),a=(s.perks||[]).filter(p=>(p.title||p.text||'').trim());if(!o.box||!free.length&&!a.length)return '';
+  const row=(i,h,t,c='')=>`<li class="${c}">${IC[i]?I(IC[i],20):''}<span>${h}${t?`<small>${esc(t)}</small>`:''}</span></li>`,b=t=>t?`<b>${esc(t)}</b>`:'';
+  return `<ul class="perks c-${esc(o.boxColor||'soft')}">${free.length?row(o.boxIcon,free.map(b).join(''),o.boxText,'hot'):''}${a.map(p=>row(p.icon,b(p.title),p.text)).join('')}</ul>`}
+// How far the bag is from free delivery. n is the number of pieces and money what counts towards the amount.
+// With both kinds switched on, it follows the one that is closer.
+function freeHTML(n,money,done){const f=freeOf(),o=S().offer||OFFER,q=f.qty>0?n/f.qty:-1,m=f.over>0?money/f.over:-1,left=f.qty-n;if(!o.bag||q<0&&m<0)return '';
+  const t=done?o.bagDone:q>=m?fill(left===1?o.bagOne:o.bagMany,{left,pieces:f.qty}):fill(o.bagAmount,{left:LE(f.over-money),amount:LE(f.over)});
+  return `<div class="free ${done?'got':''}">${t?`<p>${done?I(IC.check,18):''}<span>${bold(t)}</span></p>`:''}<div><i style="width:${done?100:Math.max(q,m)*100}%"></i></div></div>`}
+Object.assign(IC,{cash:'<path d="M3 6.5h18v11H3z"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 9.6v.01M17.8 14.4v.01"/>',truck:'<path d="M2.5 6h12v10.5h-12zM14.5 9.5H19l2.5 3.5v3.5h-7z"/><circle cx="7" cy="17.5" r="1.9"/><circle cx="17.5" cy="17.5" r="1.9"/>',gift:'<path d="M4 11.5h16V20H4zM3 7.5h18v4H3zM12 7.5V20M12 7.5C8.5 7.5 7 6.300 7.500 4.800 8.200 3 11 3.700 12 7.500c1-3.800 3.800-4.500 4.500-2.700.5 1.500-1 2.700-4.500 2.700Z"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',swap:'<path d="M4 9h15l-3.500-3.500M20 15H5l3.500 3.500"/>',shield:'<path d="M12 3.500 19 6v5.500c0 4.300-2.900 7.300-7 9-4.100-1.700-7-4.700-7-9V6z"/><path d="m9 12 2.200 2.200L15.200 10"/>',ruler:'<path d="M3 8.500h18v7H3zM7 8.500v3M11 8.500v3M15 8.500v3M19 8.500v3"/>',chat:'<path d="M4 5h16v11H10l-4 3.500V16H4z"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',star:'<path d="m12 4 2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.700-5 2.700 1.100-5.500L4 9.700 9.600 9z"/>',heart:'<path d="M12 19.500S4 14.800 4 9.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.800c0 5.500-8 10.200-8 10.200Z"/>'});
 function header(){const s=S(),n=(Store.data.cart||[]).reduce((a,i)=>a+i.qty,0),ann=s.announce.on?s.announce.text.split('\n').filter(x=>x.trim()):[];
+  if(s.announce.on&&s.offer?.strip)ann.unshift(...freeLines().filter(t=>!ann.includes(t)));
+  const moves=ann.length>1||ann.length===1&&s.announce.move,run=[...ann];while(moves&&run.join('').length<130)run.push(...ann);
   const an=s.announce,at=an.to?`a href="${link(an.to)}"`:'div',ac={dark:'a-dark',sand:'a-sand'}[an.color]||'';
-  return `${ann.length?`<${at} class="ann ${ac}" style="--t:${ann.join('').length*.28+8}s">${ann.length>1?`<div class="tick">${[0,1].map(k=>`<div ${k?'aria-hidden="true"':''}>${[...ann,...ann].map((a,i)=>`<span ${i>=ann.length?'aria-hidden="true"':''}>${esc(a)}</span>${slashes}`).join('')}</div>`).join('')}</div>`:`<span>${esc(ann[0])}</span>`}</${at[0]==='a'?'a':'div'}>`:''}
+  return `${ann.length?`<${at} class="ann ${ac}" style="--t:${run.join('').length*.14*({slow:1.7,fast:.55}[s.announce.speed]||1)+({slow:14,fast:4}[s.announce.speed]||8)}s">${moves?`<div class="tick">${[0,1].map(k=>`<div ${k?'aria-hidden="true"':''}>${run.map((a,i)=>`<span ${i>=ann.length?'aria-hidden="true"':''}>${esc(a)}</span>${slashes}`).join('')}</div>`).join('')}</div>`:`<span>${esc(ann[0])}</span>`}</${at[0]==='a'?'a':'div'}>`:''}
   <header class="top"><div class="wrap"><button class="ib burger" data-act="menu" aria-label="Menu">${I(IC.menu)}</button><a class="home" href="#home" aria-label="${esc(s.brand.name)} home">${zoneLogo()}</a><nav aria-label="Shop">${menuOf(s).map(m=>`<a href="${link(m.to)}">${esc(m.label)}</a>`).join('')}</nav><span class="tools"><button class="ib" data-act="search" aria-label="Search">${I(IC.search)}</button><button class="ib" data-act="bag" aria-label="Bag, ${n} items">${I(IC.bag)}${n?`<b class="n">${n}</b>`:''}</button></span></div></header>`}
 const wa=n=>{let d=String(n||'').replace(/\D/g,'');return d.startsWith('0')?'2'+d:d};
 function footer(){const s=S(),c=s.contact,so=[['instagram','Instagram','https://instagram.com/'],['tiktok','TikTok','https://tiktok.com/@'],['facebook','Facebook','https://facebook.com/']].filter(x=>c[x[0]]);

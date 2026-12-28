@@ -49,8 +49,14 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
     if(n>=0&&!a[n].image&&im.length>1)a[n].image=im.at(-1);
     if(f>=0&&n>f){const [x]=a.splice(f,1);x.on=true;a.splice(at('newsletter'),0,x)}
     if(at('details')<0)a.splice((c<0?a.length-1:at('categories'))+1,0,{id:'details',type:'details',on:true,title:'Up close',product:'',items:CLOSE})}
+  if(s?.announce){s.announce.move??=true;s.announce.speed??='normal'} // the offers strip slides, also with a single offer
+  // Once: the first words of the free delivery offer. The owner edits all of them in the admin, under Free delivery offer.
+  if(s?.sections&&!s.offer){const z=s.delivery?.zones?.length;s.offer={...OFFER,strip:!/free/i.test(s.announce?.text||'')};
+    s.perks??=[s.payments?.cod&&{icon:'cash',title:'Cash on delivery',text:'Pay when your order arrives'},z&&(z>=27?{icon:'truck',title:'Delivery across Egypt',text:'To every governorate'}:{icon:'truck',title:'Delivery to your door',text:'Choose your governorate at checkout'})].filter(Boolean)}
   if(s&&!s.legal){s.legal=1;s.pages??=[];LEGAL.forEach(p=>{if(!s.pages.some(x=>x.id===p.id))s.pages.push({...p})})} // once: the terms and privacy pages
   return s}
+// {pieces}, {amount} and {left} are filled in by the shop. Words between * are bold.
+const OFFER={strip:true,byPieces:'Buy {pieces}, get free delivery',byAmount:'Free delivery from {amount}',box:true,boxText:'Applied automatically at checkout',boxIcon:'gift',boxColor:'soft',bag:true,bagOne:'Add {left} more piece to get *free delivery*',bagMany:'Add {left} more pieces to get *free delivery*',bagAmount:'Add {left} more to get *free delivery*',bagDone:'You unlocked *free delivery*'};
 const CLOSE='Signature on the chest | Black 3 | chest\nCairo Atelier across the back | Grey 4 | back\nFront pocket and ribbed cuffs | Grey 3 | pocket';
 const lit=s=>s.look.zone!=='dark';
 function themeVars(s){
