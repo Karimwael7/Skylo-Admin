@@ -54,7 +54,15 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
   if(s?.sections&&!s.offer){const z=s.delivery?.zones?.length;s.offer={...OFFER,strip:!/free/i.test(s.announce?.text||'')};
     s.perks??=[s.payments?.cod&&{icon:'cash',title:'Cash on delivery',text:'Pay when your order arrives'},z&&(z>=27?{icon:'truck',title:'Delivery across Egypt',text:'To every governorate'}:{icon:'truck',title:'Delivery to your door',text:'Choose your governorate at checkout'})].filter(Boolean)}
   if(s&&!s.legal){s.legal=1;s.pages??=[];LEGAL.forEach(p=>{if(!s.pages.some(x=>x.id===p.id))s.pages.push({...p})})} // once: the terms and privacy pages
+  if(s?.menu&&!s.tabs){s.tabs=1;s.menu=s.menu.filter(m=>m.to!=='shop-new'&&m.to!=='shop-sale')} // once: "New in" and "Sale" leave the menu. The owner can add them again in the admin
+  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP}}
   return s}
+// The size calculator. The owner edits all of it in the admin, under Size calculator. {size} and {colour} are filled in by the shop.
+// Each row holds the tallest (cm) and heaviest (kg) person that size is for. The first chart is for every category without its own.
+const FIT={on:true,link:'Find your size',title:'Find your size',text:'Tell us your height and weight and we suggest the size to choose.',height:'Height',weight:'Weight',ask:true,question:'How do you like it to fit?',snug:'Snug',normal:'True to size',relaxed:'Relaxed',button:'Find my size',exact:'This should be your size',near:'This is the closest size we have for you',pick:'Choose size {size}',pickIn:'Choose {size} in {colour}',sold:'{size} is sold out in {colour} right now.',tabFit:'My size',tabChart:'Size chart',note:'We do not save your height or weight.',
+  charts:[{categories:[],rows:[{size:'S',h:170,w:65},{size:'M',h:177,w:76},{size:'L',h:184,w:88},{size:'XL',h:192,w:102}]}]};
+// Close-ups on product pages: the words of the automatic ones
+const CLOSEUP={on:true,title:'Up close',auto:true,front:'The front',back:'The back',pocket:'Pocket and cuffs'};
 // {pieces}, {amount} and {left} are filled in by the shop. Words between * are bold.
 const OFFER={strip:true,byPieces:'Buy {pieces}, get free delivery',byAmount:'Free delivery from {amount}',box:true,boxText:'Applied automatically at checkout',boxIcon:'gift',boxColor:'soft',bag:true,bagOne:'Add {left} more piece to get *free delivery*',bagMany:'Add {left} more pieces to get *free delivery*',bagAmount:'Add {left} more to get *free delivery*',bagDone:'You unlocked *free delivery*'};
 const CLOSE='Signature on the chest | Black 3 | chest\nCairo Atelier across the back | Grey 4 | back\nFront pocket and ribbed cuffs | Grey 3 | pocket';

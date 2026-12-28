@@ -482,3 +482,14 @@ main:has(>.stage,>.done){position:relative}.backbar:has(+.stage),.backbar:has(+.
 .free p .i{flex:none}.free p>span{flex:1;min-width:0}
 /* the owner can add any number of lines to the box, so the product page grows with it */
 @container shop (min-width:901px){.stage:has(.perks){height:auto;min-height:clamp(540px,calc(100svh - 72px),940px)}.ann~main .stage:has(.perks){height:auto;min-height:clamp(540px,calc(100svh - 110px),940px)}}
+
+/* ---------- close-ups on the product page ---------- */
+.cus figure{margin:0}.cus figcaption{margin-top:14px}.stage+.close{margin-top:clamp(20px,3cqi,44px)}.close+.det{padding-top:clamp(28px,4cqi,56px)}
+@container shop (max-width:700px){.cus figure{scroll-snap-align:start}}
+
+/* ---------- size calculator ---------- */
+.opt .tl.fl{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-block:-10px}.modal.fitm{width:min(460px,calc(100vw - 32px))}
+.ftabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 20px;border-bottom:1px solid var(--line)}.ftabs button{min-height:46px;border:0;background:none;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}.ftabs [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.fit>p:first-child{margin:0 0 18px;color:var(--mute)}.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}.fit .fld label{display:block;font-size:15px;font-weight:500;margin-bottom:5px}.un{position:relative}.un input{width:100%;padding-right:44px;font-size:18px}.un span{position:absolute;right:14px;top:50%;translate:0 -50%;color:var(--mute);font-size:15px;pointer-events:none}
+.fw{margin-bottom:18px}.fw>p{margin:0 0 8px;font-size:15px;font-weight:500}.fw>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fw label{position:relative;cursor:pointer}.fw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.fw span{display:grid;place-items:center;text-align:center;min-height:48px;height:100%;padding:6px;border:1px solid var(--field,var(--line));font-size:15px;line-height:1.2}.fw :checked+span{background:var(--mid);color:var(--on-mid);border-color:var(--mid)}.fw :focus-visible+span{outline:3px solid color-mix(in srgb,var(--aqua) 70%,var(--mid));outline-offset:2px}
+.fit .err{margin:0 0 14px}.fbig{margin:20px 0 14px;padding:22px 16px;text-align:center;background:var(--soft);outline:0}.fbig b{display:block;font:var(--hs) var(--hw) 60px/1 var(--head),Archivo}.fbig p{margin:10px 0 0}.fr .btn+.btn{margin-top:8px}.fsold{margin:0 0 12px;text-align:center}.fask{margin:14px 0 0;text-align:center}.fnote{margin:14px 0 0;font-size:14px;color:var(--mute);text-align:center}

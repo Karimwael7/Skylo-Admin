@@ -75,6 +75,15 @@ const Slides={at:{},start(root=document,first){$$('.slides[data-every]',root).fo
     mark();drift(i);wait(first);load((i+1)%n)}};
 // Where to look on a photo of a whole piece: across, down and how much of the width, from 0 to 1
 const SPOT={chest:[.62,.38,.46],back:[.48,.4,.6],pocket:[.3,.72,.46],hood:[.48,.2,.6],whole:[.5,.5,.8]};
+// One close-up: x and y are the middle of the part to show, w is how much of the photo's width it shows, r is the photo's height divided by its width
+const cuHTML=(m,x,y,w,r=1)=>{const h=w*1.25/r;return `<span class="cu" style="--w:${(100/w).toFixed(1)}%;--x:${(-100*Math.min(1-w,Math.max(0,x-w/2))).toFixed(1)}%;--y:${(-100*Math.max(0,Math.min(1-h,y-h/2))).toFixed(1)}%">${pic(m)}</span>`};
+// The close-ups of a product: the owner's own, or three made from its photos of the front and the back
+const AUTO=[['front',0,.55,.34,.6],['back',1,.5,.42,.66],['pocket',0,.5,.72,.55]];
+function closeAuto(p,c){const a=(c?.imgs||[]).filter(th),im=a.length>3?a.slice(2):a,w=S().close||CLOSEUP;return AUTO.map(([k,i,x,y,z])=>im[i]&&(w[k]||'').trim()&&{m:im[i],t:w[k],x,y,w:z}).filter(Boolean)}
+// The owner picks a photo of one colour. For another colour the photo with the same number is shown, if there is one.
+function closeOwn(p,c){return (p.close?.items||[]).map(i=>{const k=p.colors.find(k=>k.imgs.some(m=>m.id===i.id)),m=i.own||(k&&(c?.imgs[k.imgs.findIndex(m=>m.id===i.id)]||k.imgs.find(m=>m.id===i.id)));return th(m)&&{m,t:i.text,x:i.x/100,y:i.y/100,w:100/Math.max(100,+i.z||100),r:+i.r||1}}).filter(Boolean)}
+function closeHTML(p,c){const s=S().close||CLOSEUP;if(!s.on||p.close?.on===false)return '';let a=closeOwn(p,c);if(!a.length&&s.auto)a=closeAuto(p,c);a=a.slice(0,4);
+  return a.length?`<section class="close" aria-label="${esc(s.title||'Up close')}"><div class="wrap">${s.title?`<h2>${esc(s.title)}</h2>`:''}<div class="cus" style="--n:${Math.max(3,a.length)}">${a.map(o=>`<figure>${cuHTML(o.m,o.x,o.y,o.w,o.r)}${o.t?`<figcaption>${esc(o.t)}</figcaption>`:''}</figure>`).join('')}</div></div></section>`:''}
 const SEC={
   hero(s){seen.add(s.product);const im=covers(s),n=im.length,k=(Slides.at[s.id]||0)%(n||1),p=byId(s.product),words=!!s.words;let i=0;
     const line=l=>l.split(/\s+/).filter(Boolean).map(w=>`<span class="w"><span style="--i:${i++}">${esc(w)}</span></span>`).join(' ');
@@ -91,7 +100,7 @@ const SEC={
   // Close-ups cut from the product's own photos. A line is: words | colour and photo number | part of the photo
   details(s){const p=byId(s.product)||PR().find(p=>p.featured)||PR()[0];if(!p)return '';
     const a=String(s.items||'').split('\n').map(l=>{const [t,ph='',sp='']=l.split('|').map(x=>x.trim()),[,c,n]=ph.match(/^(.*?)\s*(\d+)$/)||[],m=p.colors.find(k=>k.name.toLowerCase()===c?.toLowerCase())?.imgs[n-1];return t&&th(m)&&{t,m,sp:SPOT[sp.toLowerCase()]||SPOT.whole}}).filter(Boolean).slice(0,4);
-    return a.length?`<section class="close" aria-label="${esc(s.title||'Up close')}"><div class="wrap"><h2>${esc(s.title)}</h2><div class="cus" style="--n:${a.length}">${a.map(({t,m,sp:[x,y,w]})=>`<a href="#product-${esc(p.id)}"><span class="cu" style="--w:${(100/w).toFixed(1)}%;--x:${(-100*Math.min(1-w,Math.max(0,x-w/2))).toFixed(1)}%;--y:${(-100*Math.min(1-w*1.25,Math.max(0,y-w*.625))).toFixed(1)}%">${pic(m)}</span><span>${esc(t)}</span></a>`).join('')}</div></div></section>`:''},
+    return a.length?`<section class="close" aria-label="${esc(s.title||'Up close')}"><div class="wrap"><h2>${esc(s.title)}</h2><div class="cus" style="--n:${a.length}">${a.map(({t,m,sp:[x,y,w]})=>`<a href="#product-${esc(p.id)}">${cuHTML(m,x,y,w)}<span>${esc(t)}</span></a>`).join('')}</div></div></section>`:''},
   facts(s){const p=S().payments||{},zones=(S().delivery?.zones||[]).length,a=[],how=[p.cod&&'cash on delivery',p.card&&'card',p.instapay&&'InstaPay'].filter(Boolean);
     if(how.length)a.push([`Pay by ${how.join(', ').replace(/, ([^,]*)$/,' or $1')}`,how[1]?'Choose how at checkout.':p.cod?'Pay the courier when your order arrives.':'You get the details at checkout.']);
     if(zones)a.push(zones>=27?['Delivery across Egypt','To every governorate.']:['Delivery to your door','Choose your governorate at checkout.']); // no price here: the owner wants it only at checkout
@@ -156,5 +165,25 @@ const orderBox=o=>`<div class="obox"><ul class="lines mini">${o.items.map(i=>`<l
 const guideTable=t=>{const r=t.split('\n').filter(Boolean).map(l=>l.split('|').map(x=>esc(x.trim())));return `<table><thead><tr>${r[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
 
 /* ---------- dialogs ---------- */
+/* ---------- size calculator ---------- */
+const chartFor=c=>{const a=S().fit?.charts||[];return a.slice(1).find(g=>g.categories.includes(c))||a[0]};
+const sameSize=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
+const fitRows=p=>S().fit?.on?(chartFor(p.category)?.rows||[]).filter(r=>String(r.size).trim()&&+r.h>0&&+r.w>0):[];
+const canFit=p=>p.sizes.length>1&&fitRows(p).filter(r=>p.sizes.some(s=>sameSize(s,r.size))).length>1;
+// Weight decides. A person who is tall for that size goes up, halfway to the size their height asks for.
+// fit is -1 snug, 0 normal, 1 relaxed: one size down or up. near: it is not really their size, only the closest one we have.
+function fitFind(p,h,w,fit=0){const a=fitRows(p),n=a.length-1,at=(k,v)=>{const i=a.findIndex(r=>v<=+r[k]);return i<0?n:i},x=at('h',h),y=at('w',w),j=(y>=x?y:Math.ceil((x+y)/2))+fit;
+  const have=a.map((r,i)=>[i,p.sizes.find(s=>sameSize(s,r.size))]).filter(z=>z[1]);if(!have.length)return null;
+  const [i,size]=have.reduce((b,z)=>Math.abs(z[0]-j)<=Math.abs(b[0]-j)?z:b);return {size,near:i!==j||h>+a[n].h||w>+a[n].w}}
+// st: {h,w,fit,err,res} as typed. c is the chosen colour.
+function fitHTML(p,st,c,guide){const f=S().fit,r=st.res,left=(k,s)=>stockOf(p,k.name,s)>0,here=r&&c&&left(c,r.size),v=k=>({size:r.size,colour:k?.name||''}),w=S().contact?.whatsapp;
+  const box=(k,l,u,ph)=>`<div class="fld"><label for="fit-${k}">${esc(l)}</label><div class="un"><input id="fit-${k}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="${ph}" value="${esc(st[k]??'')}" ${st.err?.[k]?'aria-invalid="true" aria-describedby="fit-err"':''}><span>${u}</span></div></div>`;
+  const act=(k,t)=>`<button class="btn wide" type="button" data-act="fitpick" data-id="${esc(p.id)}" data-s="${esc(r.size)}" data-i="${p.colors.indexOf(k)}"><span>${esc(t)}</span></button>`;
+  return `<div class="dh"><h2 id="fit-t">${esc(f.title)}</h2><button class="ib" type="button" data-act="close" aria-label="Close">${I(IC.x)}</button></div>${guide?fitTabs(p,'fit'):''}
+  <form class="fit" data-form="fit" data-id="${esc(p.id)}" novalidate>${f.text?`<p>${esc(f.text)}</p>`:''}<div class="fg">${box('h',f.height,'cm','175')}${box('w',f.weight,'kg','75')}</div>
+  ${f.ask?`<div class="fw" role="radiogroup" aria-labelledby="fit-q"><p id="fit-q">${esc(f.question)}</p><div>${[[-1,f.snug],[0,f.normal],[1,f.relaxed]].map(([n,l])=>`<label><input type="radio" name="fit" value="${n}" ${n===(st.fit||0)?'checked':''}><span>${esc(l)}</span></label>`).join('')}</div></div>`:''}
+  ${st.err?`<p class="err" id="fit-err" role="alert">${esc(Object.values(st.err).join(' '))}</p>`:''}<button class="btn wide ${r?'line':''}"><span>${esc(f.button)}</span></button></form>
+  <div class="fr" aria-live="polite">${r?`<div class="fbig" tabindex="-1"><b>${esc(r.size)}</b><p>${esc(r.near?f.near:f.exact)}</p></div>${here?act(c,fill(f.pick,v(c))):`<p class="fsold">${esc(fill(f.sold,v(c)))}</p>${p.colors.filter(k=>k!==c&&left(k,r.size)).slice(0,3).map(k=>act(k,fill(f.pickIn,v(k)))).join('')}`}${w&&(r.near||!here)?`<p class="fask"><a href="https://wa.me/${wa(w)}">Ask us on WhatsApp</a></p>`:''}`:''}</div>${f.note?`<p class="fnote">${esc(f.note)}</p>`:''}`}
+const fitTabs=(p,on)=>`<div class="ftabs">${[['fit',S().fit.tabFit],['guide',S().fit.tabChart]].map(([k,l])=>`<button type="button" data-act="${k}" data-id="${esc(p.id)}" aria-pressed="${k===on}">${esc(l)}</button>`).join('')}</div>`;
 function openModal(html,cls=''){const d=$('#modal');d.style.cssText=S()?themeVars(S()):'';d.className='modal shopx btn-'+(S()?.look.buttons||'slanted')+' '+cls;d.innerHTML=html;if(!d.open)d.showModal()}
 const closeAll=()=>$$('dialog').forEach(d=>d.open&&d.close());
