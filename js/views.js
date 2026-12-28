@@ -161,10 +161,29 @@ const frame=(b,cls='')=>`<div class="shop btn-${esc(S().look.buttons)} ${lit(S()
 const thumbOf=i=>{const p=byId(i.id);return th((p?.colors.find(c=>c.name===i.color)||p?.colors[0])?.imgs[0])};
 const STEPS=[['new','Received'],['packed','Packed'],['shipped','On the way'],['delivered','Delivered']];
 const stepsHTML=o=>o.status==='cancelled'?'<p class="err">This order was cancelled.</p>':`<ol class="steps">${STEPS.map(([k,l],i)=>`<li class="${i<=STEPS.findIndex(s=>s[0]===o.status)?'on':''}">${l}</li>`).join('')}</ol>`;
-const orderBox=o=>`<div class="obox"><ul class="lines mini">${o.items.map(i=>`<li>${thumbOf(i)?`<img src="${thumbOf(i)}" alt="">`:'<span></span>'}<div>${esc(i.name)}<small>${esc(i.color)}, ${esc(i.size)} × ${i.qty}</small></div><b>${LE(i.price*i.qty)}</b></li>`).join('')}</ul><dl><dt>Subtotal</dt><dd>${LE(o.sub)}</dd>${o.discount?`<dt>Discount ${esc(o.code)}</dt><dd>−${LE(o.discount)}</dd>`:''}<dt>Delivery</dt><dd>${o.fee?LE(o.fee):'Free'}</dd><dt class="tot">Total</dt><dd class="tot">${LE(o.total)}</dd></dl></div>`;
+const orderBox=o=>`<div class="obox"><ul class="lines mini">${o.items.map(i=>`<li>${thumbOf(i)?`<img src="${thumbOf(i)}" alt="">`:'<span></span>'}<div>${esc(i.name)}<small>${esc(i.color)}, ${esc(i.size)} × ${i.qty}</small></div><b>${LE(i.price*i.qty)}</b></li>`).join('')}</ul><dl><dt>Subtotal</dt><dd>${LE(o.sub)}</dd>${o.discount?`<dt>Discount ${esc(o.code)}</dt><dd>−${LE(o.discount)}</dd>`:''}${o.gift?`<dt>${esc(o.gift.name)}</dt><dd>${o.gift.off?'−'+LE(o.gift.off):'Included'}</dd>`:''}<dt>Delivery</dt><dd>${o.fee?LE(o.fee):'Free'}</dd><dt class="tot">Total</dt><dd class="tot">${LE(o.total)}</dd></dl></div>`;
 const guideTable=t=>{const r=t.split('\n').filter(Boolean).map(l=>l.split('|').map(x=>esc(x.trim())));return `<table><thead><tr>${r[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
 
 /* ---------- dialogs ---------- */
+/* ---------- stamp card ---------- */
+// A card is saved under the phone number: n all stamps ever, p stamps on the current card, free unused free deliveries, gifts other unused rewards.
+const rewardsOf=c=>(c.rewards||[]).filter(r=>r.name&&+r.at>0&&+r.at<=+c.goal).sort((a,b)=>a.at-b.at);
+const piecesOf=o=>Math.max(0,o.items.reduce((a,i)=>a+i.qty,0)-(o.gift?.kind==='piece'?1:0)); // a free piece earns no stamp
+// Adds q stamps one by one. After a full card the next stamp starts a new one. got remembers what was earned, so it can be undone.
+function stampAdd(k,q,c){const w={n:+k?.n||0,p:+k?.p||0,free:+k?.free||0,gifts:[...(k?.gifts||[])]},got=[];
+  for(let i=0;i<q;i++){w.n++;w.p=w.p>=+c.goal?1:w.p+1;rewardsOf(c).filter(r=>+r.at===w.p).forEach(r=>{if(r.kind==='delivery'){w.free++;got.push('free')}else{const id=r.id+'-'+w.n;w.gifts.push({id,name:r.name,kind:r.kind,max:+r.max||0});got.push(id)}})}
+  return {card:w,done:{q,goal:+c.goal,got}}}
+function stampTake(k,done){const w={n:+k?.n||0,p:+k?.p||0,free:+k?.free||0,gifts:[...(k?.gifts||[])]};
+  for(let i=0;i<done.q&&w.n>0;i++){w.n--;w.p=w.p>1?w.p-1:w.n>0?done.goal:0}
+  done.got.forEach(g=>{if(g==='free')w.free=Math.max(0,w.free-1);else w.gifts=w.gifts.filter(x=>x.id!==g)});return w}
+const KICON={delivery:'truck',gift:'gift',piece:'shirt'};
+const readyOf=(k,c)=>[...(+k?.free>0?[(rewardsOf(c).find(r=>r.kind==='delivery')?.name||'Free delivery')+(k.free>1?' × '+k.free:'')]:[]),...(k?.gifts||[]).map(g=>g.name)];
+// wait: pieces ordered but not delivered yet
+function cardHTML(k,wait,c){const g=Math.max(1,+c.goal||1),rs=rewardsOf(c),p=+k?.p||0,on=p>=g&&wait>0?0:Math.min(p,g),w=Math.min(wait,g-on),at=on+w,nx=rs.find(r=>+r.at>at),left=nx?nx.at-at:0,ready=readyOf(k,c);
+  return `<div class="scard c-${esc(c.color||'navy')}"><div class="sch"><h2>${esc(c.title)}</h2><span>${esc(fill(c.count,{n:on,goal:g}))}</span></div><ol style="--n:${g<5?g:g%5&&g%4===0?4:5}">${Array.from({length:g},(_,i)=>{const n=i+1,r=rs.find(r=>+r.at===n),s=n<=on?'on':n<=at?'wait':'';
+    return `<li class="${s} ${r?'gift':''}"><span>${r?I(IC[KICON[r.kind]]||IC.gift,20):s==='on'?I(IC.check,20):n}</span>${r||s==='wait'?`<small>${esc(r?r.name:c.wait)}</small>`:''}<i class="vh">${s==='on'?'Stamped':s==='wait'?c.wait:'Empty'}</i></li>`}).join('')}</ol>
+  <div class="scf">${ready.length?`<p><b>${esc(fill(c.ready,{rewards:ready.join(', ')}))}</b></p>`:''}${nx?`<p>${esc(fill(left===1?c.nextOne:c.next,{left,reward:nx.name}))}</p>`:''}${c.note?`<p class="scn">${esc(c.note)}</p>`:''}</div></div>`}
+
 /* ---------- size calculator ---------- */
 const chartFor=c=>{const a=S().fit?.charts||[];return a.slice(1).find(g=>g.categories.includes(c))||a[0]};
 const sameSize=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();

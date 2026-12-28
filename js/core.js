@@ -55,12 +55,16 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
     s.perks??=[s.payments?.cod&&{icon:'cash',title:'Cash on delivery',text:'Pay when your order arrives'},z&&(z>=27?{icon:'truck',title:'Delivery across Egypt',text:'To every governorate'}:{icon:'truck',title:'Delivery to your door',text:'Choose your governorate at checkout'})].filter(Boolean)}
   if(s&&!s.legal){s.legal=1;s.pages??=[];LEGAL.forEach(p=>{if(!s.pages.some(x=>x.id===p.id))s.pages.push({...p})})} // once: the terms and privacy pages
   if(s?.menu&&!s.tabs){s.tabs=1;s.menu=s.menu.filter(m=>m.to!=='shop-new'&&m.to!=='shop-sale')} // once: "New in" and "Sale" leave the menu. The owner can add them again in the admin
-  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP}}
+  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD)}
   return s}
 // The size calculator. The owner edits all of it in the admin, under Size calculator. {size} and {colour} are filled in by the shop.
 // Each row holds the tallest (cm) and heaviest (kg) person that size is for. The first chart is for every category without its own.
 const FIT={on:true,link:'Find your size',title:'Find your size',text:'Tell us your height and weight and we suggest the size to choose.',height:'Height',weight:'Weight',ask:true,question:'How do you like it to fit?',snug:'Snug',normal:'True to size',relaxed:'Relaxed',button:'Find my size',exact:'This should be your size',near:'This is the closest size we have for you',pick:'Choose size {size}',pickIn:'Choose {size} in {colour}',sold:'{size} is sold out in {colour} right now.',tabFit:'My size',tabChart:'Size chart',note:'We do not save your height or weight.',
   charts:[{categories:[],rows:[{size:'S',h:170,w:65},{size:'M',h:177,w:76},{size:'L',h:184,w:88},{size:'XL',h:192,w:102}]}]};
+// The stamp card. The owner edits all of it in the admin, under Stamp card. It starts switched off, because the database rules must know it first.
+// kind: delivery is taken off by itself at checkout, piece and gift wait for the owner's yes. max is the highest price of a free piece.
+const CARD={on:false,goal:10,color:'navy',title:'Your Skylo card',count:'{n} of {goal}',wait:'On the way',nextOne:'1 more piece to reach: {reward}',next:'{left} more pieces to reach: {reward}',ready:'Ready for your next order: {rewards}',note:'A stamp counts once your order is delivered.',used:'{reward} from your Skylo card',claim:'Use my reward: {reward}',claimNote:'We confirm it when we call you.',claimPiece:'One piece in this order is free, up to {amount}. We confirm it when we call you.',
+  rewards:[{id:'r1',at:3,kind:'delivery',name:'Free delivery',max:0},{id:'r2',at:6,kind:'gift',name:'Small gift',max:0},{id:'r3',at:10,kind:'piece',name:'Free piece',max:850}]};
 // Close-ups on product pages: the words of the automatic ones
 const CLOSEUP={on:true,title:'Up close',auto:true,front:'The front',back:'The back',pocket:'Pocket and cuffs'};
 // {pieces}, {amount} and {left} are filled in by the shop. Words between * are bold.
