@@ -133,7 +133,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0 0}dd{margin
  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;margin-left:16px;margin-right:16px}.cat:last-child:nth-child(odd){grid-column:1/-1}.cat:last-child:nth-child(odd) .shape{aspect-ratio:1.9}.cat b,.cat small{translate:-14px 0}
  .banner{display:block;min-height:0}.art{position:relative;inset:auto;height:92cqi}.txt{width:100%;padding-block:28px 44px}.art .sl{left:14%}.art .sl+.sl{left:54%}.b1{left:-2%}.b2{left:38%}.banner.photo{padding-top:200px}
  .check,.two{grid-template-columns:minmax(0,1fr)}.sumbox{position:static}.two{gap:32px}
- .filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filters select{min-width:0}.filters label:nth-child(3){grid-column:1/-1}.count{text-align:right}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px;gap:0 24px}.chips a{flex:none}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px;gap:0 24px}.chips a{flex:none}
  .cols{grid-template-columns:1fr 1fr}.add{right:6px}.steps{gap:5px}.steps li{font-size:13px}
 }
 @container shop (max-width:430px){fieldset{grid-template-columns:minmax(0,1fr)}.news form{flex-direction:column;gap:12px}.news .btn{margin-inline:9px}}
@@ -503,3 +503,23 @@ main:has(>.stage,>.done){position:relative}.backbar:has(+.stage),.backbar:has(+.
 .scf{border-top:1px solid color-mix(in srgb,var(--f) 26%,var(--b));padding-top:16px}.scf p{margin:0 0 6px}.scf b{font-weight:500}.scf .scn{margin:10px 0 0;font-size:14px;color:color-mix(in srgb,var(--f) 78%,var(--b))}
 .claims{margin-top:16px;display:grid;gap:12px}.claims label{display:flex;gap:11px;align-items:flex-start;padding:14px;background:var(--page);cursor:pointer}.claims input{flex:none;width:20px;height:20px;margin:2px 0 0}.claims small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 .cardsec:last-child{padding-bottom:clamp(40px,5cqi,72px)}
+
+/* ---------- sizes, colours and order above the products: one quiet line, each choice opens a small panel ---------- */
+.shop .filters:not(.bare){position:relative;z-index:6;align-items:center;gap:0 30px;margin-bottom:22px}
+.fd{position:relative}.fdb{display:flex;align-items:center;gap:8px;min-height:48px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer}
+.fdb b{font-weight:500;border-bottom:1px solid currentColor}.fdb svg{flex:none;transition:rotate .25s}.fdb[aria-expanded=true] svg{rotate:180deg}.fd-sort .fdb span{color:var(--mute)}.fd-sort .fdb b{border:0}
+.fdp{position:absolute;top:calc(100% + 4px);left:-20px;min-width:230px;padding:10px;background:var(--page);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgb(0 0 0/.35);animation:fdp .22s cubic-bezier(.2,.8,.2,1)}.fdp[hidden]{display:none}.fd-sort .fdp{left:auto;right:0}
+@keyframes fdp{from{opacity:0;translate:0 -6px}}
+.fdp button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+@media(hover:hover){.fdp button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
+.fdp button[aria-pressed=true]{font-weight:600}.fd:not(.fd-size) .fdp button[aria-pressed=true]::after{content:"";width:6px;height:11px;margin:-3px 4px 0 auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:42deg}
+.fdp i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent)}
+.fd-color .fdp{max-height:min(380px,60vh);overflow-y:auto}
+.fd-size .fdp:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px;width:264px}.fd-size .fdp button{justify-content:center;padding:0 4px;border:1px solid var(--line)}.fd-size .fdp button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.shop .filters .ck{font-size:15px;font-weight:500;cursor:pointer}.fclr{border:0;background:none;padding:0;min-height:48px;color:var(--mute);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@container shop (max-width:700px){.shop .filters:not(.bare){gap:0 20px;margin-bottom:18px}.fd{position:static}.fd-sort{order:1;margin-left:auto}.fd.set .fdb span{display:none}.shop .filters:not(.bare)>:is(.ck,.fclr,.count){order:2}.shop .filters:not(.bare)::after{content:"";order:1;flex:0 0 100%;height:1px;background:var(--line)}.shop .filters:not(.bare)>.count{margin-left:auto}.fd .fdp,.fd-size .fdp:not([hidden]){left:0;right:0;top:52px;width:auto}.fd-size .fdp:not([hidden]){grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}}
+@media(prefers-reduced-motion:reduce){.fdp{animation:none}.fdb svg{transition:none}}
+
+/* ---------- money off for paying with InstaPay ---------- */
+.pay .poff{margin-left:auto;flex:none;padding:5px 10px;background:var(--ink);color:var(--page);font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
+.phint{display:block;width:100%;min-height:44px;margin-top:14px;padding:10px 14px;border:1px dashed color-mix(in srgb,var(--ink) 45%,transparent);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:center;cursor:pointer}.pnote{margin:10px 0 0;font-size:14px;color:var(--mute)}

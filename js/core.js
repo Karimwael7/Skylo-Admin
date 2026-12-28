@@ -56,8 +56,13 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
   if(s&&!s.legal){s.legal=1;s.pages??=[];LEGAL.forEach(p=>{if(!s.pages.some(x=>x.id===p.id))s.pages.push({...p})})} // once: the terms and privacy pages
   if(s?.menu&&!s.tabs){s.tabs=1;s.menu=s.menu.filter(m=>m.to!=='shop-new'&&m.to!=='shop-sale')} // once: "New in" and "Sale" leave the menu. The owner can add them again in the admin
   if(s?.sections&&!s.homeclose){s.homeclose=1;s.sections.forEach(x=>{if(x.type==='details')x.on=false})} // once: the close-ups are on the product pages now, so the home page hides its own. The owner can show them again
-  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD)}
+  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD);s.payoff??={...PAYOFF}}
   return s}
+// Money off for paying with InstaPay. The owner edits all of it in the admin, under Settings, Payment. It starts off: the database rules must know it first.
+const PAYOFF={on:false,percent:5,max:0,codes:true,badge:'{percent}% off',line:'InstaPay discount',hint:'Pay with InstaPay and save {amount}',noCode:'The InstaPay discount cannot be used together with a discount code.'};
+const payoffOn=s=>!!(s.payoff?.on&&s.payments?.instapay&&+s.payoff.percent>0);
+// The amount off for this order: a percent of the pieces, after a discount code, in whole pounds. Delivery is not included
+const payoffOf=(s,sub,discount)=>{const p=s.payoff;if(!payoffOn(s)||discount&&!p.codes)return 0;const a=Math.floor((sub-discount)*p.percent/100+1e-9);return +p.max>0?Math.min(a,+p.max):a};
 // The size calculator. The owner edits all of it in the admin, under Size calculator. {size} and {colour} are filled in by the shop.
 // Each row holds the tallest (cm) and heaviest (kg) person that size is for. The first chart is for every category without its own.
 const FIT={on:true,link:'Find your size',title:'Find your size',text:'Tell us your height and weight and we suggest the size to choose.',height:'Height',weight:'Weight',ask:true,question:'How do you like it to fit?',snug:'Snug',normal:'True to size',relaxed:'Relaxed',button:'Find my size',exact:'This should be your size',near:'This is the closest size we have for you',pick:'Choose size {size}',pickIn:'Choose {size} in {colour}',sold:'{size} is sold out in {colour} right now.',tabFit:'My size',tabChart:'Size chart',note:'We do not save your height or weight.',
