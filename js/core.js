@@ -55,6 +55,7 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
     s.perks??=[s.payments?.cod&&{icon:'cash',title:'Cash on delivery',text:'Pay when your order arrives'},z&&(z>=27?{icon:'truck',title:'Delivery across Egypt',text:'To every governorate'}:{icon:'truck',title:'Delivery to your door',text:'Choose your governorate at checkout'})].filter(Boolean)}
   if(s&&!s.legal){s.legal=1;s.pages??=[];LEGAL.forEach(p=>{if(!s.pages.some(x=>x.id===p.id))s.pages.push({...p})})} // once: the terms and privacy pages
   if(s?.menu&&!s.tabs){s.tabs=1;s.menu=s.menu.filter(m=>m.to!=='shop-new'&&m.to!=='shop-sale')} // once: "New in" and "Sale" leave the menu. The owner can add them again in the admin
+  if(s?.sections&&!s.homeclose){s.homeclose=1;s.sections.forEach(x=>{if(x.type==='details')x.on=false})} // once: the close-ups are on the product pages now, so the home page hides its own. The owner can show them again
   if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD)}
   return s}
 // The size calculator. The owner edits all of it in the admin, under Size calculator. {size} and {colour} are filled in by the shop.
