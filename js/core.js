@@ -56,8 +56,37 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
   if(s&&!s.legal){s.legal=1;s.pages??=[];LEGAL.forEach(p=>{if(!s.pages.some(x=>x.id===p.id))s.pages.push({...p})})} // once: the terms and privacy pages
   if(s?.menu&&!s.tabs){s.tabs=1;s.menu=s.menu.filter(m=>m.to!=='shop-new'&&m.to!=='shop-sale')} // once: "New in" and "Sale" leave the menu. The owner can add them again in the admin
   if(s?.sections&&!s.homeclose){s.homeclose=1;s.sections.forEach(x=>{if(x.type==='details')x.on=false})} // once: the close-ups are on the product pages now, so the home page hides its own. The owner can show them again
+  // Once: the "Old Cairo. New generation." identity: the cover words, the story band and its page, and the list of drops. The owner edits or removes all of it in the admin
+  if(s?.sections&&!s.story){s.story=1;const a=s.sections,h=a.find(x=>x.type==='hero'),at=t=>a.findIndex(x=>x.type===t);
+    if(h){h.kick??='Drop 01, The Living Room';if(/^\s*new drop/i.test(h.title||'')){h.title='Old Cairo.\nNew generation.';if(!h.text)h.text='The elegance of old Cairo, in the clothes we actually wear.'}}
+    if(at('story')<0)a.splice((at('products')<0?at('hero'):at('products'))+1,0,{id:'story',type:'story',on:true,...clone(STORY)});
+    if(at('drops')<0){const q=['questions','facts','newsletter'].map(at).filter(i=>i>=0);a.splice(q.length?Math.min(...q):a.length,0,{id:'drops',type:'drops',on:true,title:'The drops',items:DROPS})}
+    s.pages??=[];if(!s.pages.some(p=>p.id==='story'))s.pages.unshift({id:'story',title:'Our story',body:STORYPAGE});
+    if(s.menu&&!s.menu.some(m=>m.to==='page-story'))s.menu.push({label:'Our story',to:'page-story'});
+    if(s.footer&&!s.footer.about)s.footer.about='Old Cairo. New generation.'}
   if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD);s.payoff??={...PAYOFF};s.proof??={...PROOF}}
   return s}
+// The first words of the story. A line of items is: then | now
+const STORY={title:'They had the taste.\nWe have the hoodies.',text:'Our grandparents dressed up just to go out for coffee. We grew up in their living rooms, then we went out in hoodies. Skylo is where the two meet.',ar:'قاهرة زمان، على مقاسنا',then:'Then',now:'Now',items:'Pressed shirts | Heavy hoodies\nThe telephone in the hall | The phone in your pocket\nA portrait at the studio | A photo in the mirror\nCoffee downtown | Still coffee downtown',button:'Read our story',to:'page-story',image:null};
+// A line of the drops is: number | name | when | where it goes, if anywhere
+const DROPS='Drop 01 | The Living Room | Out now | shop\nDrop 02 | The Studio Portrait | Coming next\nDrop 03 | The Downtown Café | Later';
+const STORYPAGE=`They had the taste. We have the hoodies.
+
+Our grandparents dressed up to go out for coffee. Pressed shirts, polished shoes, a photo at the studio just because it was Thursday.
+
+We grew up in their living rooms. The carpet, the green telephone, the cassette that always played the same side.
+
+Then we went out in hoodies.
+
+# Where the two meet
+
+Skylo takes the colours of their homes and the elegance of their signatures, and cuts them big and heavy for the way we live now.
+
+Same city. Same pride. Different fit.
+
+# Drop 01, The Living Room
+
+Our first drop starts where we did: on the carpet, next to the telephone, in the light of a late afternoon.`;
 // Money off for paying with InstaPay. The owner edits all of it in the admin, under Settings, Payment. It starts off: the database rules must know it first.
 const PAYOFF={on:false,percent:5,max:0,codes:true,badge:'{percent}% off',line:'InstaPay discount',hint:'Pay with InstaPay and save {amount}',noCode:'The InstaPay discount cannot be used together with a discount code.'};
 // The photo of the transfer that an InstaPay order needs. The owner edits all of it in the admin, under Settings, Payment. It starts off: the database rules must know it first.
