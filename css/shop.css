@@ -543,3 +543,17 @@ main:has(>.stage,>.done){position:relative}.backbar:has(+.stage),.backbar:has(+.
 .drops{list-style:none;margin:26px 0 0;padding:0;border-bottom:1px solid var(--line)}.drops li{border-top:1px solid var(--line)}.drops li>*{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,3fr) 130px;gap:20px;align-items:baseline;padding:22px 0;color:var(--mute);text-decoration:none}
 .drops span,.drops small{font-size:16px}.drops small{justify-self:end}.hs:has(.drops)+.hs .news{margin-top:clamp(40px,6cqi,84px)}.drops b{font:var(--hs) var(--hw) clamp(24px,3cqi,42px)/1.15 var(--head)}.drops .live>*{color:var(--ink)}.drops .live small{border-bottom:1px solid currentColor}
 @container shop (max-width:700px){.hero .kick{margin-bottom:14px}.story .wrap,.story.pho{grid-template-columns:minmax(0,1fr)}.story.pho>img{min-height:0;height:auto;aspect-ratio:4/5}.story.pho>.wrap{padding:44px 16px 56px}.story p{font-size:17px}.tn td{padding-block:14px}.drops li>*{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0}.drops b{grid-column:1/-1;grid-row:2}}
+/* ---------- wide photos: the part to keep in view (--fx), and a feature banner with the words on either side, light or dark ---------- */
+.bg{background-position:var(--fx,50%) 50%}.banner>.full{object-position:var(--fx,50%) 50%}
+.banner.photo{min-height:clamp(440px,50cqi,860px)}
+.banner.left .txt{margin-left:0;margin-right:auto;width:40%}.banner.left.photo::before{background:linear-gradient(90deg,color-mix(in srgb,var(--mid) 80%,transparent),transparent 62%)}
+.banner.day{--mid:var(--c-page);--on-mid:var(--c-on-page);color:var(--on-mid);background:var(--mid)}
+.banner.day.photo::before{background:linear-gradient(270deg,color-mix(in srgb,var(--mid) 46%,transparent),transparent 60%)}.banner.day.left.photo::before{background:linear-gradient(90deg,color-mix(in srgb,var(--mid) 46%,transparent),transparent 60%)}
+@container shop (max-width:700px){.banner.photo{padding-top:0;min-height:0}.banner.photo>.full{position:static;display:block;height:auto;aspect-ratio:4/5}.banner.photo::before{display:none}.banner.left .txt{width:100%}}
+.banner.day .btn{color:var(--c-on-dark)}.banner.day .btn::before{--bg:var(--c-dark);background-color:var(--c-dark)}
+@container shop (min-width:701px){.at-home .hs:first-child .hero.photo.words h1{font-size:clamp(44px,6.4cqi,100px)}}
+/* phones and tablets: the cover photo stands above the words instead of behind them */
+@container shop (max-width:960px){.at-home .hs:first-child .hero.photo.words{align-items:flex-end;padding:84px 0 60px}.at-home .hs:first-child .hero.photo.words .bg{bottom:27%}
+ .at-home .hs:first-child .hero.photo.words::after{background:linear-gradient(color-mix(in srgb,var(--night) 46%,transparent),transparent 20%,transparent 44%,color-mix(in srgb,var(--night) 62%,transparent) 60%,var(--night) 73%)}
+ .at-home .hs:first-child .hero.photo.words h1{max-width:none}}
+@container shop (max-width:700px){.at-home .hs:first-child .hero.photo.words h1{font-size:clamp(38px,13cqi,80px)}}
