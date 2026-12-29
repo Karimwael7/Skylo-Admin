@@ -126,8 +126,8 @@ const SEC={
     const day=im&&s.shade==='light';
     return `<section class="banner ${im?'photo':''} ${day?'day':''} ${s.side==='left'?'left':''}" style="${fx(s)}">${im?pic(s.image,'full'):`<div class="art">${slashes}${b?pic(b,'b2'):''}${a?pic(a,'b1',byId(s.product)?.name):''}</div>`}<div class="wrap"><div class="txt"><h2>${esc(s.title)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}${btn(s.button,s.to,day?'':'aqua')}</div></div>${pinsHTML(s)}</section>`},
   // The story: a few words, and what changed between then and now. With a photo, it stands beside them
-  story(s){const im=th(s.image),a=pairs(s.items).filter(x=>x[0]&&x[1]);if(s.ar)loadArabic();
-    return `<section class="story ${im?'pho':''}">${im?pic(s.image):''}<div class="wrap"><div class="stx"><h2>${esc(s.title).replace(/\n/g,'<br>')}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}${s.ar?`<p class="ar" lang="ar" dir="rtl">${esc(s.ar)}</p>`:''}${btn(s.button,s.to,'line')}</div>${a.length?`<table class="tn"><thead><tr><th scope="col">${esc(s.then||'Then')}</th><th scope="col">${esc(s.now||'Now')}</th></tr></thead><tbody>${a.map(([x,y])=>`<tr><td>${esc(x)}</td><td>${esc(y)}</td></tr>`).join('')}</tbody></table>`:''}</div>${pinsHTML(s)}</section>`},
+  story(s){const im=th(s.image);if(s.ar)loadArabic();
+    return `<section class="story ${im?'pho':''}">${im?pic(s.image):''}<div class="wrap"><div class="stx"><h2>${esc(s.title).replace(/\n/g,'<br>')}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}${s.ar?`<p class="ar" lang="ar" dir="rtl">${esc(s.ar)}</p>`:''}${btn(s.button,s.to,'line')}</div>${/home|both/.test(s.at)?thenNow(s):''}</div>${pinsHTML(s)}</section>`},
   drops(s){const ok=t=>/^(home|shop|track|drop|(shop|product|page)-[^\s"<>]+)$/.test(t||'')?t:'',a=String(s.items||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x[0]&&x[1]);
     return a.length?`<section class="wrap sec"><h2>${esc(s.title)}</h2><ol class="drops">${a.map(([n,name,when='',to])=>{const t=ok(to)||(dropOn()&&n===S().drop.kick?'drop':''),in_=`<span>${esc(n)}</span><b>${esc(name)}</b><small>${esc(when)}</small>`;return `<li class="${t?'live':''}">${t?`<a href="#${esc(t)}">${in_}</a>`:`<div>${in_}</div>`}</li>`}).join('')}</ol>${dropOn()&&S().drop.home?teaserHTML():''}</section>`:dropOn()&&S().drop.home?`<section class="wrap sec">${teaserHTML()}</section>`:''},
   // The family album: customers in their own photos, on the dark pages of an old album. Hidden while it has no photos
@@ -160,6 +160,8 @@ function dropHTML(){const d=S().drop,t=dropAt(),open=t&&t<=Date.now();if(d.ar)lo
 // The countdown. When it reaches the end the page draws itself again, with the doors open
 setInterval(()=>$$('.icount').forEach(e=>{const t=+e.dataset.until;if(t<=Date.now()){e.remove();if($('#app .invite')&&!$('#pv'))render(true);return}leftOf(t).forEach((n,i)=>{const b=e.children[i]?.firstChild;if(b&&b.textContent!==String(n))b.textContent=n})}),1000);
 // A paragraph that starts with "# " is a heading
+// Then and now. The owner chooses where it shows: on the Our story page (the usual), on the home page, on both, or nowhere
+const thenNow=s=>{const a=pairs(s?.items).filter(x=>x[0]&&x[1]);return a.length?`<table class="tn"><thead><tr><th scope="col">${esc(s.then||'Then')}</th><th scope="col">${esc(s.now||'Now')}</th></tr></thead><tbody>${a.map(([x,y])=>`<tr><td>${esc(x)}</td><td>${esc(y)}</td></tr>`).join('')}</tbody></table>`:''};
 const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>/^# /.test(p)?`<h2>${esc(p.slice(2))}</h2>`:`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
 
 // An uploaded logo has a version for light and one for dark backgrounds. The Skylo logo takes its colour from the zone it sits in.
