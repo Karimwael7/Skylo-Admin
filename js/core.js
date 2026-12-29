@@ -64,7 +64,7 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
     s.pages??=[];if(!s.pages.some(p=>p.id==='story'))s.pages.unshift({id:'story',title:'Our story',body:STORYPAGE});
     if(s.menu&&!s.menu.some(m=>m.to==='page-story'))s.menu.push({label:'Our story',to:'page-story'});
     if(s.footer&&!s.footer.about)s.footer.about='Old Cairo. New generation.'}
-  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD);s.payoff??={...PAYOFF};s.proof??={...PROOF}}
+  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD);s.payoff??={...PAYOFF};s.proof??={...PROOF};s.room??={...ROOM}}
   return s}
 // The first words of the story. A line of items is: then | now
 const STORY={title:'They had the taste.\nWe have the hoodies.',text:'Our grandparents dressed up just to go out for coffee. We grew up in their living rooms, then we went out in hoodies. Skylo is where the two meet.',ar:'قاهرة زمان، على مقاسنا',then:'Then',now:'Now',items:'Pressed shirts | Heavy hoodies\nThe telephone in the hall | The phone in your pocket\nA portrait at the studio | A photo in the mirror\nCoffee downtown | Still coffee downtown',button:'Read our story',to:'page-story',image:null};
@@ -106,6 +106,8 @@ const CARD={on:false,goal:10,color:'navy',title:'Your Skylo card',count:'{n} of 
 // Close-ups on product pages: the words of the automatic ones
 const CLOSEUP={on:true,title:'Up close',auto:true,front:'The front',back:'The back',pocket:'Pocket and cuffs'};
 // {pieces}, {amount} and {left} are filled in by the shop. Words between * are bold.
+// Shop the room: the words on the small cards that open from the dots on the home page photos
+const ROOM={on:true,link:'See this piece',add:'Add to bag',sizes:'Sizes: {sizes}',sold:'Sold out for now'};
 const OFFER={strip:true,byPieces:'Buy {pieces}, get free delivery',byAmount:'Free delivery from {amount}',box:true,boxText:'Applied automatically at checkout',boxIcon:'gift',boxColor:'soft',bag:true,bagOne:'Add {left} more piece to get *free delivery*',bagMany:'Add {left} more pieces to get *free delivery*',bagAmount:'Add {left} more to get *free delivery*',bagDone:'You unlocked *free delivery*'};
 const CLOSE='Signature on the chest | Black 3 | chest\nCairo Atelier across the back | Grey 4 | back\nFront pocket and ribbed cuffs | Grey 3 | pocket';
 const lit=s=>s.look.zone!=='dark';
