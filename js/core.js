@@ -17,7 +17,9 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 const trackId=(no,phone)=>sha(no+'|'+phone);
 function normPhone(v){let d=String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(d.startsWith('0020'))d=d.slice(4);else if(d.startsWith('20')&&d.length===12)d=d.slice(2);if(d.length===10&&d[0]==='1')d='0'+d;return d}
 const toMs=t=>t?.toMillis?t.toMillis():typeof t==='number'?t:Date.now();
-const when=(t,o={day:'numeric',month:'short',year:'numeric'})=>new Date(t).toLocaleDateString('en-GB',o);
+const when=(t,o={day:'numeric',month:'short',year:'numeric'})=>new Date(t).toLocaleDateString(typeof Lang!=='undefined'&&Lang.on?'ar-EG-u-nu-latn':'en-GB',o);
+// The owner types a date and time as a clock in Cairo shows it, wherever the reader is
+const cairo=t=>{const g=Date.parse(String(t||'').slice(0,16)+'Z');if(!g)return 0;const o=x=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(x).map(q=>[q.type,+q.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-x};return g-o(g-o(g))};
 const lum=h=>{const v=[1,3,5].map(i=>{let c=parseInt(hexOk(h).slice(i,i+2),16)/255;return c<=.04?c/12.92:((c+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
 const inkOn=(bg,dark,light='#FFFFFF')=>{const c=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);return c(lum(bg),lum(dark))>=c(lum(bg),lum(light))?dark:light};
 let toastT;function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(toastT);toastT=setTimeout(()=>t.className='',ms)}
@@ -64,7 +66,8 @@ function fresher(s){const l=s?.look;if(l&&l.type!==TYPE)Object.assign(l,SKYLO,{f
     s.pages??=[];if(!s.pages.some(p=>p.id==='story'))s.pages.unshift({id:'story',title:'Our story',body:STORYPAGE});
     if(s.menu&&!s.menu.some(m=>m.to==='page-story'))s.menu.push({label:'Our story',to:'page-story'});
     if(s.footer&&!s.footer.about)s.footer.about='Old Cairo. New generation.'}
-  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD);s.payoff??={...PAYOFF};s.proof??={...PROOF};s.room??={...ROOM}}
+  if(s?.sections){s.fit??=clone(FIT);s.close??={...CLOSEUP};s.card??=clone(CARD);s.payoff??={...PAYOFF};s.proof??={...PROOF};s.room??={...ROOM};s.drop??=clone(DROP);s.arabic??=clone(ARABIC);
+    if(!s.album){s.album=1;const a=s.sections,n=a.findIndex(x=>x.type==='newsletter');a.splice(n<0?a.length:n,0,{id:'album',type:'album',on:false,title:'The family album',text:'You, in Skylo.',photos:[]})}} // once: the album, switched off until there are customers' photos
   return s}
 // The first words of the story. A line of items is: then | now
 const STORY={title:'They had the taste.\nWe have the hoodies.',text:'Our grandparents dressed up just to go out for coffee. We grew up in their living rooms, then we went out in hoodies. Skylo is where the two meet.',ar:'قاهرة زمان، على مقاسنا',then:'Then',now:'Now',items:'Pressed shirts | Heavy hoodies\nThe telephone in the hall | The phone in your pocket\nA portrait at the studio | A photo in the mirror\nCoffee downtown | Still coffee downtown',button:'Read our story',to:'page-story',image:null};
@@ -106,6 +109,8 @@ const CARD={on:false,goal:10,color:'navy',title:'Your Skylo card',count:'{n} of 
 // Close-ups on product pages: the words of the automatic ones
 const CLOSEUP={on:true,title:'Up close',auto:true,front:'The front',back:'The back',pocket:'Pocket and cuffs'};
 // {pieces}, {amount} and {left} are filled in by the shop. Words between * are bold.
+// The invitation to the next drop, on its own page (#drop). at is Cairo time. It starts off, until the owner has a date.
+const DROP={on:false,home:true,host:'Skylo Studios',ask:'requests the pleasure of your company at the opening of',ar:'يتشرف ستوديو سكايلو بدعوتكم',kick:'Drop 02',name:'The Studio Portrait',at:'',place:'Online, at our shop',soon:'Date to be announced',formText:'Leave your phone or email and we tell you when the doors open.',button:'Tell me first',done:'Your name is on the list.',openTitle:'The doors are open',openButton:'Come in',to:'shop-new',teaser:'You are invited',teaserButton:'Open the invitation',image:null};
 // Shop the room: the words on the small cards that open from the dots on the home page photos
 const ROOM={on:true,link:'See this piece',add:'Add to bag',sizes:'Sizes: {sizes}',sold:'Sold out for now'};
 const OFFER={strip:true,byPieces:'Buy {pieces}, get free delivery',byAmount:'Free delivery from {amount}',box:true,boxText:'Applied automatically at checkout',boxIcon:'gift',boxColor:'soft',bag:true,bagOne:'Add {left} more piece to get *free delivery*',bagMany:'Add {left} more pieces to get *free delivery*',bagAmount:'Add {left} more to get *free delivery*',bagDone:'You unlocked *free delivery*'};
