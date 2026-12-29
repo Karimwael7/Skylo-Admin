@@ -294,7 +294,8 @@ input:not([type=radio],[type=checkbox],[type=color],[type=range]),select,textare
 .shop .ann{background:var(--aqua);color:var(--on-aqua);border:0;font-weight:700;letter-spacing:.02em;text-decoration:none;min-height:38px}
 .shop .ann.a-dark{background:var(--c-dark);color:var(--c-on-dark)}.shop .ann.a-sand{background:var(--c-sand);color:var(--c-on-sand)}
 
-.ann .sl{background:currentColor;opacity:.75;flex:none}a.ann:hover span{text-decoration:underline;text-underline-offset:3px}
+/* the same two slashes as the logo: same slant, same thin taper, same gap */
+.ann .sl{background:currentColor;flex:none;width:.53em;height:.72em;margin:0;transform:none;clip-path:polygon(58% 0,100% 0,31% 100%,0 100%)}.ann .sl+.sl{margin-left:-.15em}a.ann:hover span{text-decoration:underline;text-underline-offset:3px}
 .shop a.ann:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
 .ann:not(:has(.tick)){white-space:normal;text-align:center}
 @container shop (min-width:901px){.ann~main .stage{height:clamp(540px,calc(100svh - 110px),940px)}}
