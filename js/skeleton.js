@@ -16,7 +16,7 @@ const SK=(()=>{
   const lean=()=>{try{return {slanted:'transform:skewX(-20deg)',lean:'transform:skewX(-10deg)',rounded:'border-radius:99px',soft:'border-radius:10px'}[localStorage.getItem('skylo-btn')||'square']||''}catch(e){return ''}};
   const pair=()=>{try{return localStorage.getItem('skylo-pair')==='1'}catch(e){return false}};
   const card=()=>`<div class="card"><i class="sk pic"></i><div class="meta">${b('72%','18px','margin-top:4px')}${b('38%','16px','margin-top:6px')}</div></div>`;
-  const grid=n=>n===1?`<div class="feat" style="--n:2"><i class="sk pic"></i><i class="sk pic"></i><div class="ft">${b('80%','36px')}${b('40%','18px','margin-top:14px')}${b('100%','50px','margin-top:30px;max-width:300px')}</div></div>`:n?`<div class="grid ${n<4?'few':''}">${times(n,card)}</div>`:'';
+  const grid=n=>n===1?`<div class="feat" style="--n:2"><i class="sk pic"></i><i class="sk pic"></i><div class="ft">${b('80%','36px')}${b('40%','18px','margin-top:14px')}${b('100%','50px','margin-top:30px;max-width:300px')}</div></div>`:n?`<div class="grid ${n===2?'bigduo':n<4?'few':''}">${times(n,card)}</div>`:'';
   const field=(c='')=>`<div class="${c}">${b('90px','14px','margin-bottom:9px')}${b('100%','48px')}</div>`;
   const line=()=>`<div class="sk-line">${b('56px','70px')}<div>${b('70%','15px')}${b('40%','13px','margin-top:8px')}</div>${b('60px','15px')}</div>`;
   const sum=()=>`${b('46%','26px','margin-bottom:18px')}${line()}${times(3,()=>`<div class="sk-row">${b('90px','15px')}${b('70px','15px')}</div>`)}`;

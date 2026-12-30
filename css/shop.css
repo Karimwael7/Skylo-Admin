@@ -387,7 +387,7 @@ img[data-cut]{transition:opacity .5s ease-out}img[data-cut].wait{opacity:0!impor
 .shop:not(.btn-slanted,.btn-lean) .cat .shape{overflow:hidden}
 .quick figure{align-items:end;padding:22px 12px 0}.quick figure img:not(.low){margin-block:auto;padding-bottom:22px}.lines img.low{object-position:50% 100%;padding-top:6%}
 /* few products: fewer, larger columns */
-@container shop (min-width:701px){.grid.few{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container shop (min-width:701px){.grid.few{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.bigduo{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,2.4cqi,36px)}}
 .filters.bare{display:block;margin-bottom:18px}.filters.bare .count{line-height:1.5}
 /* one product */
 .feat{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr)) minmax(250px,.72fr);gap:clamp(10px,1.4cqi,20px);align-items:stretch}

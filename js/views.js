@@ -16,9 +16,9 @@ async function showCuts(root=document){const all=new Map(Store.data.products.fla
   for(const [e,m] of es){if(!e.isConnected)continue;await Cut.small(m);put(e,m)}
   for(const [e,m] of es)if(e.dataset.big&&e.isConnected){await Cut.big(m);put(e,m)}}
 function price(p){return p.was>p.price?`<span class="price"><b>${LE(p.price)}</b> <s>${LE(p.was)}</s></span>`:`<span class="price"><b>${LE(p.price)}</b></span>`}
-function card(p){
+function card(p,big=0){
   const out=!totalStock(p),c=p.colors[0]||{imgs:[]},[f,b]=c.imgs.filter(th);
-  return `<article class="card${out?' out':''}"><a class="pic" href="#product-${esc(p.id)}" aria-label="${esc(p.name)}">${f?cutImg(f,b?'front':''):'<span class="noimg">No photo yet</span>'}${b?cutImg(b,'backv'):''}
+  return `<article class="card${out?' out':''}"><a class="pic" href="#product-${esc(p.id)}" aria-label="${esc(p.name)}">${f?cutImg(f,b?'front':'',big):'<span class="noimg">No photo yet</span>'}${b?cutImg(b,'backv',big):''}
   ${out?'<span class="tag dark">Sold out</span>':p.was>p.price?`<span class="tag">Save ${LE(p.was-p.price)}</span>`:p.isNew?'<span class="tag light">New</span>':''}</a>
   ${out?'':`<button class="add" data-act="quick" data-id="${esc(p.id)}" aria-label="Add ${esc(p.name)} to bag">${I(IC.plus,20)}</button>`}
   <div class="meta"><a href="#product-${esc(p.id)}">${esc(p.name)}</a>${price(p)}<span class="dots">${p.colors.map((c,i)=>`<button data-act="swap" data-i="${i}" data-id="${esc(p.id)}" style="--c:${hexOk(c.hex)}" aria-label="Show ${esc(c.name)}" title="${esc(c.name)}" ${i?'':'aria-pressed="true"'}></button>`).join('')}</span></div></article>`}
@@ -26,7 +26,8 @@ function card(p){
 function feature(p){const c=p.colors.map(c=>c.imgs.filter(th)).filter(a=>a.length),ms=c[1]?[c[0][0],c[1][0]]:(c[0]||[]).slice(0,2),names=p.colors.map(c=>c.name).filter(Boolean),out=!totalStock(p);
   return `<div class="feat" style="--n:${ms.length||1}">${ms.map((m,i)=>`<a class="pic" href="#product-${esc(p.id)}" ${i?'tabindex="-1" aria-hidden="true"':`aria-label="${esc(p.name)}"`}>${cutImg(m,'',1)}</a>`).join('')||'<span class="pic"><span class="noimg">No photo yet</span></span>'}
   <div class="ft">${out?'<p class="eye">Sold out</p>':p.isNew?'<p class="eye">New</p>':''}<h3>${esc(p.name)}</h3>${price(p)}${p.desc?`<p class="fd">${esc(p.desc)}</p>`:''}${names.length?`<p class="fc">${names.length>1?`${names.length} colours: `:''}${esc(names.join(', '))}</p>`:''}<div class="fb"><a class="btn" href="#product-${esc(p.id)}"><span>View details</span></a>${out?'':`<button class="btn line" data-act="quick" data-id="${esc(p.id)}"><span>Quick add</span></button>`}</div></div></div>`}
-const grid=a=>`<div class="grid ${a.length<4?'few':''}">${a.map(card).join('')}</div>`;
+// Two products share the whole row, with their full-size photos
+const grid=a=>{const two=a.length===2;return `<div class="grid ${two?'bigduo':a.length<4?'few':''}">${a.map(p=>card(p,two)).join('')}</div>`};
 // The menu always starts with Home, unless the owner has placed it somewhere else
 const menuOf=s=>s.menu.some(m=>m.to==='home')?s.menu:[{label:'Home',to:'home'},...s.menu];
 const btn=(t,to,k='')=>t?`<a class="btn ${k}" href="${link(to)}"><span>${esc(t)}</span></a>`:'';
