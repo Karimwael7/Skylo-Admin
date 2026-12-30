@@ -24,7 +24,7 @@ const stop=()=>{stops.forEach(f=>f());stops=[];stopOrders?.();stopOrders=null;re
 let stopOrders;
 function watchOrders(){stopOrders?.();let first=true;stopOrders=FB.onSnapshot(FB.query(FB.collection(db,'orders'),FB.orderBy('at','desc'),FB.limit(Store.max)),q=>{
   if(!first&&!q.metadata.fromCache)q.docChanges().filter(c=>c.type==='added'&&c.doc.data().status==='new'&&toMs(c.doc.data().at)>Date.now()-6e5).forEach(c=>toast(`New order ${c.doc.id}, ${LE(c.doc.data().total)}`));
-  if(!q.metadata.fromCache)first=false;Store.data.orders=q.docs.map(d=>{const o=d.data({serverTimestamps:'estimate'});return {...o,at:toMs(o.at)}});Store.got.orders=true;fresh()},lost)}
+  if(!q.metadata.fromCache)first=false;Store.data.orders=q.docs.map(d=>{const o=d.data({serverTimestamps:'estimate'});return {...tidyOrder(o,d.id),at:toMs(o.at)}});Store.got.orders=true;fresh()},lost)}
 const lost=e=>{console.error(e);if(!loaded()&&ready){['products','orders','subscribers','codes'].forEach(k=>Store.got[k]=true);render()}if(auth.currentUser)toast('The live connection stopped. Refresh the page.')};
 async function begin(u){Store.user=u;Store.got={};fresh.on=false;$('#app').innerHTML=adminHTML(decodeURIComponent(location.hash.slice(1))||'admin');Splash.done();
   try{await FB.getDocsFromServer(FB.query(FB.collection(db,'orders'),FB.limit(1)))}catch(e){

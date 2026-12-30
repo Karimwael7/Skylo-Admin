@@ -302,6 +302,8 @@ They had the taste. == هم كان عندهم الذوق.
 We have the hoodies. == ونحن عندنا الهوديز.
 They had the taste. We have the hoodies. == هم كان عندهم الذوق. ونحن عندنا الهوديز.
 Our grandparents dressed up just to go out for coffee. We grew up in their living rooms, then we went out in hoodies. Skylo is where the two meet. == أجدادنا كانوا يتأنقون لمجرد الخروج لشرب القهوة. كبرنا في صالوناتهم، ثم خرجنا بالهوديز. سكايلو هو المكان الذي يلتقي فيه الاثنان.
+One order can have up to 10 different lines. Please split it into two orders. == يمكن أن يحتوي الطلب الواحد على 10 أصناف مختلفة كحد أقصى. من فضلك قسّمه إلى طلبين.
+One order can have up to {n} different products. Please split it into two orders. == يمكن أن يحتوي الطلب الواحد على {n} منتجات مختلفة كحد أقصى. من فضلك قسّمه إلى طلبين.
 Then == زمان
 Now == الآن
 Pressed shirts == قمصان مكوية
